@@ -1,0 +1,45 @@
+# Debug switches
+
+Bytes that the finished game tests and never sets. Menus are in [menus.md](menus.md), button codes in [codes.md](codes.md).
+
+## Master switch: byte `$0000FF` = `$DB`
+
+The switch is a byte of the program ROM. It is `$FF` in both cartridges (MVS `005-pg1.p1` and AES `005-p1.p1`), so no player can turn it on.
+On the development board that place was probably RAM (I): the unused start code at `$007388` and `$0073A2` writes `$DB` there.
+Both programs test it at seven places. All effects below were seen in forced runs, with the byte changed in MAME's memory: `ROMPOKES=FF=DB`.
+
+| Tested at (MVS) | Effect | Forced run (MVS) | Tag |
+|---|---|---|---|
+| `$00D3CA` | P1 C opens the debug menu below | menu seen, on the AES program too | C |
+| `$00C72C` | P1 D pauses, P2 D goes on; P2 C sets the game state `$100C04` to 2 | PAUSE seen; P2 C started the section again without losing a life | C |
+| `$00B13E` | P1 Select opens a colour table and tile editor (COL TBL, `$00A4EE`) | screen seen, its functions not tried | C |
+| `$00CC36` | bar of blue and grey tiles on the left, drawn during the frame: probably a processor load meter (I) | seen | C |
+| `$00C574` | P2 C cuts a wait short | not tried | I |
+| `$0320B2` | skips a test of bit 7 of the player's byte 8 | not tried | I |
+| `$00745E`, `$00AB28` | keep the tile numbers of each palette at `$000900`, for the colour table (RAM on the development board) | no effect on a cartridge: that place is ROM | I |
+
+## Debug menu (`$012FE6`, table at `$0131E4`)
+
+Up and Down move, A turns an item on or off, C closes. **Nothing works until STATPRINT is on**: without it the code returns at `$013028`.
+The Japanese names are in half-width kana.
+
+| Item | Flag | Effect | Forced run | Tag |
+|---|---|---|---|---|
+| STATPRINT | `$103988` | prints the player's values | seen | C |
+| UNDER CHECK | `$103930` | freezes the game, prints values and a yellow square; A leaves | seen, meaning of the values not read | C |
+| POWER CHANGE | `$103980` | Up and Down change the power (0 to 3), A leaves | 0 to 2 seen, POW gauge follows | C |
+| V BIG CHANGE | `$103984` | vertical size of the sprite, A leaves | value changed, no change of the picture seen | C |
+| H BIG CHANGE | `$103985` | horizontal size of the sprite, A leaves | same | C |
+| ｽﾋｨﾄ ｶｴﾙ (change speed) | `$103982` | byte 2 of the player, 0 to 15 | `$0A` to `$0C` seen | C |
+| ｼﾞｬﾝﾌﾟ ｶｴﾙ (change jump) | `$103983` | byte 3 of the player, 0 to 15 | `$0A` to `$08` seen | C |
+| ｴﾚﾒﾝﾄ ﾍﾝｺｳ (change element) | `$103986` | byte 5 of the player | 1 to 3 seen, the orb changes from red to green | C |
+| ﾍｪﾝｼﾝ!! (transform) | `$103987` | sets `$103823` to 3 | the player started again, no transformation seen | ? |
+| ﾃｽﾄ ｷｬﾗ (test character) | `$10391F` | the stick changes the animation number of the player | seen, Down made the player vanish | C |
+| HIT STATUS | `$10390D` | prints the positions and boxes used for hits | seen | C |
+| HIT_CHE CK | `$10390C` | two large boxes with VPOS, HPOS, VBIG, HBIG, FLIP | seen | C |
+| MUTEKI (invincible) | `$103931` | puts `$FF` in byte 9 of the player, the invincibility timer | about 2900 frames without losing a life; two lives lost without it, or without STATPRINT | C |
+
+## Development code that nothing calls
+
+- `$0073A2` and `$00AC88`: start code of the development board with a hardware test (PROG, WORK, VRAM, PALETTE, pads, DIP switches, sound codes:
+  HARD CHECK). Read in the code (I). Forced once from inside the game, it gave garbage and a watchdog reset, so the screen was not seen.
