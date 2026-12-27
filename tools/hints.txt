@@ -1,5 +1,5 @@
 ; tracer hints, one per line: KIND ADDR ; reason
-; entry, data (never code), number / address (what an immediate is), longtable ADDR [count], longtable2, longtable24, records ADDR COUNT STEP (a routine address at the start of each record), resolved, spawner [REGISTER], noreturn, a4
+; entry, data ADDR [END] (never code), number / address (what an immediate is), longtable ADDR [count], longtable2, longtable24, records ADDR COUNT STEP (a routine address at the start of each record), resolved, spawner ADDR [REGISTER, default a0], noreturn, a4
 ; inline ADDR BYTES [OFFSET ...] and inlinetext ADDR SKIP END [CODE=EXTRA ...]: routines that read their arguments behind the call (tools/trace.py, load_hints)
 inline 9376 30 8 ; object creator: slot, count, the first 20 bytes of the object (routine at +4), field $20, field $26
 inline 93B2 16 ; object setter: offset, five words, one long
@@ -92,3 +92,14 @@ entry DAEA ; nothing calls it: read as code after the end of a routine
 entry DAFA ; nothing calls it: read as code after the end of a routine
 entry 9B52 ; nothing calls it: read as code after the end of a routine
 entry FA20 ; nothing calls it: read as code after a table of the player
+entry F754 ; nothing calls it: player animation set, field $66 cleared
+entry 161A4 ; nothing calls it: text layer curtain that closes from both sides
+entry 16218 ; nothing calls it: plays a sound
+entry 169D2 ; nothing calls it: wipe of the tile map given by a0 and a1
+entry 17236 ; nothing calls it: clears $540 words of VRAM, three entries
+entry 1723C ; nothing calls it: second entry of the routine before
+entry 17242 ; nothing calls it: third entry of the same routine
+entry 27564 ; nothing calls it: draws two columns in the text layer
+entry 2B05C ; nothing calls it: prints one character
+entry 300FA ; nothing calls it: row of 15 objects
+entry 344BA ; nothing calls it: tests the ground below an object

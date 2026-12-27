@@ -6,7 +6,7 @@ T ?= tools
 HINTS ?= $(T)/hints.txt
 
 .PHONY: all roms-check source check hidden stats missed ram-access relocate cover m1-source m1-check music \
-	gfx-source gfx-check samples-source samples-check ngcd-files consistency
+	gfx-source gfx-check samples-source samples-check ngcd-files consistency builds-source builds-check
 
 all: check
 
@@ -24,6 +24,12 @@ source: build/prom.mame
 # rebuild the P ROMs and compare them with the dumps
 check:
 	$(PY) $(T)/build.py program
+
+# the other versions of the game ("builds" in game.json), with the names of the main one: run it after `make source`
+builds-source: build/prom.mame
+	$(PY) tools/port.py all
+builds-check:
+	$(PY) tools/port.py check
 
 # candidates for debug switches, hidden menus and button codes
 hidden: build/prom.mame

@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Long MAME jobs that need nobody: start them in the background and read one short summary at the end.
 
-  mame.py cover [SECONDS]    coverage by breakpoints: the attract mode and bots with several seeds, one and two players, in parallel.
+  mame.py cover [SECONDS] [RUN...]
+                             coverage by breakpoints: the attract mode and bots with several seeds, one and two players, in parallel.
                              Writes coverage/<run>.txt and prints the count. SECONDS of game time per run (default 300).
+                             The runs of `cover_runs` (game.json) are added. More arguments: only the runs whose name starts with one of them.
   mame.py probe ADDR[=V,V...] [FRAME] [run]
                              hidden switches: sets each bit of the byte ADDR (hex) in its own run, the other bits kept, from FRAME on (default 2600: the RAM test of the
                              system ROM must be over), takes the same pictures as a run without it, and writes build/probe/<ADDR>.png
@@ -55,7 +57,7 @@ def run(script, env, snaps=None, debug=False, limit=7200):
         return '' if r.returncode == 0 else f'MAME exit status {r.returncode} ' + (r.stdout + r.stderr)[-300:]
 
 
-def cover(seconds):
+def cover(seconds, only=()):
     import trace as T
     raw = open('build/prom.mame', 'rb').read()
     rom = bytes(raw[i ^ 1] for i in range(len(raw)))
@@ -73,6 +75,9 @@ def cover(seconds):
     runs = {'attract': {}, **{f'bot{s}': {'BOT': '1', 'SEED': str(s)} for s in (1, 2, 3)},
             **{f'bot{s}_2p': {'BOT': '1', 'SEED': str(s), 'P2': '1'} for s in (4, 5)},
             **config.C['cover_runs']}
+    runs = {n: e for n, e in runs.items() if not only or n.startswith(tuple(only))}
+    if not runs:
+        sys.exit('no such run: see cover_runs in game.json')
 
     def one(name):
         out = os.path.abspath(f'build/cov_{name}.txt')
@@ -138,7 +143,7 @@ def probe(addr, frame, modes, values=()):
 def main():
     a = sys.argv[1:]
     if a[:1] == ['cover']:
-        cover(int(a[1]) if len(a) > 1 else 300)
+        cover(next((int(x) for x in a[1:] if x.isdigit()), 300), [x for x in a[1:] if not x.isdigit()])
     elif a[:1] == ['probe'] and len(a) > 1:
         modes = [m for m in a[2:] if m in ('attract', 'play')] or ['attract', 'play']
         frame = next((int(x) for x in a[2:] if x.isdigit()), 2600)

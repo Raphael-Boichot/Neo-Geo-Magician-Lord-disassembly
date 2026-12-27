@@ -190,5 +190,18 @@
    "PATCH": "C0AC=4EB90002022A",
    "PATCH_AT": "600"
   }
+ },
+ "builds": {
+  "aes": {
+   "title": "AES version",
+   "set": "maglordh",
+   "suffix": "a",
+   "program": [
+    [
+     "maglordh/005-p1.p1",
+     "80000"
+    ]
+   ]
+  }
  }
 }

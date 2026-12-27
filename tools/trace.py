@@ -98,6 +98,8 @@ class Tracer:
         self.conflicts = []
         self.hints = hints or {}
         self.speculative = []
+        self.dispatch = set()   # (address where a computed jump reads aN, 'aN', table or routine, the jump): see other_paths
+        self.paths_done = set()
         self.pushed = set()     # absolute addresses pushed by pea
         self.resolved = {}        # computed jmp/jsr address -> how it was resolved
         self.state_ptrs = set()
@@ -110,9 +112,19 @@ class Tracer:
     # ---------------------------------------------------------------
     def decode(self, addr):
         off = addr - BASE
-        for ins in self.md.disasm(self.rom[off:off + 10], addr, 1):
+        code = self.rom[off:off + 10]
+        if code[:1] in (b'\x00', b'\x02', b'\x0a') and code[1:3] == b'\x3c\xff':
+            code = code[:2] + b'\0' + code[3:]      # ori, andi, eori #$FFxx,ccr: the high byte is ignored, but Capstone refuses it
+        for ins in self.md.disasm(code, addr, 1):
             # id 0 = undecodable word; Capstone also prints 'invalid' for illegal addressing modes
-            return ins if ins.id != 0 and 'invalid' not in ins.op_str else None
+            if ins.id != 0 and 'invalid' not in ins.op_str:
+                return ins
+        # A byte immediate is a word whose high byte the 68000 ignores. Capstone refuses `andi.b #$ef,ccr` written $023C $FFEF (Cyber-Lip):
+        # read it again with that byte cleared. The generator keeps such an instruction as raw words, because it cannot be assembled the same.
+        code = self.rom[off:off + 10]
+        if len(code) >= 4 and code[2] and (code[0] in (0x00, 0x02, 0x04, 0x06, 0x0A, 0x0C) and code[1] < 0x40 or code[0] & 0xF0 == 0x10 and code[1] & 0x3F == 0x3C):
+            for ins in self.md.disasm(code[:2] + b'\0' + code[3:], addr, 1):
+                return ins if ins.id != 0 and 'invalid' not in ins.op_str else None
         return None
 
     def add_ref(self, target, src, kind):
@@ -280,6 +292,9 @@ class Tracer:
         if not reg:
             return
         jr = reg.group(1)
+        if not any(re.search(r',' + jr + r'$', p.op_str.replace(' ', '')) for p in prev):
+            self.dispatch.add((ins.address, jr, 'routine', ins.address))     # the register is loaded before a branch: other_paths
+            return
         for i in range(len(prev) - 1, -1, -1):
             p = prev[i]
             po = p.op_str.replace(' ', '')
@@ -292,6 +307,7 @@ class Tracer:
                     if q.mnemonic.startswith('lea') and m0:
                         self.push(int(m0.group(1), 16), q.address, 'code')
                         self.resolved[ins.address] = 'lea'
+                self.dispatch.add((ins.address, jr, 'routine', ins.address))
                 return
             if p.mnemonic == 'movea.l' and po.startswith('#$'):
                 # the same with movea.l #A,aJ
@@ -300,6 +316,7 @@ class Tracer:
                     if q.mnemonic == 'movea.l' and m0 and in_rom(int(m0.group(1), 16)):
                         self.push(int(m0.group(1), 16), q.address, 'code')
                         self.resolved[ins.address] = 'lea'
+                self.dispatch.add((ins.address, jr, 'routine', ins.address))
                 return
             if p.mnemonic not in ('movea.l', 'move.l'):
                 return                          # jump register set by something else
@@ -329,7 +346,52 @@ class Tracer:
                         # several leas in a row (lea A ; test ; bcc ; lea B): each one is a table
                         self.pending_tables.append((int(m3.group(1), 16), q.address))
                         self.resolved[ins.address] = 'long table'
+                self.dispatch.add((p.address, base, 'table', ins.address))
             return
+
+    def other_paths(self):
+        """A computed jump can be reached by several branches that load different addresses (lea A ; bra L ; lea B ; L: movea.l (a0,d0.w),a1 ; jsr (a1)),
+        while indirect_jump() only sees the instructions just before it. This follows every way back to the jump, up to 60 instructions, and
+        takes the table (or the routine) loaded on each one. Returns True when something new was found."""
+        new = False
+        for start, reg, kind, jump in sorted(self.dispatch):
+            todo, seen = [start], {start}
+            while todo and len(seen) < 60:
+                a = todo.pop()
+                before = {s for s, k in self.refs.get(a, ()) if k == 'code' and s in self.insn and self.insn[s].mnemonic[0] in 'bd'
+                          and not self.insn[s].mnemonic.startswith('bsr')}
+                o = a - 1 - BASE
+                p = self.owner[o] if o >= 0 else None
+                if p is not None and p in self.insn and p + self.insn[p].size == a \
+                        and self.insn[p].mnemonic not in STOPPERS and not self.insn[p].mnemonic.startswith('bra'):
+                    before.add(p)
+                for s in before - seen:
+                    seen.add(s)
+                    ins = self.insn[s]
+                    if not re.search(r'(^|,)' + reg + r'$|\(' + reg + r'\)\+|-\(' + reg + r'\)', ins.op_str.replace(' ', '')) \
+                            or ins.mnemonic[:3] in ('cmp', 'tst'):
+                        todo.append(s)
+                        continue
+                    m2 = re.match(r'^\((a\d),d\d\.w\),a\d$', ins.op_str.replace(' ', '')) if kind == 'routine' and ins.mnemonic == 'movea.l' else None
+                    if m2 and (s, m2.group(1), 'table', jump) not in self.dispatch:
+                        self.dispatch.add((s, m2.group(1), 'table', jump))
+                        new = True
+                    v = self.address_loaded(ins)             # reg is set here: a constant address, or the end of this way
+                    if v is None or not in_rom(v) or v < 0x200 or v % 2 or (s, kind) in self.paths_done or v in self.hints.get('data', ()):
+                        continue
+                    self.paths_done.add((s, kind))
+                    if kind == 'routine' or v in self.tables:
+                        self.resolved.setdefault(jump, 'lea' if kind == 'routine' else 'long table')
+                    if kind == 'table' and v not in self.tables:
+                        first = struct.unpack('>I', self.rom[v - BASE:v - BASE + 4])[0]
+                        if first in self.insn or in_rom(first) and first >= 0x200 and first % 2 == 0 and speculative_ok(self, first):
+                            self.long_table(v, s)
+                            self.resolved.setdefault(jump, 'long table')
+                            new = True
+                    elif kind == 'routine' and v not in self.insn and self.owner[v - BASE] is None and speculative_ok(self, v):
+                        self.push(v, s, 'code')
+                        new = True
+        return new
 
     @staticmethod
     def address_loaded(ins):
@@ -649,7 +711,8 @@ def load_hints(path):
         elif key == 'a4':
             hints['a4'].add(val)
         elif key == 'data':             # never trace this address as code
-            hints['data'].add(val)
+            end = int(parts[2].lstrip('$'), 16) if len(parts) > 2 else val + 1      # data ADDR [END]: END is the first address after the data
+            hints['data'].update(range(val, end, 2))
         elif key == 'spawner':
             hints['spawner'].add(val)          # spawner ADDR [REGISTER]: the routine is received in a0, or in this register
             if len(parts) > 2:
@@ -674,6 +737,10 @@ def trace(rom, hints):
     # cartridge header entry points: one jmp each, called by the system ROM
     for a in HEADER_ENTRIES:
         t.push(BASE + a)
+    # security code of the cartridge, called by the system ROM through the address at $182 (its a5 is not the one of the game: foreign_a5)
+    v = struct.unpack('>I', rom[0x182:0x186])[0]
+    if in_rom(v) and v % 2 == 0 and v >= 0x200:
+        t.push(v, BASE + 0x182, 'code')
     for e in hints['entry']:
         t.push(e)
     t.run()
@@ -699,7 +766,7 @@ def trace(rom, hints):
     while before != len(t.insn):      # the speculative pass finds routines that store others: go round until nothing is new
         before = len(t.insn)
         # object state routines: every move.l #routine,(a6) found so far, until no new one appears
-        while t.pushed - pea_done or t.state_ptrs - done or t.state_machines - sm_done or (config.C['find_spawners'] and (t.find_spawners() or t.slot_routines() or t.find_tables())):
+        while t.other_paths() or t.pushed - pea_done or t.state_ptrs - done or t.state_machines - sm_done or (config.C['find_spawners'] and (t.find_spawners() or t.slot_routines() or t.find_tables())):
             t.run()
             for v in sorted(t.state_machines - sm_done):
                 sm_done.add(v)

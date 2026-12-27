@@ -1,6 +1,7 @@
-# Debug switches
+# Hidden features: debug switches and an unused scene
 
-Bytes that the finished game tests and never sets. Menus are in [menus.md](menus.md), button codes in [codes.md](codes.md).
+What the MVS program holds and nobody can reach, in home or arcade mode. The game has two program ROMs, so each one is judged on its own
+(owner's rule). Menus are in [menus.md](menus.md), button codes in [codes.md](codes.md).
 
 ## Master switch: byte `$0000FF` = `$DB`
 
@@ -38,6 +39,14 @@ The Japanese names are in half-width kana.
 | HIT STATUS | `$10390D` | prints the positions and boxes used for hits | seen | C |
 | HIT_CHE CK | `$10390C` | two large boxes with VPOS, HPOS, VBIG, HBIG, FLIP | seen | C |
 | MUTEKI (invincible) | `$103931` | puts `$FF` in byte 9 of the player, the invincibility timer | about 2900 frames without losing a life; two lives lost without it, or without STATPRINT | C |
+
+## Hidden scene: the opening story
+
+`$02022A` plays the whole opening: "The following is a story of fantasy.", the book with the seal, Gal Agiese, "IT IS AN AGE OF TURMOIL." and the old man
+with Elta. It has a Japanese and an English version, chosen by the country code. **Nothing calls it in the MVS program.** The AES program calls its own
+copy (`$02005C`) at `$00C0AE`, right after HOW TO PLAY; the MVS code has the same instructions around, without this call. Seen in MAME (C, forced on MVS):
+with the call put back in place of HOW TO PLAY (`PATCH=C0AC=4EB90002022A`), the MVS cartridge plays the scene to its end and goes on to the first stage.
+It is not a debug tool. No player can reach it with this program, so it is hidden here; in the AES program it is a genuine scene.
 
 ## Development code that nothing calls
 

@@ -23,6 +23,7 @@ DEFAULTS = {
     'set': '',                      # MAME set name
     'program': [],                  # [file, size] of the P ROMs, in the order they are joined (linear, up to 1 MB)
     'banks': [],                    # P ROMs switched at $200000: not traced yet, listed so that nobody forgets them
+    'builds': {},                   # other versions of the game (AES program, revision, prototype): tools/port.py
     'size': None,                   # bytes of the joined program; default: the size of the file given to the tool
     'base_register': 'a5',          # register that holds the base of the work RAM for the whole program ('a6' in Magician Lord)
     'a5_base': None,                # address held in it; default: the `lea $10xxxx,a5` that makes more than half of them, else none
@@ -37,7 +38,7 @@ DEFAULTS = {
     'state_field': r'(\$[0-9a-f]+)?\(a6\)',   # regular expression: where `move.l #routine` stores the next routine of an object
     'pointer_fields': [], 'pointer_or_number_fields': [], 'speeds': [], 'data_register_pointers': [],
     'cover_runs': {},               # more runs for `mame.py cover`: {name: {variable of mame_run.lua: value}}, for instance a forced start on each stage;
-                                    # LAST (frames) may be shorter than the other runs
+                                    # LAST = its length in frames. A run that writes in memory is forced: name it forced_...
     'speculative_pointers': 'movea',  # 'movea' or 'all': immediates followed by the speculative pass
 }
 

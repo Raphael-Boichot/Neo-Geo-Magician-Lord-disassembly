@@ -1,6 +1,6 @@
-# Debug switches of the AES program
+# Hidden features of the AES program: debug switches
 
-The same as in the MVS program: what each one does is explained in [the MVS page](../../docs/debug_switches.md). Here are the addresses in this program.
+Nobody can reach these with this program, in home or arcade mode. The same as in the MVS program: what each one does is explained in [the MVS page](../../docs/debug_switches.md). Here are the addresses in this program.
 The master switch is byte `$0000FF` = `$DB` (`$FF` in the cartridge). Debug menu and MUTEKI seen in MAME on this program (`ROMPOKES=FF=DB`, C);
 the other rows are read in the code, which is identical to that of the MVS program apart from the addresses (I).
 
