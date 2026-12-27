@@ -7,8 +7,8 @@
 	.equ	ram_100008,0x100008
 	.equ	ram_100028,0x100028
 	.equ	ram_100074,0x100074
-	.equ	ram_100204,0x100204
-	.equ	ram_100206,0x100206
+	.equ	Frame_Counter,0x100204
+	.equ	Frame_CounterLow,0x100206
 	.equ	ram_100207,0x100207
 	.equ	ram_100208,0x100208
 	.equ	ram_10020C,0x10020C
@@ -22,10 +22,11 @@
 	.equ	ram_10024A,0x10024A
 	.equ	ram_10024C,0x10024C
 	.equ	ram_10024E,0x10024E
-	.equ	ram_100280,0x100280
+	.equ	Pad_Previous,0x100280
 	.equ	ram_100281,0x100281
-	.equ	ram_100282,0x100282
+	.equ	Pad_Held,0x100282
 	.equ	ram_100283,0x100283
+	.equ	Pad_RepeatTimer,0x100284
 	.equ	ram_100286,0x100286
 	.equ	ram_100287,0x100287
 	.equ	ram_100290,0x100290
@@ -38,25 +39,26 @@
 	.equ	ram_100297,0x100297
 	.equ	ram_100298,0x100298
 	.equ	ram_10029A,0x10029A
-	.equ	ram_1002A0,0x1002A0
-	.equ	ram_1002A2,0x1002A2
-	.equ	ram_1002A4,0x1002A4
-	.equ	ram_1002A6,0x1002A6
-	.equ	ram_1002B0,0x1002B0
-	.equ	ram_1002B8,0x1002B8
+	.equ	Sound_LastFrame,0x1002A0
+	.equ	Sound_QueueIn,0x1002A2
+	.equ	Sound_QueueOut,0x1002A4
+	.equ	Sound_LastCode,0x1002A6
+	.equ	Sound_QueueData,0x1002A7
+	.equ	Objects_List,0x1002B0
+	.equ	Objects_List2,0x1002B8
 	.equ	ram_1002C0,0x1002C0
 	.equ	ram_1002C1,0x1002C1
 	.equ	ram_1002C2,0x1002C2
 	.equ	ram_1002C3,0x1002C3
 	.equ	ram_1002C6,0x1002C6
 	.equ	ram_1002C7,0x1002C7
-	.equ	ram_1002C9,0x1002C9
-	.equ	ram_1002CA,0x1002CA
-	.equ	ram_1002CE,0x1002CE
-	.equ	ram_1002D0,0x1002D0
-	.equ	ram_1002D4,0x1002D4
+	.equ	Demo_PadMode,0x1002C9
+	.equ	Demo_Pad1Pointer,0x1002CA
+	.equ	Demo_Pad1Count,0x1002CE
+	.equ	Demo_Pad2Pointer,0x1002D0
+	.equ	Demo_Pad2Count,0x1002D4
 	.equ	ram_1002D8,0x1002D8
-	.equ	ram_100500,0x100500
+	.equ	Objects_Order,0x100500
 	.equ	ram_100B00,0x100B00
 	.equ	ram_100B01,0x100B01
 	.equ	ram_100B02,0x100B02
@@ -146,8 +148,8 @@
 	.equ	ram_100BD5,0x100BD5
 	.equ	ram_100BD6,0x100BD6
 	.equ	ram_100BD8,0x100BD8
-	.equ	ram_100C04,0x100C04
-	.equ	ram_100C05,0x100C05
+	.equ	Game_State,0x100C04
+	.equ	Stage_Number,0x100C05
 	.equ	ram_100C06,0x100C06
 	.equ	ram_100C08,0x100C08
 	.equ	ram_100C0A,0x100C0A
@@ -159,20 +161,20 @@
 	.equ	ram_100C16,0x100C16
 	.equ	ram_100C1A,0x100C1A
 	.equ	ram_100C1E,0x100C1E
-	.equ	ram_100C1F,0x100C1F
-	.equ	ram_100C20,0x100C20
-	.equ	ram_100C24,0x100C24
+	.equ	Game_StartLives,0x100C1F
+	.equ	Random_Seed,0x100C20
+	.equ	Section_Restart,0x100C24
 	.equ	ram_100C5C,0x100C5C
-	.equ	ram_100C63,0x100C63
-	.equ	ram_100C64,0x100C64
+	.equ	Game_Difficulty,0x100C63
+	.equ	Game_LivesSetting,0x100C64
 	.equ	ram_100C65,0x100C65
 	.equ	ram_100C66,0x100C66
 	.equ	ram_100C67,0x100C67
-	.equ	ram_100C68,0x100C68
+	.equ	Lspc_ModeCopy,0x100C68
 	.equ	ram_100C6A,0x100C6A
 	.equ	ram_100C6C,0x100C6C
 	.equ	ram_100C6E,0x100C6E
-	.equ	ram_100C6F,0x100C6F
+	.equ	Game_SeenHowToPlay,0x100C6F
 	.equ	ram_100C70,0x100C70
 	.equ	ram_100C74,0x100C74
 	.equ	ram_100C78,0x100C78
@@ -204,7 +206,7 @@
 	.equ	ram_100DF8,0x100DF8
 	.equ	ram_100DFC,0x100DFC
 	.equ	ram_100E00,0x100E00
-	.equ	ram_100F00,0x100F00
+	.equ	Flag_Bits,0x100F00
 	.equ	ram_101000,0x101000
 	.equ	ram_101013,0x101013
 	.equ	ram_101100,0x101100
@@ -240,33 +242,33 @@
 	.equ	ram_10381C,0x10381C
 	.equ	ram_10381E,0x10381E
 	.equ	ram_10381F,0x10381F
-	.equ	ram_103820,0x103820
-	.equ	ram_103823,0x103823
+	.equ	Game_Player,0x103820
+	.equ	Player_Mode,0x103823
 	.equ	ram_103824,0x103824
 	.equ	ram_103825,0x103825
 	.equ	ram_103826,0x103826
-	.equ	ram_103827,0x103827
-	.equ	ram_10383C,0x10383C
-	.equ	ram_103900,0x103900
+	.equ	Player_Blink,0x103827
+	.equ	Player_Block,0x10383C
+	.equ	Pad1_Now,0x103900
 	.equ	ram_103901,0x103901
 	.equ	ram_103902,0x103902
-	.equ	ram_103903,0x103903
-	.equ	ram_103904,0x103904
+	.equ	Pad1_BHeldFrames,0x103903
+	.equ	Pad2_Now,0x103904
 	.equ	ram_103905,0x103905
 	.equ	ram_103906,0x103906
-	.equ	ram_103907,0x103907
-	.equ	ram_103908,0x103908
+	.equ	Pad2_BHeldFrames,0x103907
+	.equ	Player_Pad,0x103908
 	.equ	ram_103909,0x103909
 	.equ	ram_10390A,0x10390A
 	.equ	ram_10390B,0x10390B
-	.equ	ram_10390C,0x10390C
-	.equ	ram_10390D,0x10390D
+	.equ	Debug_HitCheck,0x10390C
+	.equ	Debug_HitStatus,0x10390D
 	.equ	ram_103918,0x103918
 	.equ	ram_10391A,0x10391A
-	.equ	ram_10391C,0x10391C
-	.equ	ram_10391D,0x10391D
-	.equ	ram_10391E,0x10391E
-	.equ	ram_10391F,0x10391F
+	.equ	Debug_Flag391C,0x10391C
+	.equ	Debug_Flag391D,0x10391D
+	.equ	Debug_Flag391E,0x10391E
+	.equ	Debug_TestChar,0x10391F
 	.equ	ram_103920,0x103920
 	.equ	ram_103922,0x103922
 	.equ	ram_103924,0x103924
@@ -275,8 +277,8 @@
 	.equ	ram_10392A,0x10392A
 	.equ	ram_10392E,0x10392E
 	.equ	ram_10392F,0x10392F
-	.equ	ram_103930,0x103930
-	.equ	ram_103931,0x103931
+	.equ	Debug_UnderCheck,0x103930
+	.equ	Debug_MutekiOn,0x103931
 	.equ	ram_103940,0x103940
 	.equ	ram_103942,0x103942
 	.equ	ram_103944,0x103944
@@ -295,28 +297,28 @@
 	.equ	ram_10396C,0x10396C
 	.equ	ram_10396E,0x10396E
 	.equ	ram_103970,0x103970
-	.equ	ram_103980,0x103980
-	.equ	ram_103982,0x103982
-	.equ	ram_103983,0x103983
-	.equ	ram_103984,0x103984
-	.equ	ram_103985,0x103985
-	.equ	ram_103986,0x103986
-	.equ	ram_103987,0x103987
-	.equ	ram_103988,0x103988
+	.equ	Debug_PowerChange,0x103980
+	.equ	Debug_SpeedChange,0x103982
+	.equ	Debug_JumpChange,0x103983
+	.equ	Debug_VBigChange,0x103984
+	.equ	Debug_HBigChange,0x103985
+	.equ	Debug_ElementChange,0x103986
+	.equ	Debug_Transform,0x103987
+	.equ	Debug_StatPrint,0x103988
 	.equ	ram_1039A0,0x1039A0
 	.equ	ram_1039A1,0x1039A1
 	.equ	ram_1039A4,0x1039A4
 	.equ	ram_1039A7,0x1039A7
-	.equ	ram_103A0C,0x103A0C
-	.equ	ram_103C00,0x103C00
+	.equ	Stage_Timer,0x103A0C
+	.equ	Player1_Block,0x103C00
 	.equ	ram_103C0A,0x103C0A
-	.equ	ram_103C80,0x103C80
+	.equ	Player2_Block,0x103C80
 	.equ	ram_103C8A,0x103C8A
 	.equ	ram_103D00,0x103D00
 	.equ	ram_103D04,0x103D04
 	.equ	ram_103D08,0x103D08
 	.equ	ram_103D0C,0x103D0C
-	.equ	ram_104000,0x104000
+	.equ	Player_Object,0x104000
 	.equ	ram_104002,0x104002
 	.equ	ram_104004,0x104004
 	.equ	ram_104008,0x104008
@@ -338,7 +340,7 @@
 	.equ	ram_104188,0x104188
 	.equ	ram_1041A8,0x1041A8
 	.equ	ram_104980,0x104980
-	.equ	ram_104A00,0x104A00
+	.equ	Objects_Pool,0x104A00
 	.equ	ram_10F000,0x10F000
 	.equ	ram_10F300,0x10F300
 	.equ	BIOS_SYSTEM_MODE,0x10FD80

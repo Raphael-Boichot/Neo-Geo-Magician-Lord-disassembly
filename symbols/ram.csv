@@ -1,1 +1,60 @@
 addr,name,tag,note
+100204,Frame_Counter,I,"vertical blanks since the start, 32 bits"
+100206,Frame_CounterLow,I,low word of Frame_Counter
+100280,Pad_Previous,I,"held buttons of the frame before, pads 1 and 2"
+100282,Pad_Held,I,"held buttons, pads 1 and 2"
+100284,Pad_RepeatTimer,I,"frames before a held button repeats, pads 1 and 2"
+1002A0,Sound_LastFrame,I,frame of the last code put in the queue
+1002A2,Sound_QueueIn,I,where the next code goes in the queue
+1002A4,Sound_QueueOut,I,next code to send
+1002A6,Sound_LastCode,I,last code put in the queue
+1002A7,Sound_QueueData,I,"sound queue, 9 bytes"
+1002B0,Objects_List,I,"first list: first and last object, first and last sprite"
+1002B8,Objects_List2,I,"second list, as Objects_List"
+1002C9,Demo_PadMode,I,"low half pad 1, high half pad 2: 0 real pad, 1 plays a demo, 2 and more records one (development RAM)"
+1002CA,Demo_Pad1Pointer,I,next entry of the demo of pad 1
+1002CE,Demo_Pad1Count,I,frames left for the entry
+1002D0,Demo_Pad2Pointer,I,next entry of the demo of pad 2
+1002D4,Demo_Pad2Count,I,frames left for the entry
+100500,Objects_Order,I,"addresses of the objects, in the order of priority"
+100C04,Game_State,C,"state run by Game_RunStates, 0 to 11"
+100C05,Stage_Number,C,"stage, 0 to 7"
+100C1F,Game_StartLives,I,"lives at the start, from the soft DIP"
+100C20,Random_Seed,I,seed of Random_Next
+100C24,Section_Restart,I,place of the stage where the player starts again
+100C63,Game_Difficulty,C,"LEVEL soft DIP, minus 1"
+100C64,Game_LivesSetting,I,lives soft DIP
+100C68,Lspc_ModeCopy,I,"copy of the value written in REG_LSPCMODE, bit 3 stops the automatic animation"
+100C6F,Game_SeenHowToPlay,I,"bit 0 player 1, bit 1 player 2: HOW TO PLAY already shown"
+100CBD,Sound_SectionMusic,I,music kept for a restart in the section
+100F00,Flag_Bits,I,"2048 flags, set by Flag_Set"
+103820,Game_Player,I,bit 7 player 2 plays; bits 0 and 1 players in the game
+103823,Player_Mode,I,"0 to 5, routine of the player object"
+103827,Player_Blink,I,"frame counter of the player, for blinking"
+10383C,Player_Block,I,address of the block of the current player
+103900,Pad1_Now,I,"held, pressed, repeat of pad 1"
+103903,Pad1_BHeldFrames,I,frames button B of pad 1 is held
+103904,Pad2_Now,I,"held, pressed, repeat of pad 2"
+103907,Pad2_BHeldFrames,I,frames button B of pad 2 is held
+103908,Player_Pad,I,"pad of the current player: held, pressed, repeat"
+10390C,Debug_HitCheck,C,HIT_CHECK item of the debug menu
+10390D,Debug_HitStatus,C,HIT STATUS item of the debug menu
+10391C,Debug_Flag391C,?,"flag of the earlier debug menu, purpose not known"
+10391D,Debug_Flag391D,?,"flag of the earlier debug menu, purpose not known"
+10391E,Debug_Flag391E,?,"flag of the earlier debug menu, purpose not known"
+10391F,Debug_TestChar,C,test character item: the stick changes the animation number
+103930,Debug_UnderCheck,C,UNDER CHECK item: freezes the game and prints values
+103931,Debug_MutekiOn,C,MUTEKI item: invincible
+103980,Debug_PowerChange,C,POWER CHANGE item
+103982,Debug_SpeedChange,C,change speed item
+103983,Debug_JumpChange,C,change jump item
+103984,Debug_VBigChange,C,V BIG CHANGE item
+103985,Debug_HBigChange,C,H BIG CHANGE item
+103986,Debug_ElementChange,C,change element item
+103987,Debug_Transform,C,transform item
+103988,Debug_StatPrint,C,STATPRINT item: without it no other item works
+1039FC,Stage_Timer,I,"frames left: set at the start of a stage, by a transformation and by a boss"
+103B00,Player1_Block,I,"lives, form, speed, jump, element, health, invincibility..."
+103C00,Player2_Block,I,as Player1_Block
+104000,Player_Object,C,object of the player; objects are $80 bytes
+104A00,Objects_Pool,I,objects of the enemies and shots

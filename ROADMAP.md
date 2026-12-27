@@ -4,8 +4,8 @@ Levels: see [SKILL.md](SKILL.md). `done` only when the test holds in full.
 
 | ROM | L0 | L1 | L2 | L3 | L4 | L5 | L6 |
 |---|---|---|---|---|---|---|---|
-| P (68000), MVS `005-pg1.p1` | done | | partial: 32,321 instructions, no computed jump unresolved, nothing executed outside the trace; 15,155 (46.9 %) seen running in MAME | | | | |
-| P (68000), AES `005-p1.p1` | done | | partial: instructions traced: 32,054, no computed jump unresolved, nothing executed outside the trace; 14,434 (45 %) seen running in MAME | | | | |
+| P (68000), MVS `005-pg1.p1` | done | | partial: 32,321 instructions, no computed jump unresolved, nothing executed outside the trace; 15,155 (46.9 %) seen running in MAME | partial: 181 routines named (hidden features, main loop, most called) | partial: 59 RAM addresses named | | |
+| P (68000), AES `005-p1.p1` | done | | partial: instructions traced: 32,054, no computed jump unresolved, nothing executed outside the trace; 14,434 (45 %) seen running in MAME | partial: 176 routines named, carried from MVS | partial: 58 RAM addresses named | | |
 | M1 (Z80) | not started | | | | | | |
 | S1, C (graphics) | not started | | | | | | |
 | V (samples) | not started | | | | | | |
@@ -27,3 +27,5 @@ Closed subjects and what remains in each, one line each (stop rule of SKILL.md).
   the MVS ones by matching the code. Runs with the MVS system ROM: an AES system ROM was not tried.
 - [Differences between the two programs](docs/aes_mvs_differences.md): one table of the AES program and four data blocks are not read yet.
 - About 45 entries marked "nothing calls it" in `tools/hints.txt` were traced from reading alone.
+- Names (step 7) are limited on purpose, at the owner's choice: main routines only, small labels stay automatic. GameFAQs could not be read, so no
+  enemy, boss or move is named after a guide.

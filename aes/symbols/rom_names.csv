@@ -1,1 +1,177 @@
 addr,name,tag,note
+007000,Game_User,W,"USER entry of the header: the system ROM asks for init, demo or title in BIOS_USER_REQUEST"
+007078,Game_PlayerStart,W,PLAYER_START entry of the header: a start button was accepted
+007084,Game_DemoEnd,W,DEMO_END entry of the header: the system ROM is about to end the demo
+007086,Game_CoinSound,W,COIN_SOUND entry of the header: a coin was inserted
+0072EA,Bios_ReadCalendar,W,calls READ_CALENDAR of the system ROM (name carried by port.py)
+0072F6,Bios_Card,W,calls CARD of the system ROM (name carried by port.py)
+007302,Bios_CardError,W,calls CARD_ERROR of the system ROM (name carried by port.py)
+00730E,Header_SecurityCode,W,security code that every cartridge holds: the system ROM compares its 122 bytes with its own copy ($C146A2 in the SP-S2) and the game never runs it
+007388,Dev_Reset,I,"start code of the development board, writes $DB in the debug byte $0000FF; nothing calls it (name carried by port.py)"
+0073A2,Dev_Start,I,"second start code of the development board, goes through the hardware check; nothing calls it (name carried by port.py)"
+007408,VBlank_Handler,W,level 1 interrupt: vertical blank
+00744A,Timer_Handler,W,level 2 interrupt: timer
+007454,Spurious_Handler,I,level 3 interrupt: acknowledges it (name carried by port.py)
+00745E,Palette_Load,I,"copies d2 palettes, from number d0 of the ROM table to palette d1, after a vertical blank (name carried by port.py)"
+0074A0,Pad1_Read,I,"reads pad 1 (d0 held, d1 pressed, d2 repeat) or plays or records a demo, see Demo_PadMode (name carried by port.py)"
+007536,Pad2_Read,I,"pad 2, as Pad1_Read (name carried by port.py)"
+0075E2,Pad_Edges,I,works out pressed and repeat from the held buttons (name carried by port.py)
+00761C,Demo_StartPads,I,puts both demo pads at their start (name carried by port.py)
+00763C,Hardware_Init,I,"clears the work RAM, the palettes and the video RAM, starts the sound queue and the pads (name carried by port.py)"
+007698,Mem_FillLong,I,"writes d1 to d0 + 1 long words at a0, kicks the watchdog (name carried by port.py)"
+0076A6,Vram_Fill,I,writes d1 to d0 + 1 words of video RAM from address a0 (name carried by port.py)
+00773E,Palette_FadeOut,?,"fade of all the palettes, jumps to $0145BC (name carried by port.py)"
+007744,Text_ByteToHex,I,"byte d0 to two hexadecimal digits, in d1 and d0 (name carried by port.py)"
+00776E,Fix_Clear,I,fills the visible fix layer with blank tile $520 (name carried by port.py)
+007796,Fix_PrintInline,I,"prints the text that follows the call: position, characters, $FF ends, $FC position and $FE palette codes (name carried by port.py)"
+00780A,Fix_PrintDown,I,"prints d2 + 1 characters of a0 downwards, at d0, with palette and bank d1 (name carried by port.py)"
+00780E,Fix_PrintRight,I,"prints d2 + 1 characters of a0 to the right, at d0, with palette and bank d1 (name carried by port.py)"
+00782C,Objects_DrawList2,I,draws the objects of the second list as sprites (name carried by port.py)
+007832,Objects_Draw,I,draws the objects of the first list as sprites (name carried by port.py)
+007990,Sprite_FlipX,I,"horizontal edges of an object, by the flip bits of its byte $21 (name carried by port.py)"
+0079EE,Sprite_FlipY,I,"vertical edges of an object, by the flip bits of its byte $21 (name carried by port.py)"
+0084D0,Sprite_FillTiles,I,writes the tiles of a scaled strip in the video RAM (name carried by port.py)
+009294,Objects_SortList2,I,sorts the second list by priority (name carried by port.py)
+00929A,Objects_Sort,I,sorts the first list by priority (name carried by port.py)
+009318,Objects_RunList2,I,calls the routine of each object of the second list (name carried by port.py)
+00931E,Objects_Run,I,"calls the routine of each active object of the first list, a5 = object (name carried by port.py)"
+009350,Objects_FreeList2,I,frees every object of the second list (name carried by port.py)
+009356,Objects_Free,I,frees every object of the first list and hides its sprites (name carried by port.py)
+009376,Object_CreateInline,I,"finds a free object in the range that follows the call and fills it from the data there; a1 = object, not zero if none (name carried by port.py)"
+0093DA,Sprites_Hide,I,height 0 for sprites d0 to d1 (name carried by port.py)
+009400,Objects_SetList2,I,sets the range of objects and sprites of the second list (name carried by port.py)
+009406,Objects_SetList,I,sets the range of objects and sprites of the first list (name carried by port.py)
+00943A,Object_Move,I,"adds the speeds to the position, then the accelerations to the speeds (name carried by port.py)"
+00948A,Object_FindHit,I,"looks for an object of the list a0, d0 + 1 entries, that touches the object a5 (name carried by port.py)"
+0099A6,Sound_Queue,I,"puts code d0 in the sound queue, once in a frame (name carried by port.py)"
+0099E2,Sound_SendNext,I,sends the next code of the queue to the Z80 (name carried by port.py)
+009A9A,Plane2_Hide,I,hides the sprites of plane 2 (name carried by port.py)
+009AA0,Plane3_Hide,I,hides the sprites of plane 3 (name carried by port.py)
+009AA6,Plane1_Hide,I,hides the sprites of plane 1 (name carried by port.py)
+00A2F6,Plane2_SetMap,I,map of plane 2 (name carried by port.py)
+00A2FC,Plane3_SetMap,I,map of plane 3 (name carried by port.py)
+00A302,Plane1_SetMap,I,map of plane 1 (name carried by port.py)
+00A340,Plane2_Position,I,writes the position of plane 2 (name carried by port.py)
+00A346,Plane3_Position,I,writes the position of plane 3 (name carried by port.py)
+00A34C,Plane1_Position,I,writes the position of plane 1 (name carried by port.py)
+00A420,Plane2_Draw,I,"draws plane 2 at d1, d2 (name carried by port.py)"
+00A426,Plane3_Draw,I,"draws plane 3 at d1, d2 (name carried by port.py)"
+00A42C,Plane1_Draw,I,"draws plane 1 at d1, d2 (name carried by port.py)"
+00A4EE,Debug_ColourTable,I,"COL TBL screen, opened with P1 Select when the debug byte is $DB (forced) (name carried by port.py)"
+00AB28,Dev_ClearPaletteLog,I,debug byte $DB only: fills the palette list at $000900 (development RAM) (name carried by port.py)
+00AB40,Dev_LogPalettes,I,"debug byte $DB only: keeps the number of each palette loaded at $000900, for the colour table (name carried by port.py)"
+00AC88,Dev_HardCheck,I,"HARD CHECK of the development board: PROG, WORK, VRAM, PALETTE, pads, DIP switches, sound codes (name carried by port.py)"
+00B116,VBlank_Wait,I,"waits for one vertical blank, calls SYSTEM_IO and sends the next sound code (name carried by port.py)"
+00B118,VBlank_WaitFrames,I,"waits d0 + 1 vertical blanks, as VBlank_Wait (name carried by port.py)"
+00B1D0,MemCard_AskSave,I,asks if the game is to be kept on the memory card (name carried by port.py)
+00B22E,MemCard_AskLoad,I,looks for a saved game on the memory card and offers the stage (name carried by port.py)
+00BA14,Flag_Set,I,sets bit d0 of the flags at $100F00 (name carried by port.py)
+00BA2C,Flag_Test,I,tests bit d0 of the flags at $100F00 (name carried by port.py)
+00BA44,Flag_Clear,I,clears bit d0 of the flags at $100F00 (name carried by port.py)
+00BA74,Object_Create,I,"finds a free object from $104A00, 40 places; a1 = object, not zero if none (name carried by port.py)"
+00BAA0,Object_CreateFront,I,"same from $105E00, 21 places (name carried by port.py)"
+00BAFC,Object_Free,I,"frees the object a5, first routine of every new object (name carried by port.py)"
+00BB02,Request_Init,I,"USER request 0: clears the RAM, reads the calendar (name carried by port.py)"
+00BB32,Request_Demo,I,"USER request 2: eyecatcher screens, demo play and ranking in a loop of the system ROM (name carried by port.py)"
+00BB5E,Request_Title,I,USER request 3: title screen until a player starts (name carried by port.py)
+00BB7E,Player_Start,I,"PLAYER_START: gives the lives, writes BIOS_PLAYER_MOD and the start flags (name carried by port.py)"
+00BBF2,Player1_Start,I,player 1 enters the game (name carried by port.py)
+00BC12,Player2_Start,I,player 2 enters the game (name carried by port.py)
+00BC76,Demo_Play,I,"demo: the game played from a recorded pad, 960 frames at most (name carried by port.py)"
+00BE1C,Demo_Title,I,title screen of the demo (name carried by port.py)
+00BE32,Demo_Ranking,I,ranking screen of the demo (name carried by port.py)
+00BE54,Game_Play,I,"a game from its start to its end, then back to the system ROM (name carried by port.py)"
+00BE9C,Game_RunStates,I,main loop: calls the routine of Game_State until the state is 8 (name carried by port.py)
+00BF08,State_Quit,I,state 6: goes to state 8 (name carried by port.py)
+00BF10,Bios_SetPlayerMod,I,writes d0 in BIOS_PLAYER_MOD of the current player (name carried by port.py)
+00BF3C,State_11,?,"state 11, set at $034A56: screen that ends after 1200 frames or on a choice, then a new section (name carried by port.py)"
+00BF4A,State_Continue,I,"state 4: a player has no life left, continue or game over (name carried by port.py)"
+00BFD4,State_GameOver,I,"state 5: memory card question, then as state 10 (name carried by port.py)"
+00BFDA,State_NameEntry,I,"state 10: name entry, then the other player or the end (name carried by port.py)"
+00C036,State_Ending,I,state 7: ending (name carried by port.py)
+00C04C,State_HowToPlay,I,"state 9: stage choice and HOW TO PLAY, once for each player (name carried by port.py)"
+00C0D8,HowToPlay_Play,I,"HOW TO PLAY demonstration, a button skips it (name carried by port.py)"
+00C25A,Players_Reset,I,new game for both players (name carried by port.py)
+00C278,Player1_Reset,I,new game for player 1 (name carried by port.py)
+00C28C,Player2_Reset,I,new game for player 2 (name carried by port.py)
+00C2A0,State_NewGame,I,state 3: clears both players (name carried by port.py)
+00C2B0,State_StartSection,I,state 0: prepares the stage and the player (name carried by port.py)
+00C4AC,State_StageClear,I,state 2: STAGE CLEAR! and next stage (name carried by port.py)
+00C53C,Game_Frame,I,"one frame: vertical blank, planes, sprites, pads, objects (name carried by port.py)"
+00C5EE,Pads_Read,I,reads both pads and counts the frames button B is held (name carried by port.py)
+00C660,State_Play,I,"state 1: one frame of play, then pause and death tests (name carried by port.py)"
+00C744,Player_GetState,I,a4 = saved state of the current player ($101300 or $101380) (name carried by port.py)
+00C756,Stage_SetTimer,I,starts Stage_Timer for the stage (name carried by port.py)
+00C7BC,Game_PauseOn,I,"stops the picture and the sound, prints PAUSE (name carried by port.py)"
+00C7F2,Game_PauseOff,I,ends the pause (name carried by port.py)
+00C836,Game_InitRAM,I,"clears the RAM but keeps the ranking, then copies the soft DIPs (name carried by port.py)"
+00C8F6,RAM_Clear,I,clears the work RAM and starts the variables (name carried by port.py)
+00CA02,Debug_LoadMeter,I,debug byte $DB only: draws tile d0 at the left side during the frame; probably a processor load meter (forced) (name carried by port.py)
+00CA32,Stage_PrintIntro,I,prints the player's number and the name of the stage (name carried by port.py)
+00CF0C,Stage_SetAnimSpeed,I,writes the automatic animation speed of the stage (name carried by port.py)
+00CF44,Sound_Play,I,"sound code d0, silent in the demo when the settings ask for it (name carried by port.py)"
+00CF74,Player_Update,I,"routine of the player object: pad, block, then the mode at $103823 (name carried by port.py)"
+00D0A0,Player_Create,I,creates the player object at $104000 (name carried by port.py)
+00D11C,Player_Appear,I,puts the player in the stage with full health when it has none (name carried by port.py)
+00D2AA,Player_CheckHits,I,looks for an object that touches the player: damage or item (name carried by port.py)
+00D53A,Player_SetAnim,I,starts animation d0 of the player (name carried by port.py)
+00D55E,Player_StepAnim,I,next frame of the animation of the player (name carried by port.py)
+00D846,Player_GetSpeed,I,"d0 = vertical speed by byte 2 of the player, used where it climbs (name carried by port.py)"
+00D85C,Player_GetJump,I,"d0 and d1 = speeds of a jump, by byte 3 of the player (name carried by port.py)"
+00D876,Player_GetBoxes,I,"a1 = points used to test the walls, by the form of the player (name carried by port.py)"
+00DCAC,Player_TestCeiling,I,ceiling above the player: puts it back under (name carried by port.py)
+00DDB2,Player_StopAtWall,I,wall in front of the player: horizontal speed 0 (name carried by port.py)
+00DE04,Player_StopAtCeiling,I,player going up against a ceiling: vertical speed 0 (name carried by port.py)
+00DE3E,Player_PointIsType,I,scenery at a point of the player is of type d4 (name carried by port.py)
+00DE60,Player_PointHitsObject,I,"object with bit 0 of its type at the point d6, d7 (name carried by port.py)"
+00DEBE,Player_Gravity,I,"vertical speed less $20, not under -$300 (name carried by port.py)"
+00DECE,Player_DeathEffect,I,sound and pieces when the player dies (name carried by port.py)
+00E02E,Player_FillHealth,I,"health of the normal form, by the difficulty (name carried by port.py)"
+012CAE,Debug_Menu,I,opened with P1 C when the debug byte is $DB (forced); its items work only with STATPRINT on (name carried by port.py)
+012F84,Debug_Flag391C_On,I,item of an earlier debug menu; nothing calls it (name carried by port.py)
+012F8C,Debug_Flag391C_Off,I,item of an earlier debug menu; nothing calls it (name carried by port.py)
+012F92,Debug_TestChar_On,I,item of an earlier debug menu; nothing calls it (name carried by port.py)
+012F9A,Debug_TestChar_Off,I,item of an earlier debug menu; nothing calls it (name carried by port.py)
+012FA0,Debug_Flag391D_On,I,item of an earlier debug menu; nothing calls it (name carried by port.py)
+012FA8,Debug_Flag391D_Off,I,item of an earlier debug menu; nothing calls it (name carried by port.py)
+012FB6,Debug_Flag391E_On,I,item of an earlier debug menu; nothing calls it (name carried by port.py)
+012FBE,Debug_Flag391E_Off,I,item of an earlier debug menu; nothing calls it (name carried by port.py)
+012FCC,Debug_UnderCheck_Toggle,I,item of an earlier debug menu; nothing calls it (name carried by port.py)
+012FDC,Debug_Muteki,I,MUTEKI: keeps the invincibility timer of the player at $FF (forced) (name carried by port.py)
+0157F4,Fix_PrintHex,I,prints d2 + 1 bytes of a0 in hexadecimal (name carried by port.py)
+015840,Debug_OldMenu,I,earlier debug menu whose items are routines; nothing calls it (name carried by port.py)
+016946,Player_DrawHealth,I,health gauge (name carried by port.py)
+01AE18,Stage_LoadPalettes,I,palettes of the stage (name carried by port.py)
+01AF24,Stage_SetObjectLists,I,object lists of the stage (name carried by port.py)
+01AF48,Stage_DrawPlanes,I,maps and first picture of the planes of the stage (name carried by port.py)
+01B250,Form_End,I,end of a transformation: makes the player invincible and creates the object of routine $01B288 (name carried by port.py)
+01B6F6,Form_Update,I,"transformed player: negative when Stage_Timer is over, else counts and takes damage (name carried by port.py)"
+02005C,Story_Play,I,"whole opening story (book, seal, Gal Agiese, old man); called after HOW TO PLAY; nothing calls it in the MVS program (name carried by port.py)"
+022450,Pad_APressed,I,"d0 = 1 when the current player presses A, read from the pad bytes of the system ROM (name carried by port.py)"
+022490,Screen_Step,I,blanks a menu screen and runs one frame of its objects (name carried by port.py)
+0224E2,Object_CreateMenu,I,creates an object for the menus and clears its variables (name carried by port.py)
+022528,Object_Free2,I,frees the object a5 (name carried by port.py)
+026F06,Title_DemoScreen,I,title screen shown by the demo (name carried by port.py)
+026FE8,Title_Screen,I,title screen while a credit waits (name carried by port.py)
+02751E,Continue_Screen,I,"CONTINUE screen, INSERT COIN or PUSH START (name carried by port.py)"
+028A42,NameEntry_Screen,I,name entry and ranking (name carried by port.py)
+029552,Ranking_Screen,I,ranking (name carried by port.py)
+02A90C,Coord_SignExtend,I,"d0, d1 positions to signed long words (name carried by port.py)"
+02AA82,Object_Die,I,"end of an object, by the kind of hit it took (name carried by port.py)"
+02AD44,Scenery_TypeAt,I,"d0 = type of the scenery at the point d0, d1, $FF outside the screen (name carried by port.py)"
+02AE1C,Debug_MoveObjectPad2,I,moves the object with pad 2; nothing calls it (name carried by port.py)
+02B0F8,Object_FacePlayer,I,turns the object to the player (name carried by port.py)
+02B154,Stage_PlayMusic,I,"music of the stage (name carried by port.py)"
+02B1CC,Fix_PrintLarge,I,"prints one large character, 2 by 2 tiles (name carried by port.py)"
+02B5E4,Table_ByDifficulty,I,a0 = entry of the table a0 for the difficulty (name carried by port.py)
+02B5F6,Stage_AddTimer,I,adds to Stage_Timer the value of soft DIP $10FD90 (name carried by port.py)
+02E63A,Object_GetParent,I,a0 = object whose number is in byte $48 (name carried by port.py)
+02E650,Object_GetChild,I,a0 = object whose number is in byte $49 (name carried by port.py)
+02E666,Object_Link,I,"links the object a1 to its creator a5, bytes $48 and $49 (name carried by port.py)"
+02E6D0,Object_OffScreen,I,tells if the object is outside the screen and its margin (name carried by port.py)
+02E6FA,Object_TakeDamage,I,takes the damage of the hit in byte $31 from the object (name carried by port.py)
+02E888,Object_AnimateByType,I,"animation step, table found by bytes $30 and $37 of the object (name carried by port.py)"
+02E922,Object_Animate,I,animation step from the table a0 (name carried by port.py)
+02EEBC,Random_Next,I,"next random number, d0 (name carried by port.py)"
+02EEDA,Object_ToPlayer,I,"d0, d1 = distance from the object to the player (name carried by port.py)"
+02F2DE,Object_CreateChild,I,"creates an object with routine a0 at the place of a5, same speeds (name carried by port.py)"

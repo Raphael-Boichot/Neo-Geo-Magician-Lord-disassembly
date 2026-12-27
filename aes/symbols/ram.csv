@@ -1,1 +1,59 @@
 addr,name,tag,note
+100204,Frame_Counter,I,"vertical blanks since the start, 32 bits (name carried by port.py)"
+100206,Frame_CounterLow,I,low word of Frame_Counter (name carried by port.py)
+100280,Pad_Previous,I,"held buttons of the frame before, pads 1 and 2 (name carried by port.py)"
+100282,Pad_Held,I,"held buttons, pads 1 and 2 (name carried by port.py)"
+100284,Pad_RepeatTimer,I,"frames before a held button repeats, pads 1 and 2 (name carried by port.py)"
+1002A0,Sound_LastFrame,I,frame of the last code put in the queue (name carried by port.py)
+1002A2,Sound_QueueIn,I,where the next code goes in the queue (name carried by port.py)
+1002A4,Sound_QueueOut,I,next code to send (name carried by port.py)
+1002A6,Sound_LastCode,I,last code put in the queue (name carried by port.py)
+1002A7,Sound_QueueData,I,"sound queue, 9 bytes (name carried by port.py)"
+1002B0,Objects_List,I,"first list: first and last object, first and last sprite (name carried by port.py)"
+1002B8,Objects_List2,I,"second list, as Objects_List (name carried by port.py)"
+1002C9,Demo_PadMode,I,"low half pad 1, high half pad 2: 0 real pad, 1 plays a demo, 2 and more records one (development RAM) (name carried by port.py)"
+1002CA,Demo_Pad1Pointer,I,next entry of the demo of pad 1 (name carried by port.py)
+1002CE,Demo_Pad1Count,I,frames left for the entry (name carried by port.py)
+1002D0,Demo_Pad2Pointer,I,next entry of the demo of pad 2 (name carried by port.py)
+1002D4,Demo_Pad2Count,I,frames left for the entry (name carried by port.py)
+100500,Objects_Order,I,"addresses of the objects, in the order of priority (name carried by port.py)"
+100C04,Game_State,I,"state run by Game_RunStates, 0 to 11 (name carried by port.py)"
+100C05,Stage_Number,I,"stage, 0 to 7 (name carried by port.py)"
+100C1F,Game_StartLives,I,"lives at the start, from the soft DIP (name carried by port.py)"
+100C20,Random_Seed,I,seed of Random_Next (name carried by port.py)
+100C24,Section_Restart,I,place of the stage where the player starts again (name carried by port.py)
+100C63,Game_Difficulty,I,"LEVEL soft DIP, minus 1 (name carried by port.py)"
+100C64,Game_LivesSetting,I,lives soft DIP (name carried by port.py)
+100C68,Lspc_ModeCopy,I,"copy of the value written in REG_LSPCMODE, bit 3 stops the automatic animation (name carried by port.py)"
+100C6F,Game_SeenHowToPlay,I,"bit 0 player 1, bit 1 player 2: HOW TO PLAY already shown (name carried by port.py)"
+100F00,Flag_Bits,I,"flags, set by Flag_Set"
+103820,Game_Player,I,bit 7 player 2 plays; bits 0 and 1 players in the game (name carried by port.py)
+103823,Player_Mode,I,"0 to 5, routine of the player object (name carried by port.py)"
+103827,Player_Blink,I,"frame counter of the player, for blinking (name carried by port.py)"
+10383C,Player_Block,I,address of the block of the current player (name carried by port.py)
+103900,Pad1_Now,I,"held, pressed, repeat of pad 1 (name carried by port.py)"
+103903,Pad1_BHeldFrames,I,frames button B of pad 1 is held (name carried by port.py)
+103904,Pad2_Now,I,"held, pressed, repeat of pad 2 (name carried by port.py)"
+103907,Pad2_BHeldFrames,I,frames button B of pad 2 is held (name carried by port.py)
+103908,Player_Pad,I,"pad of the current player: held, pressed, repeat (name carried by port.py)"
+10390C,Debug_HitCheck,I,HIT_CHECK item of the debug menu (name carried by port.py)
+10390D,Debug_HitStatus,I,HIT STATUS item of the debug menu (name carried by port.py)
+10391C,Debug_Flag391C,?,"flag of the earlier debug menu, purpose not known (name carried by port.py)"
+10391D,Debug_Flag391D,?,"flag of the earlier debug menu, purpose not known (name carried by port.py)"
+10391E,Debug_Flag391E,?,"flag of the earlier debug menu, purpose not known (name carried by port.py)"
+10391F,Debug_TestChar,I,test character item: the stick changes the animation number (name carried by port.py)
+103930,Debug_UnderCheck,I,UNDER CHECK item: freezes the game and prints values (name carried by port.py)
+103931,Debug_MutekiOn,I,MUTEKI item: invincible (name carried by port.py)
+103980,Debug_PowerChange,I,POWER CHANGE item (name carried by port.py)
+103982,Debug_SpeedChange,I,change speed item (name carried by port.py)
+103983,Debug_JumpChange,I,change jump item (name carried by port.py)
+103984,Debug_VBigChange,I,V BIG CHANGE item (name carried by port.py)
+103985,Debug_HBigChange,I,H BIG CHANGE item (name carried by port.py)
+103986,Debug_ElementChange,I,change element item (name carried by port.py)
+103987,Debug_Transform,I,transform item (name carried by port.py)
+103988,Debug_StatPrint,I,STATPRINT item: without it no other item works (name carried by port.py)
+103A0C,Stage_Timer,I,"frames left: set at the start of a stage, by a transformation and by a boss (name carried by port.py)"
+103C00,Player1_Block,I,"lives, form, speed, jump, element, health, invincibility... (name carried by port.py)"
+103C80,Player2_Block,I,as Player1_Block (name carried by port.py)
+104000,Player_Object,I,object of the player; objects are $80 bytes (name carried by port.py)
+104A00,Objects_Pool,I,objects of the enemies and shots (name carried by port.py)

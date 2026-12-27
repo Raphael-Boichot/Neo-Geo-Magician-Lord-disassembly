@@ -55,3 +55,6 @@ It is not a debug tool. No player can reach it with this program, so it is hidde
 - `$0132BC` to `$013304`: small routines that turn debug flags on and off (`$10391C` to `$10391F`, `$103930`), left from an earlier menu whose items
   were routines (`$015B78`). Read in the code (I).
 - `$02AFEC`: moves an object with the pad of player 2. Nothing calls it (I).
+- Pad recorder in `Pad1_Read` (`$0074A0`) and `Pad2_Read` (`$007536`), in both programs. `Demo_PadMode` (`$1002C9`, one half byte for each pad) is 0 for the real pad and 1 to play a
+  recorded demo. The value 2 records the pad at `$000B00` and `$000D00`, which is ROM in the cartridge and probably was RAM on the development board, and 3 goes
+  on recording. The program only ever sets 0 and 1, so nothing starts a recording. Read in the code (I).

@@ -171,6 +171,57 @@ def add_targets(m, t, held, other):
             m.extra[v] = best
 
 
+def ram_held(ins, base):
+    """RAM addresses in the operands of an instruction: absolute, or offset from the register that holds the RAM base."""
+    pattern = r'#?\$([0-9a-f]+)(?:\((%s)\)|\.l)?' % G.REG
+    out = []
+    for m in re.finditer(pattern, ins.op_str):
+        v = int(m.group(1), 16)
+        out.append(base + v if m.group(2) else v)
+    return out
+
+
+def port_ram(m, t, other, folder, lost):
+    """RAM can move between two versions: each name follows the address held by the same instructions of the other program.
+    A name that no common instruction uses is left out; one that no instruction holds at all (a field, a table) stays in place."""
+    path, u, votes, base = os.path.join(folder, 'ram.csv'), G.T.Tracer(other), {}, G.A5_BASE or 0
+    with open(path, newline='') as f:
+        reader = csv.DictReader(f)
+        rows, columns = list(reader), reader.fieldnames
+    named = {int(r['addr'], 16) for r in rows}
+    for a, ins in t.insn.items():
+        held = ram_held(ins, base)
+        if not named.intersection(held):
+            continue
+        for v in named.intersection(held):
+            votes.setdefault(v, [])
+        b = m(a)
+        new = u.decode(b) if b is not None else None
+        if new is None or new.mnemonic != ins.mnemonic or len(ram_held(new, base)) != len(held):
+            continue
+        for v, w in zip(held, ram_held(new, base)):
+            if v in named:
+                votes[v].append(w)
+    kept = {}
+    for r in rows:
+        v = int(r['addr'], 16)
+        found = votes.get(v)
+        if found == []:
+            lost.append(f'ram.csv {v:06X} {r["name"]}: no common instruction uses it')
+            continue
+        w = max(set(found), key=found.count) if found else v
+        if w in kept:
+            lost.append(f'ram.csv {v:06X} {r["name"]}: ${w:06X} is already {kept[w]["name"]}')
+            continue
+        if w != v:
+            print(f'  RAM moved: {r["name"]} ${v:06X} -> ${w:06X}')
+        kept[w] = dict(r, addr=f'{w:06X}')
+    with open(path, 'w', newline='') as f:
+        w = csv.DictWriter(f, columns, lineterminator='\n')
+        w.writeheader()
+        w.writerows(kept[k] for k in sorted(kept))
+
+
 def port_symbols(m, folder, labels, lost):
     """Write the moved copies of symbols/ and tools/hints.txt."""
     shutil.rmtree(folder, ignore_errors=True)
@@ -369,6 +420,7 @@ def main():
     add_targets(m, t, held, other)
     lost, symbols = [], os.path.join(work, 'symbols')
     port_symbols(m, symbols, g.labels, lost)
+    port_ram(m, t, other, symbols, lost)
     if names_only:
         print('\n'.join(f'  no counterpart: {x}' for x in lost))
         return carry(symbols, names_only)
