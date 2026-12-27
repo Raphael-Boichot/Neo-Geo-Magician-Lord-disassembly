@@ -16,3 +16,8 @@ the other rows are read in the code, which is identical to that of the MVS progr
 | Start code of the development board | `$0073A2`, `$00AC88` | same |
 | Routines that turn debug flags on and off | `$0132BC` | `$012F84` |
 | Object moved with the pad of player 2 | `$02AFEC` | `$02AE1C` |
+
+## Objects that no stage uses
+
+The same as in the [MVS program](../../docs/debug_switches.md): the 1UP item, a dark beast, a large wheel and a round pedestal are in the object table and in no list of
+a stage. Read in the data of this program (I), seen in MAME on the MVS program only.

@@ -9021,7 +9021,7 @@ Request_Init:
 	move.l	d0,(ram_100CA8-A5_BASE,a6)	| 00BB0A
 	jsr	(sub_02750A).l	| 00BB0E
 	jsr	(sub_02753C).l	| 00BB14
-	move.l	(ram_100B28-A5_BASE,a6),(ram_100C9C-A5_BASE,a6)	| 00BB1A
+	move.l	(ram_100B28-A5_BASE,a6),(Score_High-A5_BASE,a6)	| 00BB1A
 	rts	| 00BB20
 | Request_Demo [I] USER request 2: eyecatcher screens, demo play and ranking in a loop of the system ROM
 Request_Demo:
@@ -9293,7 +9293,7 @@ dat_00BED4:
 	dc.l	loc_00BF04
 	dc.l	State_HowToPlay
 	dc.l	State_NameEntry
-	dc.l	State_11
+	dc.l	State_FormChoice
 loc_00BF04:
 	rts	| 00BF04
 | State_Quit [I] state 6: goes to state 8
@@ -9316,8 +9316,8 @@ loc_00BF28:
 	move.b	d0,(BIOS_PLAYER_MOD2).l	| 00BF30
 	swap	d0	| 00BF36
 	rts	| 00BF38
-| State_11 [?] state 11, set at $03496E: screen that ends after 1200 frames or on a choice, then a new section
-State_11:
+| State_FormChoice [I] state 11, before the last battle: the player chooses a form
+State_FormChoice:
 	jsr	(sub_0266D4).l	| 00BF3A
 	clr.b	(Sound_SectionMusic-A5_BASE,a6)	| 00BF40
 	jsr	(Section_ClearSaved).l	| 00BF44
@@ -9377,7 +9377,7 @@ State_NameEntry:
 	moveq	#0x3,d0	| 00BFE0
 	bsr.w	Bios_SetPlayerMod	| 00BFE2
 	jsr	(NameEntry_Screen).l	| 00BFE6
-	move.l	(ram_100B28-A5_BASE,a6),(ram_100C9C-A5_BASE,a6)	| 00BFEC
+	move.l	(ram_100B28-A5_BASE,a6),(Score_High-A5_BASE,a6)	| 00BFEC
 	jsr	(Fix_Clear).l	| 00BFF2
 	moveq	#0xF,d0	| 00BFF8
 	jsr	(Sound_Play).l	| 00BFFA
@@ -9456,7 +9456,7 @@ HowToPlay_Play:
 	bne.w	loc_00BF04	| 00C0E0
 	move.b	(Demo_PadMode-A5_BASE,a6),-(a7)	| 00C0E4
 	move.b	(Game_Player-A5_BASE,a6),-(a7)	| 00C0E8
-	move.l	(ram_100CA4-A5_BASE,a6),-(a7)	| 00C0EC
+	move.l	(Score_Player2-A5_BASE,a6),-(a7)	| 00C0EC
 	lea.l	(Player2_Block-A5_BASE,a6),a4	| 00C0F0
 	lea.l	(ram_101400-A5_BASE,a6),a0	| 00C0F4
 	moveq	#0x7,d7	| 00C0F8
@@ -9536,7 +9536,7 @@ loc_00C230:
 	lea.l	0x20(a0),a0	| 00C238
 	lea.l	0x20(a4),a4	| 00C23C
 	dbra	d7,loc_00C230	| 00C240
-	move.l	(a7)+,(ram_100CA4-A5_BASE,a6)	| 00C244
+	move.l	(a7)+,(Score_Player2-A5_BASE,a6)	| 00C244
 	move.b	(Game_Player-A5_BASE,a6),d0	| 00C248
 	andi.w	#0x3,d0	| 00C24C
 	move.b	(a7)+,(Game_Player-A5_BASE,a6)	| 00C250
@@ -9703,7 +9703,7 @@ loc_00C4AC:
 	dc.w	0x1D7C,0xFFFF,0x0C65	| 00C4C4: move.b #$ff, $c65(a6)
 	cmpi.b	#0x8,(Stage_Number-A5_BASE,a6)	| 00C4CA
 	bcc.b	loc_00C4D6	| 00C4D0
-	clr.b	(ram_100C65-A5_BASE,a6)	| 00C4D2
+	clr.b	(Timer_MonsterHere-A5_BASE,a6)	| 00C4D2
 loc_00C4D6:
 	move.b	#0x1,(Game_State-A5_BASE,a6)	| 00C4D6
 	rts	| 00C4DC
@@ -9790,7 +9790,7 @@ Game_Frame:
 	jsr	(sub_017740).l	| 00C634
 	btst.b	#0x0,(ram_100CB7-A5_BASE,a6)	| 00C63A
 	beq.b	loc_00C64E	| 00C640
-	jsr	(sub_030150).l	| 00C642
+	jsr	(Timer_SpawnDeathBringer).l	| 00C642
 	jsr	(sub_03738A).l	| 00C648
 loc_00C64E:
 	jsr	(Pads_Read).l	| 00C64E
@@ -10032,7 +10032,7 @@ Game_InitRAM:
 	jsr	(sub_02750A).l	| 00C9AC
 	jsr	(sub_02753C).l	| 00C9B2
 loc_00C9B8:
-	move.l	(ram_100B28-A5_BASE,a6),(ram_100C9C-A5_BASE,a6)	| 00C9B8
+	move.l	(ram_100B28-A5_BASE,a6),(Score_High-A5_BASE,a6)	| 00C9B8
 	rts	| 00C9BE
 | RAM_Clear [I] clears the work RAM and starts the variables
 RAM_Clear:
@@ -10602,7 +10602,7 @@ sub_00D230:
 	move.b	(Game_StartLives-A5_BASE,a6),(0.w,a4)	| 00D234
 	move.b	#0x1,0xB(a4)	| 00D23A
 	clr.b	0x7(a4)	| 00D240
-	clr.l	(ram_100CA0-A5_BASE,a6)	| 00D244
+	clr.l	(Score_Player1-A5_BASE,a6)	| 00D244
 	clr.b	0xF(a4)	| 00D248
 	bsr.w	sub_00D702	| 00D24C
 	bsr.w	sub_00D6A0	| 00D250
@@ -10612,7 +10612,7 @@ sub_00D256:
 	move.b	(Game_StartLives-A5_BASE,a6),(0.w,a4)	| 00D25A
 	move.b	#0x1,0xB(a4)	| 00D260
 	clr.b	0x7(a4)	| 00D266
-	clr.l	(ram_100CA4-A5_BASE,a6)	| 00D26A
+	clr.l	(Score_Player2-A5_BASE,a6)	| 00D26A
 	clr.b	0xF(a4)	| 00D26E
 	bsr.w	sub_00D702	| 00D272
 	bsr.w	sub_00D6A0	| 00D276
@@ -10622,14 +10622,14 @@ sub_00D27C:
 	move.b	(Game_StartLives-A5_BASE,a6),(0.w,a4)	| 00D280
 	move.b	#0x1,0xB(a4)	| 00D286
 	clr.b	0x7(a4)	| 00D28C
-	clr.l	(ram_100CA0-A5_BASE,a6)	| 00D290
+	clr.l	(Score_Player1-A5_BASE,a6)	| 00D290
 	rts	| 00D294
 sub_00D296:
 	lea.l	(Player2_Block-A5_BASE,a6),a4	| 00D296
 	move.b	(Game_StartLives-A5_BASE,a6),(0.w,a4)	| 00D29A
 	move.b	#0x1,0xB(a4)	| 00D2A0
 	clr.b	0x7(a4)	| 00D2A6
-	clr.l	(ram_100CA4-A5_BASE,a6)	| 00D2AA
+	clr.l	(Score_Player2-A5_BASE,a6)	| 00D2AA
 	rts	| 00D2AE
 | Player_Create [I] creates the player object at $104000
 Player_Create:
@@ -10789,7 +10789,7 @@ loc_00D4A8:
 loc_00D4CC:
 	btst.b	#0x5,d1	| 00D4CC
 	beq.w	loc_00D4DC	| 00D4D0
-	bsr.w	sub_01413A	| 00D4D4
+	bsr.w	Player_TakeItem	| 00D4D4
 	moveq	#0x0,d0	| 00D4D8
 	rts	| 00D4DA
 loc_00D4DC:
@@ -18547,7 +18547,8 @@ dat_0140DA:
 	dc.l	Game_User
 	dc.l	Dev_Reset
 	dc.b	0x00,0x01,0x00,0x00,0x00,0x00,0x73,0x8C
-sub_01413A:
+| Player_TakeItem [I] effect of the item touched, by byte $34 of the item: 0 to 2 orbs, 3 power orb, 4 one life, more treasure
+Player_TakeItem:
 	dc.w	0x0C28,0xFFFF,0x0034	| 01413A: cmpi.b #$ff, $34(a0)
 	beq.w	loc_0140B6	| 014140
 	movea.l	(Player_Block-A5_BASE,a6),a4	| 014144
@@ -18561,8 +18562,8 @@ sub_01413A:
 	ori.b	#0x20,0x31(a0)	| 014160
 	move.b	0x34(a0),d0	| 014166
 	cmpi.b	#0x3,d0	| 01416A
-	bcs.w	loc_01421E	| 01416E
-	beq.w	loc_014284	| 014172
+	bcs.w	Player_TakeOrb	| 01416E
+	beq.w	Player_TakePowerOrb	| 014172
 	cmpi.b	#0x4,d0	| 014176
 	beq.w	loc_0142A2	| 01417A
 	movem.l	d0,-(a7)	| 01417E
@@ -18581,12 +18582,12 @@ sub_01413A:
 	move.l	(a0,d0.w),d1	| 0141B4
 	move.w	0x6(a0,d0.w),0x74(a1)	| 0141B8
 	move.l	d1,d0	| 0141BE
-	lea.l	(ram_100CA0-A5_BASE,a6),a0	| 0141C0
+	lea.l	(Score_Player1-A5_BASE,a6),a0	| 0141C0
 	btst.b	#0x7,(Game_Player-A5_BASE,a6)	| 0141C4
 	beq.w	loc_0141D2	| 0141CA
-	lea.l	(ram_100CA4-A5_BASE,a6),a0	| 0141CE
+	lea.l	(Score_Player2-A5_BASE,a6),a0	| 0141CE
 loc_0141D2:
-	jsr	(sub_02E97C).l	| 0141D2
+	jsr	(Score_Add).l	| 0141D2
 	rts	| 0141D8
 loc_0141DA:
 	addi.w	#0x800,(0.w,a5)	| 0141DA
@@ -18604,7 +18605,8 @@ loc_01420C:
 	subq.w	#0x1,0x74(a5)	| 014212
 	bcc.w	loc_0140B6	| 014216
 	bra.w	loc_0140D4	| 01421A
-loc_01421E:
+| Player_TakeOrb [I] pushes the orb in byte 5 of the player, changes the form by the table $014B6A and fills the health
+Player_TakeOrb:
 	clr.b	0x28(a0)	| 01421E
 	addq.b	#0x1,d0	| 014222
 	andi.b	#0x3,d0	| 014224
@@ -18627,12 +18629,13 @@ loc_01421E:
 	move.b	(a0,d0.w),0x7(a4)	| 014262
 	move.b	#0x0,(Player_Mode-A5_BASE,a6)	| 014268
 	move.b	#0x40,0x9(a4)	| 01426E
-	bsr.w	sub_01442C	| 014274
+	bsr.w	Player_Transform	| 014274
 	move.w	#0xDD,d0	| 014278
 	jsr	(Sound_Play).l	| 01427C
 loc_014282:
 	rts	| 014282
-loc_014284:
+| Player_TakePowerOrb [I] power level, 2 at most (shown 3)
+Player_TakePowerOrb:
 	cmpi.b	#0x2,0x4(a4)	| 014284
 	bcs.b	loc_01428E	| 01428A
 	rts	| 01428C
@@ -18643,10 +18646,11 @@ loc_01428E:
 	addq.b	#0x1,0x4(a4)	| 01429C
 	rts	| 0142A0
 loc_0142A2:
-	jsr	(sub_02EA6C).l	| 0142A2
+	jsr	(Player_AddLife).l	| 0142A2
 	clr.b	0x28(a0)	| 0142A8
 	rts	| 0142AC
-loc_0142AE:
+| Item_RedOrb [C] change orb (forced)
+Item_RedOrb:
 	move.b	#0x0,0x34(a5)	| 0142AE
 	move.l	#loc_0143E4,0x4(a5)	| 0142B4
 	move.b	#0x40,0x28(a5)	| 0142BC
@@ -18656,7 +18660,8 @@ loc_0142AE:
 	move.w	#0x7F00,0x60(a5)	| 0142D6
 	move.b	#0x1,0x6B(a5)	| 0142DC
 	rts	| 0142E2
-loc_0142E4:
+| Item_BlueOrb [C] change orb (forced)
+Item_BlueOrb:
 	move.b	#0x1,0x34(a5)	| 0142E4
 	move.w	#0x7F08,0x8(a5)	| 0142EA
 	move.l	#loc_0143E4,0x4(a5)	| 0142F0
@@ -18667,7 +18672,8 @@ loc_0142E4:
 	move.w	#0x7F10,0x60(a5)	| 014312
 	move.b	#0x1,0x6B(a5)	| 014318
 	rts	| 01431E
-loc_014320:
+| Item_GreenOrb [C] change orb (forced)
+Item_GreenOrb:
 	move.b	#0x2,0x34(a5)	| 014320
 	move.w	#0x7F04,0x8(a5)	| 014326
 	move.l	#loc_0143E4,0x4(a5)	| 01432C
@@ -18678,7 +18684,8 @@ loc_014320:
 	move.w	#0x7F20,0x60(a5)	| 01434E
 	move.b	#0x1,0x6B(a5)	| 014354
 	rts	| 01435A
-loc_01435C:
+| Item_PowerOrb [C] seen in MAME (forced)
+Item_PowerOrb:
 	move.b	#0x3,0x34(a5)	| 01435C
 	move.l	#loc_0143FE,0x4(a5)	| 014362
 	move.b	#0x40,0x28(a5)	| 01436A
@@ -18696,7 +18703,8 @@ loc_01439E:
 	move.w	#0x7F34,0x8(a5)	| 01439E
 	move.l	#loc_014418,0x4(a5)	| 0143A4
 	rts	| 0143AC
-loc_0143AE:
+| Item_ExtraLife [C] 1UP; only a chest that is placed in no stage holds it (forced)
+Item_ExtraLife:
 	move.b	#0x4,0x34(a5)	| 0143AE
 	move.l	#loc_0143E4,0x4(a5)	| 0143B4
 	move.b	#0x40,0x28(a5)	| 0143BC
@@ -18726,7 +18734,8 @@ loc_014418:
 	rts	| 014422
 tbl_014424:
 	dc.b	0x00,0x00,0x02,0x00,0x02,0x01,0x01,0x00
-sub_01442C:
+| Player_Transform [I] effect of the change of form
+Player_Transform:
 	lea.l	(dat_014B6A).l,a0	| 01442C
 	moveq	#0x0,d0	| 014432
 	move.b	0x5(a4),d0	| 014434
@@ -22757,8 +22766,8 @@ loc_01B428:
 loc_01B432:
 	clr.b	0x28(a5)	| 01B432
 	rts	| 01B436
-| Form_End [I] end of a transformation: makes the player invincible and creates the object of routine $01B470
-Form_End:
+| Boss_End [I] end of a boss: makes the player invincible and creates the object that carries on
+Boss_End:
 	movea.l	(Player_Block-A5_BASE,a6),a4	| 01B438
 	dc.w	0x197C,0xFFFF,0x0009	| 01B43C: move.b #$ff, $9(a4)
 	jsr	(Object_Create).l	| 01B442
@@ -23047,8 +23056,8 @@ loc_01B8C4:
 	move.l	#0x1B8E0,0x4(a5)	| 01B8D8
 	jsr	(Player_StepAnim).l	| 01B8E0
 	rts	| 01B8E6
-| Form_Update [I] transformed player: negative when Stage_Timer is over, else counts and takes damage
-Form_Update:
+| Boss_Update [I] routine shared by the parts of the bosses: negative when Stage_Timer is over, else counts the hits and takes damage
+Boss_Update:
 	tst.l	(Stage_Timer-A5_BASE,a6)	| 01B8E8
 	beq.w	loc_01B8F4	| 01B8EC
 	bra.w	loc_01B8F8	| 01B8F0
@@ -23077,7 +23086,7 @@ loc_01B928:
 	dc.b	0x4E,0xF9
 	dc.l	loc_01B76E
 loc_01B938:
-	jmp	(Form_End).l	| 01B938
+	jmp	(Boss_End).l	| 01B938
 	dc.b	0x4E,0xF9
 	dc.l	loc_01B8C4
 	dc.b	0x4E,0xF9
@@ -23099,12 +23108,14 @@ loc_01B96E:
 loc_01B978:
 	clr.b	0x28(a5)	| 01B978
 	rts	| 01B97C
+| Boss_Face [C] boss of stage 1 (forced)
+Boss_Face:
 	moveq	#0x1,d0	| 01B97E
 	moveq	#0x8,d1	| 01B980
 	jsr	(sub_016FC8).l	| 01B982
-	clr.l	(ram_1039A0-A5_BASE,a6)	| 01B988
+	clr.l	(Boss_Alive-A5_BASE,a6)	| 01B988
 	clr.l	(ram_1039A4-A5_BASE,a6)	| 01B98C
-	move.b	#0x1,(ram_1039A0-A5_BASE,a6)	| 01B990
+	move.b	#0x1,(Boss_Alive-A5_BASE,a6)	| 01B990
 	moveq	#-0x1,d0	| 01B996
 	jsr	(Sound_Play).l	| 01B998
 	moveq	#0x11,d0	| 01B99E
@@ -23114,7 +23125,7 @@ loc_01B978:
 	move.l	#loc_01B9DA,0x4(a1)	| 01B9B0
 	move.l	#0x2D00,(Stage_Timer-A5_BASE,a6)	| 01B9B8
 	move.l	#0x1B9C8,0x4(a5)	| 01B9C0
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01B9C8
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01B9C8
 	bne.b	loc_01B95A	| 01B9CC
 loc_01B9CE:
 	jsr	(loc_016FE8).l	| 01B9CE
@@ -23407,7 +23418,7 @@ loc_01BEFE:
 	jsr	(Player_SetAnim).l	| 01BF2E
 	rts	| 01BF34
 loc_01BF36:
-	jsr	(Form_Update).l	| 01BF36
+	jsr	(Boss_Update).l	| 01BF36
 	bmi.w	loc_01C22E	| 01BF3C
 	jsr	(Player_StepAnim).l	| 01BF40
 	move.w	0x2(a5),d0	| 01BF46
@@ -23423,7 +23434,7 @@ loc_01BF5A:
 	jsr	(Player_SetAnim).l	| 01BF6C
 	rts	| 01BF72
 loc_01BF74:
-	jsr	(Form_Update).l	| 01BF74
+	jsr	(Boss_Update).l	| 01BF74
 	bmi.w	loc_01C22E	| 01BF7A
 	jsr	(Player_StepAnim).l	| 01BF7E
 	subq.w	#0x1,0x74(a5)	| 01BF84
@@ -23433,7 +23444,7 @@ loc_01BF74:
 	move.l	#loc_01BFA0,0x4(a5)	| 01BF96
 	rts	| 01BF9E
 loc_01BFA0:
-	jsr	(Form_Update).l	| 01BFA0
+	jsr	(Boss_Update).l	| 01BFA0
 	bmi.w	loc_01C22E	| 01BFA6
 	jsr	(Player_StepAnim).l	| 01BFAA
 	cmpi.b	#0x1,0x72(a5)	| 01BFB0
@@ -23455,7 +23466,7 @@ loc_01BFD2:
 	jsr	(Player_SetAnim).l	| 01BFF0
 	rts	| 01BFF6
 loc_01BFF8:
-	jsr	(Form_Update).l	| 01BFF8
+	jsr	(Boss_Update).l	| 01BFF8
 	bmi.w	loc_01C22E	| 01BFFE
 	jsr	(Player_StepAnim).l	| 01C002
 	subq.w	#0x1,0x74(a5)	| 01C008
@@ -23470,7 +23481,7 @@ loc_01C01A:
 	jsr	(Player_SetAnim).l	| 01C030
 	rts	| 01C036
 loc_01C038:
-	jsr	(Form_Update).l	| 01C038
+	jsr	(Boss_Update).l	| 01C038
 	bmi.w	loc_01C22E	| 01C03E
 	jsr	(Player_StepAnim).l	| 01C042
 	jsr	(Object_Move).l	| 01C048
@@ -23581,7 +23592,7 @@ loc_01C1F8:
 	move.w	#0xFFFF,0x26(a5)	| 01C226
 	rts	| 01C22C
 loc_01C22E:
-	clr.b	(ram_1039A0-A5_BASE,a6)	| 01C22E
+	clr.b	(Boss_Alive-A5_BASE,a6)	| 01C22E
 	move.l	#loc_01C23E,0x4(a5)	| 01C232
 	bra.w	loc_01B76E	| 01C23A
 loc_01C23E:
@@ -23596,14 +23607,14 @@ loc_01C240:
 	addi.w	#0x140,d0	| 01C260
 	move.w	d0,0x74(a5)	| 01C264
 	move.l	#0x1C270,0x4(a5)	| 01C268
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01C270
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01C270
 	beq.w	loc_01B978	| 01C274
 	subq.w	#0x1,0x74(a5)	| 01C278
 	bcc.w	loc_01B95A	| 01C27C
 	move.l	#0x1C288,0x4(a5)	| 01C280
 	move.w	#0x140,0x76(a5)	| 01C288
 	move.l	#0x1C296,0x4(a5)	| 01C28E
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01C296
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01C296
 	beq.w	loc_01B978	| 01C29A
 	addq.b	#0x1,(ram_1039A4-A5_BASE,a6)	| 01C29E
 	btst.b	#0x1,(ram_1039A4-A5_BASE,a6)	| 01C2A2
@@ -23631,12 +23642,12 @@ loc_01C2EC:
 	move.l	#loc_01C304,0x4(a5)	| 01C2FA
 	rts	| 01C302
 loc_01C304:
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01C304
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01C304
 	beq.w	loc_01B978	| 01C308
 	subq.w	#0x1,0x76(a5)	| 01C30C
 	bne.w	loc_01B95A	| 01C310
 	move.l	#0x1C256,0x4(a5)	| 01C314
-	move.b	#0x1,(ram_1039A0-A5_BASE,a6)	| 01C31C
+	move.b	#0x1,(Boss_Alive-A5_BASE,a6)	| 01C31C
 	rts	| 01C322
 sub_01C324:
 	jsr	(Object_Create).l	| 01C324
@@ -23716,7 +23727,7 @@ sub_01C454:
 	dc.b	0x4E,0xF9
 	dc.l	loc_01B76E
 	dc.b	0x4E,0xF9
-	dc.l	Form_End
+	dc.l	Boss_End
 	dc.b	0x4E,0xF9
 	dc.l	loc_01B8C4
 	dc.b	0x4E,0xF9
@@ -23744,10 +23755,11 @@ loc_01C4B0:
 	jsr	(Palette_FadeOut).l	| 01C4B8
 	move.b	#0x2,(Game_State-A5_BASE,a6)	| 01C4BE
 	bra.b	loc_01C4AA	| 01C4C4
-loc_01C4C6:
-	clr.l	(ram_1039A0-A5_BASE,a6)	| 01C4C6
+| Boss_GiantEye [C] boss of stage 2 (forced)
+Boss_GiantEye:
+	clr.l	(Boss_Alive-A5_BASE,a6)	| 01C4C6
 	clr.l	(ram_1039A4-A5_BASE,a6)	| 01C4CA
-	move.b	#0x1,(ram_1039A0-A5_BASE,a6)	| 01C4CE
+	move.b	#0x1,(Boss_Alive-A5_BASE,a6)	| 01C4CE
 	jsr	(Object_Create).l	| 01C4D4
 	bne.b	loc_01C4B0	| 01C4DA
 	move.l	(0.w,a5),(0.w,a1)	| 01C4DC
@@ -23772,11 +23784,11 @@ loc_01C4C6:
 loc_01C542:
 	tst.l	(Stage_Timer-A5_BASE,a6)	| 01C542
 	bne.w	loc_01C54E	| 01C546
-	clr.b	(ram_1039A0-A5_BASE,a6)	| 01C54A
+	clr.b	(Boss_Alive-A5_BASE,a6)	| 01C54A
 loc_01C54E:
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01C54E
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01C54E
 	bne.w	loc_01C48C	| 01C552
-	jmp	(Form_End).l	| 01C556
+	jmp	(Boss_End).l	| 01C556
 loc_01C55C:
 	moveq	#0x2,d0	| 01C55C
 	moveq	#0x2,d1	| 01C55E
@@ -23887,7 +23899,7 @@ loc_01C704:
 	move.l	#loc_01C912,0x4(a1)	| 01C72A
 loc_01C732:
 	jsr	(Player_StepAnim).l	| 01C732
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01C738
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01C738
 	beq.w	loc_01C756	| 01C73C
 	jsr	(Object_TakeDamage).l	| 01C740
 	jsr	(Object_Die).l	| 01C746
@@ -23896,7 +23908,7 @@ loc_01C732:
 	rts	| 01C754
 loc_01C756:
 	jsr	(loc_01B76E).l	| 01C756
-	clr.b	(ram_1039A0-A5_BASE,a6)	| 01C75C
+	clr.b	(Boss_Alive-A5_BASE,a6)	| 01C75C
 	rts	| 01C760
 sub_01C762:
 	jsr	(Object_GetParent).l	| 01C762
@@ -23989,7 +24001,7 @@ loc_01C8DE:
 	move.w	#0x1C00,0x3C(a5)	| 01C8DE
 	bra.w	loc_01C8E8	| 01C8E4
 loc_01C8E8:
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01C8E8
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01C8E8
 	beq.w	loc_01C90C	| 01C8EC
 	jsr	(Object_GetParent).l	| 01C8F0
 	move.l	(0.w,a0),0x44(a5)	| 01C8F6
@@ -24044,7 +24056,7 @@ loc_01C9AC:
 	bclr.b	#0x0,(ram_100CB7-A5_BASE,a6)	| 01C9E4
 	rts	| 01C9EA
 loc_01C9EC:
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01C9EC
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01C9EC
 	beq.w	loc_01C4AA	| 01C9F0
 	move.w	#0x522C,0x8(a5)	| 01C9F4
 	jsr	(Object_Move).l	| 01C9FA
@@ -24054,7 +24066,7 @@ loc_01C9EC:
 	move.l	#loc_01CA18,0x4(a5)	| 01CA0E
 	rts	| 01CA16
 loc_01CA18:
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01CA18
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01CA18
 	beq.w	loc_01C4AA	| 01CA1C
 	subq.w	#0x1,0x74(a5)	| 01CA20
 	bcc.w	loc_01C48C	| 01CA24
@@ -24062,7 +24074,7 @@ loc_01CA18:
 	jsr	(Sound_Play).l	| 01CA2C
 	move.w	#0xFE00,0xE(a5)	| 01CA32
 	move.l	#0x1CA40,0x4(a5)	| 01CA38
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01CA40
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01CA40
 	beq.w	loc_01C4AA	| 01CA44
 	jsr	(Object_Move).l	| 01CA48
 	jsr	(Object_OffScreen).l	| 01CA4E
@@ -24073,7 +24085,7 @@ loc_01CA18:
 	dc.b	0x4E,0xF9
 	dc.l	loc_01B76E
 	dc.b	0x4E,0xF9
-	dc.l	Form_End
+	dc.l	Boss_End
 	dc.b	0x4E,0xF9
 	dc.l	loc_01B8C4
 	dc.b	0x4E,0xF9
@@ -24095,8 +24107,9 @@ loc_01CA9C:
 loc_01CAA6:
 	clr.b	0x28(a5)	| 01CAA6
 	rts	| 01CAAA
-loc_01CAAC:
-	clr.l	(ram_1039A0-A5_BASE,a6)	| 01CAAC
+| Boss_AlienDragon [C] boss of stage 3 (forced)
+Boss_AlienDragon:
+	clr.l	(Boss_Alive-A5_BASE,a6)	| 01CAAC
 	clr.l	(ram_1039A4-A5_BASE,a6)	| 01CAB0
 	movem.l	a5,-(a7)	| 01CAB4
 	moveq	#0x3F,d0	| 01CAB8
@@ -24114,52 +24127,52 @@ loc_01CABA:
 	move.w	#0x5134,0x8(a5)	| 01CAEE
 	move.l	#loc_01CB58,0x4(a5)	| 01CAF4
 	jsr	(Object_Create).l	| 01CAFC
-	bne.w	Form_End	| 01CB02
+	bne.w	Boss_End	| 01CB02
 	move.w	#0x8000,(0.w,a1)	| 01CB06
 	move.w	#0x8000,0x2(a1)	| 01CB0C
 	move.b	#0xF0,0x28(a1)	| 01CB12
 	move.w	#0x5138,0x8(a1)	| 01CB18
 	move.l	#loc_01D2FC,0x4(a1)	| 01CB1E
 	jsr	(Object_Create).l	| 01CB26
-	bne.w	Form_End	| 01CB2C
+	bne.w	Boss_End	| 01CB2C
 	move.w	#0x9000,(0.w,a1)	| 01CB30
 	move.w	#0x0,0x2(a1)	| 01CB36
 	move.b	#0xFD,0x28(a1)	| 01CB3C
 	move.w	#0x5104,0x8(a1)	| 01CB42
 	move.l	#loc_01D36A,0x4(a1)	| 01CB48
-	move.b	#0x1,(ram_1039A0-A5_BASE,a6)	| 01CB50
+	move.b	#0x1,(Boss_Alive-A5_BASE,a6)	| 01CB50
 	rts	| 01CB56
 loc_01CB58:
 	jsr	(Object_Create).l	| 01CB58
-	bne.w	Form_End	| 01CB5E
+	bne.w	Boss_End	| 01CB5E
 	move.l	(0.w,a5),(0.w,a1)	| 01CB62
 	move.b	#0xCF,0x28(a1)	| 01CB68
 	move.l	#loc_01CFE0,0x4(a1)	| 01CB6E
 	jsr	(Object_Link).l	| 01CB76
 	move.b	d0,0x50(a5)	| 01CB7C
 	jsr	(Object_Create).l	| 01CB80
-	bne.w	Form_End	| 01CB86
+	bne.w	Boss_End	| 01CB86
 	move.l	(0.w,a5),(0.w,a1)	| 01CB8A
 	move.b	#0xCF,0x28(a1)	| 01CB90
 	move.l	#loc_01D096,0x4(a1)	| 01CB96
 	jsr	(Object_Link).l	| 01CB9E
 	move.b	d0,0x51(a5)	| 01CBA4
 	jsr	(Object_Create).l	| 01CBA8
-	bne.w	Form_End	| 01CBAE
+	bne.w	Boss_End	| 01CBAE
 	move.l	(0.w,a5),(0.w,a1)	| 01CBB2
 	move.b	#0xCF,0x28(a1)	| 01CBB8
 	move.l	#loc_01D1A6,0x4(a1)	| 01CBBE
 	jsr	(Object_Link).l	| 01CBC6
 	move.b	d0,0x52(a5)	| 01CBCC
 	jsr	(Object_Create).l	| 01CBD0
-	bne.w	Form_End	| 01CBD6
+	bne.w	Boss_End	| 01CBD6
 	move.l	(0.w,a5),(0.w,a1)	| 01CBDA
 	move.l	#loc_01CE66,0x4(a1)	| 01CBE0
 	move.b	#0xE0,0x28(a1)	| 01CBE8
 	jsr	(Object_Link).l	| 01CBEE
 	move.b	d0,0x53(a5)	| 01CBF4
 	jsr	(Object_Create).l	| 01CBF8
-	bne.w	Form_End	| 01CBFE
+	bne.w	Boss_End	| 01CBFE
 	move.l	(0.w,a5),(0.w,a1)	| 01CC02
 	move.l	#loc_01CD6E,0x4(a1)	| 01CC08
 	move.b	#0xFD,0x28(a1)	| 01CC10
@@ -24212,11 +24225,11 @@ loc_01CC54:
 loc_01CCDE:
 	jsr	(Object_Die).l	| 01CCDE
 	beq.w	loc_01CD54	| 01CCE4
-	cmpi.b	#0x8,(ram_1039A0-A5_BASE,a6)	| 01CCE8
+	cmpi.b	#0x8,(Boss_Alive-A5_BASE,a6)	| 01CCE8
 	beq.w	loc_01CD32	| 01CCEE
-	cmpi.b	#0x7,(ram_1039A0-A5_BASE,a6)	| 01CCF2
+	cmpi.b	#0x7,(Boss_Alive-A5_BASE,a6)	| 01CCF2
 	beq.w	loc_01CD06	| 01CCF8
-	cmpi.b	#0xA,(ram_1039A0-A5_BASE,a6)	| 01CCFC
+	cmpi.b	#0xA,(Boss_Alive-A5_BASE,a6)	| 01CCFC
 	bne.w	loc_01CA88	| 01CD02
 loc_01CD06:
 	cmpi.w	#0x1000,0x3C(a5)	| 01CD06
@@ -24236,15 +24249,15 @@ loc_01CD32:
 	cmpi.w	#0x5800,0x2(a5)	| 01CD3C
 	bne.w	loc_01CA88	| 01CD42
 	move.w	#0x0,0x3C(a5)	| 01CD46
-	move.b	#0x1,(ram_1039A0-A5_BASE,a6)	| 01CD4C
+	move.b	#0x1,(Boss_Alive-A5_BASE,a6)	| 01CD4C
 	rts	| 01CD52
 loc_01CD54:
-	clr.b	(ram_1039A0-A5_BASE,a6)	| 01CD54
+	clr.b	(Boss_Alive-A5_BASE,a6)	| 01CD54
 	jsr	(loc_01B76E).l	| 01CD58
 	move.l	#loc_01CD68,0x4(a5)	| 01CD5E
 	rts	| 01CD66
 loc_01CD68:
-	jmp	(Form_End).l	| 01CD68
+	jmp	(Boss_End).l	| 01CD68
 loc_01CD6E:
 	jsr	(Random_Next).l	| 01CD6E
 	swap	d0	| 01CD74
@@ -24258,11 +24271,11 @@ loc_01CD6E:
 loc_01CD96:
 	move.w	#0xFF60,0xE(a5)	| 01CD96
 	move.l	#0x1CDA4,0x4(a5)	| 01CD9C
-	cmpi.b	#0xA,(ram_1039A0-A5_BASE,a6)	| 01CDA4
+	cmpi.b	#0xA,(Boss_Alive-A5_BASE,a6)	| 01CDA4
 	beq.w	loc_01CDF8	| 01CDAA
-	cmpi.b	#0x8,(ram_1039A0-A5_BASE,a6)	| 01CDAE
+	cmpi.b	#0x8,(Boss_Alive-A5_BASE,a6)	| 01CDAE
 	beq.w	loc_01CDEE	| 01CDB4
-	cmpi.b	#0x7,(ram_1039A0-A5_BASE,a6)	| 01CDB8
+	cmpi.b	#0x7,(Boss_Alive-A5_BASE,a6)	| 01CDB8
 	bne.w	loc_01CA88	| 01CDBE
 	move.w	0x2(a5),d0	| 01CDC2
 	bmi.w	loc_01CDDA	| 01CDC6
@@ -24273,7 +24286,7 @@ loc_01CD96:
 loc_01CDDA:
 	move.w	#0x5800,(0.w,a5)	| 01CDDA
 	move.w	#0x5800,0x2(a5)	| 01CDE0
-	move.b	#0x9,(ram_1039A0-A5_BASE,a6)	| 01CDE6
+	move.b	#0x9,(Boss_Alive-A5_BASE,a6)	| 01CDE6
 	rts	| 01CDEC
 loc_01CDEE:
 	move.l	#loc_01CD6E,0x4(a5)	| 01CDEE
@@ -24299,7 +24312,7 @@ loc_01CDF8:
 	move.w	#0x5800,(0.w,a5)	| 01CE4A
 	move.w	#0x5800,0x2(a5)	| 01CE50
 	move.l	#loc_01CD6E,0x4(a5)	| 01CE56
-	move.b	#0x6,(ram_1039A0-A5_BASE,a6)	| 01CE5E
+	move.b	#0x6,(Boss_Alive-A5_BASE,a6)	| 01CE5E
 	rts	| 01CE64
 loc_01CE66:
 	subi.w	#0x1000,(0.w,a5)	| 01CE66
@@ -24309,7 +24322,7 @@ loc_01CE66:
 loc_01CE78:
 	movem.l	d0,-(a7)	| 01CE78
 	jsr	(Object_Create).l	| 01CE7C
-	bne.w	Form_End	| 01CE82
+	bne.w	Boss_End	| 01CE82
 	move.l	(0.w,a5),(0.w,a1)	| 01CE86
 	move.b	#0xEF,0x28(a1)	| 01CE8C
 	jsr	(Object_Link).l	| 01CE92
@@ -24329,13 +24342,13 @@ loc_01CEBC:
 	rts	| 01CEC8
 loc_01CECA:
 	move.w	#0x513C,0x8(a5)	| 01CECA
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01CED0
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01CED0
 	beq.w	loc_01B8C4	| 01CED4
-	cmpi.b	#0x8,(ram_1039A0-A5_BASE,a6)	| 01CED8
+	cmpi.b	#0x8,(Boss_Alive-A5_BASE,a6)	| 01CED8
 	beq.w	loc_01CF16	| 01CEDE
-	cmpi.b	#0x7,(ram_1039A0-A5_BASE,a6)	| 01CEE2
+	cmpi.b	#0x7,(Boss_Alive-A5_BASE,a6)	| 01CEE2
 	beq.w	loc_01CEF6	| 01CEE8
-	cmpi.b	#0xA,(ram_1039A0-A5_BASE,a6)	| 01CEEC
+	cmpi.b	#0xA,(Boss_Alive-A5_BASE,a6)	| 01CEEC
 	bne.w	loc_01CA88	| 01CEF2
 loc_01CEF6:
 	jsr	(Object_GetParent).l	| 01CEF6
@@ -24366,13 +24379,13 @@ loc_01CF16:
 	rts	| 01CF60
 loc_01CF62:
 	move.w	#0x513C,0x8(a5)	| 01CF62
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01CF68
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01CF68
 	beq.w	loc_01B8C4	| 01CF6C
-	cmpi.b	#0x8,(ram_1039A0-A5_BASE,a6)	| 01CF70
+	cmpi.b	#0x8,(Boss_Alive-A5_BASE,a6)	| 01CF70
 	beq.w	loc_01CFB8	| 01CF76
-	cmpi.b	#0x7,(ram_1039A0-A5_BASE,a6)	| 01CF7A
+	cmpi.b	#0x7,(Boss_Alive-A5_BASE,a6)	| 01CF7A
 	beq.w	loc_01CF8E	| 01CF80
-	cmpi.b	#0xA,(ram_1039A0-A5_BASE,a6)	| 01CF84
+	cmpi.b	#0xA,(Boss_Alive-A5_BASE,a6)	| 01CF84
 	bne.w	loc_01CA88	| 01CF8A
 loc_01CF8E:
 	jsr	(Object_GetParent).l	| 01CF8E
@@ -24403,7 +24416,7 @@ loc_01CFE0:
 	swap	d0	| 01CFF8
 	addi.w	#0x80,d0	| 01CFFA
 	move.w	d0,0x76(a5)	| 01CFFE
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01D002
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01D002
 	beq.w	loc_01B8C4	| 01D006
 	tst.b	0x74(a5)	| 01D00A
 	bne.w	loc_01D05E	| 01D00E
@@ -24415,7 +24428,7 @@ loc_01D022:
 	move.l	#0x1D034,0x4(a5)	| 01D022
 	move.w	#0x2A1,d0	| 01D02A
 	jsr	(Player_SetAnim).l	| 01D02E
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01D034
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01D034
 	beq.w	loc_01B8C4	| 01D038
 	tst.b	0x74(a5)	| 01D03C
 	bne.w	loc_01D05E	| 01D040
@@ -24429,7 +24442,7 @@ loc_01D05E:
 	move.w	#0x2A2,d0	| 01D062
 	jsr	(Player_SetAnim).l	| 01D066
 	move.l	#0x1D074,0x4(a5)	| 01D06C
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01D074
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01D074
 	beq.w	loc_01B8C4	| 01D078
 	jsr	(Player_StepAnim).l	| 01D07C
 	cmpi.b	#0x2,0x72(a5)	| 01D082
@@ -24440,9 +24453,9 @@ loc_01D096:
 	move.l	#0x1D0A8,0x4(a5)	| 01D096
 	move.w	#0x2A5,d0	| 01D09E
 	jsr	(Player_SetAnim).l	| 01D0A2
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01D0A8
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01D0A8
 	beq.w	loc_01B8C4	| 01D0AC
-	cmpi.b	#0x6,(ram_1039A0-A5_BASE,a6)	| 01D0B0
+	cmpi.b	#0x6,(Boss_Alive-A5_BASE,a6)	| 01D0B0
 	beq.w	loc_01D0C2	| 01D0B6
 	jsr	(Player_StepAnim).l	| 01D0BA
 	rts	| 01D0C0
@@ -24450,13 +24463,13 @@ loc_01D0C2:
 	move.l	#0x1D0D4,0x4(a5)	| 01D0C2
 	move.w	#0x2A3,d0	| 01D0CA
 	jsr	(Player_SetAnim).l	| 01D0CE
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01D0D4
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01D0D4
 	beq.w	loc_01B8C4	| 01D0D8
 	jsr	(Player_StepAnim).l	| 01D0DC
 	cmpi.b	#0x1,0x72(a5)	| 01D0E2
 	bne.w	loc_01CA88	| 01D0E8
 	jsr	(Object_Create).l	| 01D0EC
-	bne.w	Form_End	| 01D0F2
+	bne.w	Boss_End	| 01D0F2
 	move.l	(0.w,a5),(0.w,a1)	| 01D0F6
 	move.b	#0x80,0x28(a1)	| 01D0FC
 	move.l	#loc_01D180,0x4(a1)	| 01D102
@@ -24467,7 +24480,7 @@ loc_01D0C2:
 	jsr	(Sound_Play).l	| 01D120
 	rts	| 01D126
 loc_01D128:
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01D128
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01D128
 	beq.w	loc_01B8C4	| 01D12C
 	moveq	#0x0,d0	| 01D130
 	move.b	0x50(a5),d0	| 01D132
@@ -24479,13 +24492,13 @@ loc_01D128:
 	move.l	#0x1D158,0x4(a5)	| 01D146
 	move.w	#0x2A4,d0	| 01D14E
 	jsr	(Player_SetAnim).l	| 01D152
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01D158
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01D158
 	beq.w	loc_01B8C4	| 01D15C
 	jsr	(Player_StepAnim).l	| 01D160
 	cmpi.b	#0x2,0x72(a5)	| 01D166
 	bne.w	loc_01CA88	| 01D16C
 	move.l	#loc_01D096,0x4(a5)	| 01D170
-	move.b	#0x8,(ram_1039A0-A5_BASE,a6)	| 01D178
+	move.b	#0x8,(Boss_Alive-A5_BASE,a6)	| 01D178
 	rts	| 01D17E
 loc_01D180:
 	addi.w	#0x200,(0.w,a5)	| 01D180
@@ -24496,9 +24509,9 @@ loc_01D180:
 	jsr	(Player_StepAnim).l	| 01D19E
 	rts	| 01D1A4
 loc_01D1A6:
-	cmpi.b	#0x9,(ram_1039A0-A5_BASE,a6)	| 01D1A6
+	cmpi.b	#0x9,(Boss_Alive-A5_BASE,a6)	| 01D1A6
 	beq.w	loc_01D1BA	| 01D1AC
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01D1B0
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01D1B0
 	beq.w	loc_01B8C4	| 01D1B4
 	rts	| 01D1B8
 loc_01D1BA:
@@ -24509,7 +24522,7 @@ loc_01D1BA:
 	move.l	#0x1D1DC,0x4(a5)	| 01D1CA
 	move.w	#0x2A7,d0	| 01D1D2
 	jsr	(Player_SetAnim).l	| 01D1D6
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01D1DC
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01D1DC
 	beq.w	loc_01B8C4	| 01D1E0
 	jsr	(Player_StepAnim).l	| 01D1E4
 	cmpi.b	#0x1,0x72(a5)	| 01D1EA
@@ -24524,7 +24537,7 @@ loc_01D208:
 	movem.l	d0/a0,-(a7)	| 01D208
 	jsr	(Object_Create).l	| 01D20C
 	movem.l	(a7)+,d0/a0	| 01D212
-	bne.w	Form_End	| 01D216
+	bne.w	Boss_End	| 01D216
 	move.l	(0.w,a5),0x44(a1)	| 01D21A
 	move.b	#0x80,0x28(a1)	| 01D220
 	move.l	#loc_01D27E,0x4(a1)	| 01D226
@@ -24536,13 +24549,13 @@ loc_01D208:
 	move.w	#0x2A8,d0	| 01D244
 	jsr	(Player_SetAnim).l	| 01D248
 	move.l	#0x1D256,0x4(a5)	| 01D24E
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01D256
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01D256
 	beq.w	loc_01B8C4	| 01D25A
 	jsr	(Player_StepAnim).l	| 01D25E
 	cmpi.b	#0x2,0x72(a5)	| 01D264
 	bne.w	loc_01CA88	| 01D26A
 	move.l	#loc_01D1A6,0x4(a5)	| 01D26E
-	move.b	#0x8,(ram_1039A0-A5_BASE,a6)	| 01D276
+	move.b	#0x8,(Boss_Alive-A5_BASE,a6)	| 01D276
 	rts	| 01D27C
 loc_01D27E:
 	move.w	#0x2AF,d0	| 01D27E
@@ -24580,7 +24593,7 @@ loc_01D2FC:
 loc_01D306:
 	rts	| 01D306
 loc_01D308:
-	cmpi.b	#0x5,(ram_1039A0-A5_BASE,a6)	| 01D308
+	cmpi.b	#0x5,(Boss_Alive-A5_BASE,a6)	| 01D308
 	bne.w	loc_01CA88	| 01D30E
 	move.l	#loc_01D320,0x4(a5)	| 01D312
 	clr.l	0x74(a5)	| 01D31A
@@ -24602,29 +24615,29 @@ loc_01D342:
 	rts	| 01D358
 loc_01D35A:
 	move.l	#loc_01D308,0x4(a5)	| 01D35A
-	move.b	#0x2,(ram_1039A0-A5_BASE,a6)	| 01D362
+	move.b	#0x2,(Boss_Alive-A5_BASE,a6)	| 01D362
 	rts	| 01D368
 loc_01D36A:
 	jsr	(Object_Create).l	| 01D36A
-	bne.w	Form_End	| 01D370
+	bne.w	Boss_End	| 01D370
 	move.b	#0xFC,0x28(a1)	| 01D374
 	move.l	#loc_01D568,0x4(a1)	| 01D37A
 	jsr	(Object_Link).l	| 01D382
 	move.b	d0,0x50(a5)	| 01D388
 	jsr	(Object_Create).l	| 01D38C
-	bne.w	Form_End	| 01D392
+	bne.w	Boss_End	| 01D392
 	move.b	#0xFC,0x28(a1)	| 01D396
 	move.l	#loc_01D57E,0x4(a1)	| 01D39C
 	jsr	(Object_Link).l	| 01D3A4
 	move.b	d0,0x51(a5)	| 01D3AA
 	jsr	(Object_Create).l	| 01D3AE
-	bne.w	Form_End	| 01D3B4
+	bne.w	Boss_End	| 01D3B4
 	move.b	#0xFC,0x28(a1)	| 01D3B8
 	move.l	#loc_01D594,0x4(a1)	| 01D3BE
 	jsr	(Object_Link).l	| 01D3C6
 	move.b	d0,0x52(a5)	| 01D3CC
 	jsr	(Object_Create).l	| 01D3D0
-	bne.w	Form_End	| 01D3D6
+	bne.w	Boss_End	| 01D3D6
 	move.b	#0xFC,0x28(a1)	| 01D3DA
 	move.l	#loc_01D5AA,0x4(a1)	| 01D3E0
 	jsr	(Object_Link).l	| 01D3E8
@@ -24633,7 +24646,7 @@ loc_01D36A:
 	rts	| 01D3FA
 loc_01D3FC:
 	bsr.w	sub_01D4DA	| 01D3FC
-	cmpi.b	#0x5,(ram_1039A0-A5_BASE,a6)	| 01D400
+	cmpi.b	#0x5,(Boss_Alive-A5_BASE,a6)	| 01D400
 	bne.w	loc_01CA88	| 01D406
 	move.l	#loc_01D418,0x4(a5)	| 01D40A
 	clr.l	0x74(a5)	| 01D412
@@ -24641,7 +24654,7 @@ loc_01D3FC:
 loc_01D418:
 	tst.b	(ram_103828-A5_BASE,a6)	| 01D418
 	bne.w	loc_01CA88	| 01D41C
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01D420
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01D420
 	beq.w	loc_01D4D0	| 01D424
 	addq.w	#0x1,0x74(a5)	| 01D428
 	cmpi.w	#0x1,0x74(a5)	| 01D42C
@@ -24661,7 +24674,7 @@ loc_01D418:
 loc_01D470:
 	tst.b	(ram_103828-A5_BASE,a6)	| 01D470
 	bne.w	loc_01CA88	| 01D474
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01D478
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01D478
 	beq.w	loc_01D4D0	| 01D47C
 	addq.w	#0x1,0x74(a5)	| 01D480
 	cmpi.w	#0x1,0x74(a5)	| 01D484
@@ -24677,7 +24690,7 @@ loc_01D470:
 	cmpi.w	#0x28,0x76(a5)	| 01D4B6
 	bcs.w	sub_01D4DA	| 01D4BC
 	move.l	#loc_01D3FC,0x4(a5)	| 01D4C0
-	move.b	#0x2,(ram_1039A0-A5_BASE,a6)	| 01D4C8
+	move.b	#0x2,(Boss_Alive-A5_BASE,a6)	| 01D4C8
 	rts	| 01D4CE
 loc_01D4D0:
 	move.l	#loc_01CA88,0x4(a5)	| 01D4D0
@@ -24744,7 +24757,7 @@ loc_01D5AA:
 	move.l	#loc_01D662,0x4(a5)	| 01D5B6
 	rts	| 01D5BE
 loc_01D5C0:
-	cmpi.b	#0x1,(ram_1039A0-A5_BASE,a6)	| 01D5C0
+	cmpi.b	#0x1,(Boss_Alive-A5_BASE,a6)	| 01D5C0
 	bne.w	loc_01CA88	| 01D5C6
 	tst.b	(ram_1039A1-A5_BASE,a6)	| 01D5CA
 	bne.w	loc_01CA88	| 01D5CE
@@ -24763,9 +24776,9 @@ loc_01D5F0:
 	beq.w	loc_01D614	| 01D60E
 	rts	| 01D612
 loc_01D614:
-	move.b	#0x5,(ram_1039A0-A5_BASE,a6)	| 01D614
+	move.b	#0x5,(Boss_Alive-A5_BASE,a6)	| 01D614
 	move.l	#0x1D622,0x4(a5)	| 01D61A
-	cmpi.b	#0x2,(ram_1039A0-A5_BASE,a6)	| 01D622
+	cmpi.b	#0x2,(Boss_Alive-A5_BASE,a6)	| 01D622
 	bne.w	loc_01CA88	| 01D628
 	move.w	#0x29B,d0	| 01D62C
 	jsr	(Player_SetAnim).l	| 01D630
@@ -24780,7 +24793,7 @@ loc_01D64E:
 	bra.w	loc_01D6FC	| 01D65C
 	dc.b	0x4E,0x75
 loc_01D662:
-	cmpi.b	#0x1,(ram_1039A0-A5_BASE,a6)	| 01D662
+	cmpi.b	#0x1,(Boss_Alive-A5_BASE,a6)	| 01D662
 	bne.w	loc_01CA88	| 01D668
 	tst.b	(ram_1039A1-A5_BASE,a6)	| 01D66C
 	beq.w	loc_01CA88	| 01D670
@@ -24799,9 +24812,9 @@ loc_01D692:
 	beq.w	loc_01D6B6	| 01D6B0
 	rts	| 01D6B4
 loc_01D6B6:
-	move.b	#0x5,(ram_1039A0-A5_BASE,a6)	| 01D6B6
+	move.b	#0x5,(Boss_Alive-A5_BASE,a6)	| 01D6B6
 	move.l	#0x1D6C4,0x4(a5)	| 01D6BC
-	cmpi.b	#0x2,(ram_1039A0-A5_BASE,a6)	| 01D6C4
+	cmpi.b	#0x2,(Boss_Alive-A5_BASE,a6)	| 01D6C4
 	bne.w	loc_01CA88	| 01D6CA
 	move.w	#0x29F,d0	| 01D6CE
 	jsr	(Player_SetAnim).l	| 01D6D2
@@ -24814,7 +24827,7 @@ loc_01D6F0:
 	move.l	#loc_01D662,0x4(a5)	| 01D6F0
 	clr.b	(ram_1039A1-A5_BASE,a6)	| 01D6F8
 loc_01D6FC:
-	move.b	#0xA,(ram_1039A0-A5_BASE,a6)	| 01D6FC
+	move.b	#0xA,(Boss_Alive-A5_BASE,a6)	| 01D6FC
 	jsr	(Random_Next).l	| 01D702
 	move.w	d0,d1	| 01D708
 	swap	d0	| 01D70A
@@ -24823,14 +24836,14 @@ loc_01D6FC:
 	lsl.w	#0x8,d0	| 01D710
 	cmp.b	d1,d0	| 01D712
 	bpl.w	loc_01CA88	| 01D714
-	move.b	#0x7,(ram_1039A0-A5_BASE,a6)	| 01D718
+	move.b	#0x7,(Boss_Alive-A5_BASE,a6)	| 01D718
 	rts	| 01D71E
 	dc.b	0x4E,0xF9
 	dc.l	sub_01B746
 sub_01D726:
 	jmp	(loc_01B76E).l	| 01D726
 	dc.b	0x4E,0xF9
-	dc.l	Form_End
+	dc.l	Boss_End
 	dc.b	0x4E,0xF9
 	dc.l	loc_01B8C4
 	dc.b	0x4E,0xF9
@@ -24852,12 +24865,13 @@ loc_01D762:
 loc_01D76C:
 	clr.b	0x28(a5)	| 01D76C
 	rts	| 01D770
-loc_01D772:
-	clr.l	(ram_1039A0-A5_BASE,a6)	| 01D772
+| Boss_Hellhound [C] boss of stage 4 (forced)
+Boss_Hellhound:
+	clr.l	(Boss_Alive-A5_BASE,a6)	| 01D772
 	clr.l	(ram_1039A4-A5_BASE,a6)	| 01D776
-	move.b	#0x1,(ram_1039A0-A5_BASE,a6)	| 01D77A
+	move.b	#0x1,(Boss_Alive-A5_BASE,a6)	| 01D77A
 	jsr	(Object_Create).l	| 01D780
-	bne.w	Form_End	| 01D786
+	bne.w	Boss_End	| 01D786
 	move.l	(0.w,a5),(0.w,a1)	| 01D78A
 	move.l	#loc_01D7D8,0x4(a1)	| 01D790
 	jsr	(Object_Link).l	| 01D798
@@ -24869,11 +24883,11 @@ loc_01D772:
 	move.l	#0x2D00,(Stage_Timer-A5_BASE,a6)	| 01D7B6
 	tst.l	(Stage_Timer-A5_BASE,a6)	| 01D7BE
 	bne.w	loc_01D7CA	| 01D7C2
-	clr.b	(ram_1039A0-A5_BASE,a6)	| 01D7C6
+	clr.b	(Boss_Alive-A5_BASE,a6)	| 01D7C6
 loc_01D7CA:
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01D7CA
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01D7CA
 	bne.w	loc_01D74E	| 01D7CE
-	jmp	(Form_End).l	| 01D7D2
+	jmp	(Boss_End).l	| 01D7D2
 loc_01D7D8:
 	move.w	#0x5000,(0.w,a5)	| 01D7D8
 	move.w	#0x6000,0x2(a5)	| 01D7DE
@@ -24894,7 +24908,7 @@ loc_01D816:
 	move.l	#loc_01D832,0x4(a5)	| 01D828
 	rts	| 01D830
 loc_01D832:
-	jsr	(Form_Update,pc)	| 01D832
+	jsr	(Boss_Update,pc)	| 01D832
 	bmi.w	loc_01DBE6	| 01D836
 	jsr	(Player_StepAnim).l	| 01D83A
 	cmpi.b	#0x1,0x72(a5)	| 01D840
@@ -24908,7 +24922,7 @@ loc_01D832:
 	neg.w	0xE(a5)	| 01D86E
 	rts	| 01D872
 loc_01D874:
-	jsr	(Form_Update,pc)	| 01D874
+	jsr	(Boss_Update,pc)	| 01D874
 	bmi.w	loc_01DBE6	| 01D878
 	cmpi.w	#0xB000,(0.w,a5)	| 01D87C
 	bcc.w	loc_01D892	| 01D882
@@ -24926,7 +24940,7 @@ loc_01D8B0:
 	bchg.b	#0x7,0x21(a5)	| 01D8B0
 	rts	| 01D8B6
 loc_01D8B8:
-	jsr	(Form_Update,pc)	| 01D8B8
+	jsr	(Boss_Update,pc)	| 01D8B8
 	bmi.w	loc_01DBE6	| 01D8BC
 	jsr	(Object_Move).l	| 01D8C0
 	move.w	(0.w,a5),d0	| 01D8C6
@@ -24941,7 +24955,7 @@ loc_01D8B8:
 	jsr	(Player_SetAnim).l	| 01D8F0
 	rts	| 01D8F6
 loc_01D8F8:
-	jsr	(Form_Update,pc)	| 01D8F8
+	jsr	(Boss_Update,pc)	| 01D8F8
 	bmi.w	loc_01DBE6	| 01D8FC
 	jsr	(Player_StepAnim).l	| 01D900
 	cmpi.b	#0x1,0x72(a5)	| 01D906
@@ -24953,14 +24967,14 @@ loc_01D8F8:
 	move.l	#loc_01D92E,0x4(a5)	| 01D924
 	rts	| 01D92C
 loc_01D92E:
-	jsr	(Form_Update,pc)	| 01D92E
+	jsr	(Boss_Update,pc)	| 01D92E
 	bmi.w	loc_01DBE6	| 01D932
 	subq.w	#0x1,0x74(a5)	| 01D936
 	bcc.w	loc_01D74E	| 01D93A
 	move.l	#loc_01D948,0x4(a5)	| 01D93E
 	rts	| 01D946
 loc_01D948:
-	jsr	(Form_Update,pc)	| 01D948
+	jsr	(Boss_Update,pc)	| 01D948
 	bmi.w	loc_01DBE6	| 01D94C
 	jsr	(Random_Next).l	| 01D950
 	move.w	d0,d1	| 01D956
@@ -24976,7 +24990,7 @@ loc_01D968:
 	jsr	(Player_SetAnim).l	| 01D97E
 	rts	| 01D984
 loc_01D986:
-	jsr	(Form_Update,pc)	| 01D986
+	jsr	(Boss_Update,pc)	| 01D986
 	bmi.w	loc_01DBE6	| 01D98A
 	jsr	(Player_StepAnim).l	| 01D98E
 	cmpi.b	#0x1,0x72(a5)	| 01D994
@@ -24987,7 +25001,7 @@ loc_01D9A4:
 	movem.l	d0,-(a7)	| 01D9A4
 	jsr	(Object_Create).l	| 01D9A8
 	movem.l	(a7)+,d0	| 01D9AE
-	bne.w	Form_End	| 01D9B2
+	bne.w	Boss_End	| 01D9B2
 	move.l	(0.w,a5),(0.w,a1)	| 01D9B6
 	move.l	#loc_01DA3E,0x4(a1)	| 01D9BC
 	move.b	#0xA0,0x28(a1)	| 01D9C4
@@ -24999,7 +25013,7 @@ loc_01D9A4:
 	move.l	#loc_01D9EA,0x4(a5)	| 01D9E0
 	rts	| 01D9E8
 loc_01D9EA:
-	jsr	(Form_Update,pc)	| 01D9EA
+	jsr	(Boss_Update,pc)	| 01D9EA
 	bmi.w	loc_01DBE6	| 01D9EE
 	jsr	(Player_StepAnim).l	| 01D9F2
 	cmpi.b	#0x1,0x72(a5)	| 01D9F8
@@ -25038,7 +25052,7 @@ loc_01DA7E:
 	jsr	(Player_SetAnim).l	| 01DA8A
 	rts	| 01DA90
 loc_01DA92:
-	jsr	(Form_Update,pc)	| 01DA92
+	jsr	(Boss_Update,pc)	| 01DA92
 	bmi.w	loc_01B8C4	| 01DA96
 	jsr	(Player_StepAnim).l	| 01DA9A
 	jsr	(Object_Move).l	| 01DAA0
@@ -25061,14 +25075,14 @@ loc_01DAD8:
 	jsr	(Player_SetAnim).l	| 01DAE4
 	rts	| 01DAEA
 loc_01DAEC:
-	jsr	(Form_Update,pc)	| 01DAEC
+	jsr	(Boss_Update,pc)	| 01DAEC
 	bmi.w	loc_01DBE6	| 01DAF0
 	jsr	(Player_StepAnim).l	| 01DAF4
 	cmpi.b	#0x1,0x72(a5)	| 01DAFA
 	bne.w	loc_01D74E	| 01DB00
 	clr.b	0x72(a5)	| 01DB04
 	jsr	(Object_Create).l	| 01DB08
-	bne.w	Form_End	| 01DB0E
+	bne.w	Boss_End	| 01DB0E
 	move.l	(0.w,a5),(0.w,a1)	| 01DB12
 	move.l	#loc_01DBA0,0x4(a1)	| 01DB18
 	move.b	#0xA0,0x28(a1)	| 01DB20
@@ -25079,7 +25093,7 @@ loc_01DAEC:
 	move.l	#loc_01DB46,0x4(a5)	| 01DB3C
 	rts	| 01DB44
 loc_01DB46:
-	jsr	(Form_Update,pc)	| 01DB46
+	jsr	(Boss_Update,pc)	| 01DB46
 	bmi.w	loc_01DBE6	| 01DB4A
 	jsr	(Object_GetChild).l	| 01DB4E
 	tst.b	0x28(a0)	| 01DB54
@@ -25087,7 +25101,7 @@ loc_01DB46:
 	move.l	#loc_01DB66,0x4(a5)	| 01DB5C
 	rts	| 01DB64
 loc_01DB66:
-	jsr	(Form_Update,pc)	| 01DB66
+	jsr	(Boss_Update,pc)	| 01DB66
 	bmi.w	loc_01DBE6	| 01DB6A
 	move.w	#0x2D1,d0	| 01DB6E
 	jsr	(Player_SetAnim).l	| 01DB72
@@ -25120,7 +25134,7 @@ loc_01DBDE:
 	rts	| 01DBE4
 loc_01DBE6:
 	jsr	(sub_01D726).l	| 01DBE6
-	clr.b	(ram_1039A0-A5_BASE,a6)	| 01DBEC
+	clr.b	(Boss_Alive-A5_BASE,a6)	| 01DBEC
 	move.l	#loc_01DBFA,0x4(a5)	| 01DBF0
 	rts	| 01DBF8
 loc_01DBFA:
@@ -25130,7 +25144,7 @@ loc_01DBFA:
 	dc.b	0x4E,0xF9
 	dc.l	loc_01B76E
 loc_01DC08:
-	jmp	(Form_End).l	| 01DC08
+	jmp	(Boss_End).l	| 01DC08
 	dc.b	0x4E,0xF9
 	dc.l	loc_01B8C4
 	dc.b	0x4E,0xF9
@@ -25152,10 +25166,11 @@ loc_01DC3E:
 loc_01DC48:
 	clr.b	0x28(a5)	| 01DC48
 	rts	| 01DC4C
-loc_01DC4E:
-	clr.l	(ram_1039A0-A5_BASE,a6)	| 01DC4E
+| Boss_EyeTower [C] boss of stage 5 (forced)
+Boss_EyeTower:
+	clr.l	(Boss_Alive-A5_BASE,a6)	| 01DC4E
 	clr.l	(ram_1039A4-A5_BASE,a6)	| 01DC52
-	move.b	#0x1,(ram_1039A0-A5_BASE,a6)	| 01DC56
+	move.b	#0x1,(Boss_Alive-A5_BASE,a6)	| 01DC56
 	jsr	(Object_Create).l	| 01DC5C
 	bne.b	loc_01DC08	| 01DC62
 	move.l	(0.w,a5),(0.w,a1)	| 01DC64
@@ -25169,12 +25184,12 @@ loc_01DC4E:
 	move.l	#0x2D00,(Stage_Timer-A5_BASE,a6)	| 01DC90
 	tst.l	(Stage_Timer-A5_BASE,a6)	| 01DC98
 	bne.w	loc_01DCAA	| 01DC9C
-	clr.b	(ram_1039A0-A5_BASE,a6)	| 01DCA0
+	clr.b	(Boss_Alive-A5_BASE,a6)	| 01DCA0
 	jsr	(sub_01B746).l	| 01DCA4
 loc_01DCAA:
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01DCAA
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01DCAA
 	bne.w	loc_01DC2A	| 01DCAE
-	jmp	(Form_End).l	| 01DCB2
+	jmp	(Boss_End).l	| 01DCB2
 loc_01DCB8:
 	jsr	(Object_Create).l	| 01DCB8
 	bne.w	loc_01DC08	| 01DCBE
@@ -25294,7 +25309,7 @@ loc_01DED4:
 	moveq	#-0x1,d0	| 01DEE2
 loc_01DEE4:
 	move.b	d0,0x26(a5)	| 01DEE4
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01DEE8
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01DEE8
 	beq.w	loc_01B8C4	| 01DEEC
 	rts	| 01DEF0
 loc_01DEF2:
@@ -25321,7 +25336,7 @@ loc_01DF28:
 	moveq	#-0x1,d0	| 01DF36
 loc_01DF38:
 	move.b	d0,0x26(a5)	| 01DF38
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01DF3C
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01DF3C
 	beq.w	loc_01B8C4	| 01DF40
 	rts	| 01DF44
 loc_01DF46:
@@ -25512,7 +25527,7 @@ loc_01E26A:
 	jsr	(Player_SetAnim).l	| 01E282
 	rts	| 01E288
 loc_01E28A:
-	jsr	(Form_Update,pc)	| 01E28A
+	jsr	(Boss_Update,pc)	| 01E28A
 	bmi.w	loc_01E5B4	| 01E28E
 	jsr	(Player_StepAnim).l	| 01E292
 	moveq	#0x0,d0	| 01E298
@@ -25528,7 +25543,7 @@ loc_01E28A:
 	move.l	#loc_01E2D2,0x4(a5)	| 01E2C8
 	rts	| 01E2D0
 loc_01E2D2:
-	jsr	(Form_Update,pc)	| 01E2D2
+	jsr	(Boss_Update,pc)	| 01E2D2
 	bmi.w	loc_01E5B4	| 01E2D6
 	moveq	#0x0,d0	| 01E2DA
 	move.b	0x54(a5),d0	| 01E2DC
@@ -25539,7 +25554,7 @@ loc_01E2D2:
 	move.w	#0x3F,0x74(a5)	| 01E2F8
 	rts	| 01E2FE
 loc_01E300:
-	jsr	(Form_Update,pc)	| 01E300
+	jsr	(Boss_Update,pc)	| 01E300
 	bmi.w	loc_01E5B4	| 01E304
 	subq.w	#0x1,0x74(a5)	| 01E308
 	bcc.w	loc_01DC2A	| 01E30C
@@ -25548,7 +25563,7 @@ loc_01E300:
 	move.l	#loc_01E324,0x4(a5)	| 01E31A
 	rts	| 01E322
 loc_01E324:
-	jsr	(Form_Update,pc)	| 01E324
+	jsr	(Boss_Update,pc)	| 01E324
 	bmi.w	loc_01E5B4	| 01E328
 	jsr	(Player_StepAnim).l	| 01E32C
 	cmpi.b	#0x1,0x72(a5)	| 01E332
@@ -25561,7 +25576,7 @@ loc_01E324:
 	move.l	#loc_01E364,0x4(a5)	| 01E35A
 	rts	| 01E362
 loc_01E364:
-	jsr	(Form_Update,pc)	| 01E364
+	jsr	(Boss_Update,pc)	| 01E364
 	bmi.w	loc_01E5B4	| 01E368
 	moveq	#0x0,d0	| 01E36C
 	move.b	0x54(a5),d0	| 01E36E
@@ -25578,7 +25593,7 @@ loc_01E364:
 	jsr	(Player_SetAnim).l	| 01E3A8
 	rts	| 01E3AE
 loc_01E3B0:
-	jsr	(Form_Update,pc)	| 01E3B0
+	jsr	(Boss_Update,pc)	| 01E3B0
 	bmi.w	loc_01E5B4	| 01E3B4
 	jsr	(Player_StepAnim).l	| 01E3B8
 	moveq	#0x0,d0	| 01E3BE
@@ -25655,9 +25670,9 @@ loc_01E4DE:
 loc_01E4F8:
 	subq.w	#0x1,0x74(a5)	| 01E4F8
 	bcs.w	loc_01DC48	| 01E4FC
-	jsr	(Form_Update,pc)	| 01E500
+	jsr	(Boss_Update,pc)	| 01E500
 	bmi.w	loc_01B8C4	| 01E504
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01E508
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01E508
 	beq.w	loc_01B8C4	| 01E50C
 	jsr	(Object_Move).l	| 01E510
 	jsr	(Player_StepAnim).l	| 01E516
@@ -25690,13 +25705,13 @@ loc_01E566:
 	jsr	(Player_SetAnim).l	| 01E584
 	rts	| 01E58A
 loc_01E58C:
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01E58C
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01E58C
 	beq.w	loc_01B8C4	| 01E590
 	jsr	(Object_Move).l	| 01E594
 	jsr	(Object_OffScreen).l	| 01E59A
 	beq.w	loc_01DC48	| 01E5A0
 	jsr	(Player_StepAnim).l	| 01E5A4
-	jsr	(Form_Update,pc)	| 01E5AA
+	jsr	(Boss_Update,pc)	| 01E5AA
 	bmi.w	loc_01B8C4	| 01E5AE
 	rts	| 01E5B2
 loc_01E5B4:
@@ -25714,7 +25729,7 @@ loc_01E5D0:
 	andi.b	#0x80,0x21(a5)	| 01E5D4
 	ori.b	#0x5,0x21(a5)	| 01E5DA
 	jsr	(loc_01B76E).l	| 01E5E0
-	clr.b	(ram_1039A0-A5_BASE,a6)	| 01E5E6
+	clr.b	(Boss_Alive-A5_BASE,a6)	| 01E5E6
 	move.l	#0x1E5F2,0x4(a5)	| 01E5EA
 	rts	| 01E5F2
 sub_01E5F4:
@@ -25727,7 +25742,7 @@ sub_01E5F4:
 	dc.b	0x4E,0xF9
 	dc.l	loc_01B76E
 loc_01E60A:
-	jmp	(Form_End).l	| 01E60A
+	jmp	(Boss_End).l	| 01E60A
 	dc.b	0x4E,0xF9
 	dc.l	loc_01B8C4
 	dc.b	0x4E,0xF9
@@ -25749,10 +25764,11 @@ loc_01E640:
 loc_01E64A:
 	clr.b	0x28(a5)	| 01E64A
 	rts	| 01E64E
-loc_01E650:
-	clr.l	(ram_1039A0-A5_BASE,a6)	| 01E650
+| Boss_HellSpawn [C] boss of stage 6 (forced)
+Boss_HellSpawn:
+	clr.l	(Boss_Alive-A5_BASE,a6)	| 01E650
 	clr.l	(ram_1039A4-A5_BASE,a6)	| 01E654
-	move.b	#0x1,(ram_1039A0-A5_BASE,a6)	| 01E658
+	move.b	#0x1,(Boss_Alive-A5_BASE,a6)	| 01E658
 	move.w	#0x6800,(0.w,a5)	| 01E65E
 	move.w	#0x5800,0x2(a5)	| 01E664
 	move.b	#0xFD,0x28(a5)	| 01E66A
@@ -25788,7 +25804,7 @@ loc_01E650:
 	bne.w	loc_01E62C	| 01E70C
 loc_01E710:
 	jsr	(loc_01B76E).l	| 01E710
-	clr.b	(ram_1039A0-A5_BASE,a6)	| 01E716
+	clr.b	(Boss_Alive-A5_BASE,a6)	| 01E716
 	move.l	#loc_01E724,0x4(a5)	| 01E71A
 	rts	| 01E722
 loc_01E724:
@@ -25931,7 +25947,7 @@ loc_01E930:
 	tst.b	0x28(a0)	| 01E974
 	beq.b	loc_01E9A4	| 01E978
 	rts	| 01E97A
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01E97C
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01E97C
 	beq.w	loc_01B8C4	| 01E980
 	tst.l	(Stage_Timer-A5_BASE,a6)	| 01E984
 	beq.w	loc_01B8C4	| 01E988
@@ -25949,7 +25965,7 @@ loc_01E9A4:
 	jsr	(Player_SetAnim).l	| 01E9BC
 	subq.b	#0x1,0x74(a5)	| 01E9C2
 	bcs.b	loc_01E9F0	| 01E9C6
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01E9C8
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01E9C8
 	beq.w	loc_01B8C4	| 01E9CC
 	tst.l	(Stage_Timer-A5_BASE,a6)	| 01E9D0
 	beq.w	loc_01B8C4	| 01E9D4
@@ -25962,7 +25978,7 @@ loc_01E9F0:
 	move.l	#0x1EA02,0x4(a5)	| 01E9F0
 	move.w	#0x282,d0	| 01E9F8
 	jsr	(Player_SetAnim).l	| 01E9FC
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01EA02
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01EA02
 	beq.w	loc_01B8C4	| 01EA06
 	tst.l	(Stage_Timer-A5_BASE,a6)	| 01EA0A
 	beq.w	loc_01B8C4	| 01EA0E
@@ -25982,7 +25998,7 @@ loc_01EA48:
 	move.l	#0x1EA5A,0x4(a5)	| 01EA48
 	move.w	#0x283,d0	| 01EA50
 	jsr	(Player_SetAnim).l	| 01EA54
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01EA5A
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01EA5A
 	beq.w	loc_01B8C4	| 01EA5E
 	tst.l	(Stage_Timer-A5_BASE,a6)	| 01EA62
 	beq.w	loc_01B8C4	| 01EA66
@@ -26008,7 +26024,7 @@ loc_01EA8C:
 	jsr	(Player_SetAnim).l	| 01EABC
 	jsr	(Object_OffScreen).l	| 01EAC2
 	beq.w	loc_01E64A	| 01EAC8
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01EACC
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01EACC
 	beq.w	loc_01B8C4	| 01EAD0
 	tst.l	(Stage_Timer-A5_BASE,a6)	| 01EAD4
 	beq.w	loc_01B8C4	| 01EAD8
@@ -26035,7 +26051,7 @@ loc_01EB0C:
 	jsr	(Player_SetAnim).l	| 01EB34
 	subq.b	#0x1,0x74(a5)	| 01EB3A
 	bcs.b	loc_01EB68	| 01EB3E
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01EB40
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01EB40
 	beq.w	loc_01B8C4	| 01EB44
 	tst.l	(Stage_Timer-A5_BASE,a6)	| 01EB48
 	beq.w	loc_01B8C4	| 01EB4C
@@ -26049,7 +26065,7 @@ loc_01EB68:
 	move.w	#0x290,d0	| 01EB70
 	jsr	(Player_SetAnim).l	| 01EB74
 loc_01EB7A:
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01EB7A
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01EB7A
 	beq.w	loc_01B8C4	| 01EB7E
 	tst.l	(Stage_Timer-A5_BASE,a6)	| 01EB82
 	beq.w	loc_01B8C4	| 01EB86
@@ -26076,7 +26092,7 @@ loc_01EBE0:
 	move.l	#0x1EBF2,0x4(a5)	| 01EBE0
 	move.w	#0x292,d0	| 01EBE8
 	jsr	(Player_SetAnim).l	| 01EBEC
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01EBF2
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01EBF2
 	beq.w	loc_01B8C4	| 01EBF6
 	tst.l	(Stage_Timer-A5_BASE,a6)	| 01EBFA
 	beq.w	loc_01B8C4	| 01EBFE
@@ -26103,7 +26119,7 @@ loc_01EC24:
 loc_01EC68:
 	jsr	(sub_01290A).l	| 01EC68
 	bne.b	loc_01EC96	| 01EC6E
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01EC70
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01EC70
 	beq.w	loc_01B8C4	| 01EC74
 	jsr	(loc_01B8F8).l	| 01EC78
 	bmi.w	loc_01B8C4	| 01EC7E
@@ -26127,7 +26143,7 @@ loc_01ECA2:
 	beq.w	loc_01B8C4	| 01ECCE
 	subq.b	#0x1,0x74(a5)	| 01ECD2
 	bcs.b	loc_01ECF8	| 01ECD6
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01ECD8
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01ECD8
 	beq.w	loc_01B8C4	| 01ECDC
 	jsr	(loc_01B8F8).l	| 01ECE0
 	bmi.w	loc_01B8C4	| 01ECE6
@@ -26154,7 +26170,7 @@ loc_01ED26:
 	bcs.w	loc_01ECA2	| 01ED36
 	jsr	(Object_OffScreen).l	| 01ED3A
 	beq.w	loc_01E64A	| 01ED40
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01ED44
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01ED44
 	beq.w	loc_01B8C4	| 01ED48
 	jsr	(loc_01B8F8).l	| 01ED4C
 	bmi.w	loc_01B8C4	| 01ED52
@@ -26169,7 +26185,7 @@ loc_01ED26:
 	dc.b	0x4E,0xF9
 	dc.l	loc_01B76E
 	dc.b	0x4E,0xF9
-	dc.l	Form_End
+	dc.l	Boss_End
 	dc.b	0x4E,0xF9
 	dc.l	loc_01B8C4
 	dc.b	0x4E,0xF9
@@ -26191,12 +26207,13 @@ loc_01EDB4:
 loc_01EDBE:
 	clr.b	0x28(a5)	| 01EDBE
 	rts	| 01EDC2
-loc_01EDC4:
-	clr.l	(ram_1039A0-A5_BASE,a6)	| 01EDC4
+| Boss_DemonGiant [C] boss of stage 7 (forced)
+Boss_DemonGiant:
+	clr.l	(Boss_Alive-A5_BASE,a6)	| 01EDC4
 	clr.l	(ram_1039A4-A5_BASE,a6)	| 01EDC8
-	move.b	#0x1,(ram_1039A0-A5_BASE,a6)	| 01EDCC
+	move.b	#0x1,(Boss_Alive-A5_BASE,a6)	| 01EDCC
 	jsr	(Object_Create).l	| 01EDD2
-	bne.w	Form_End	| 01EDD8
+	bne.w	Boss_End	| 01EDD8
 	move.l	(0.w,a5),(0.w,a1)	| 01EDDC
 	move.l	#loc_01EE56,0x4(a1)	| 01EDE2
 	jsr	(Object_Link).l	| 01EDEA
@@ -26212,9 +26229,9 @@ loc_01EDC4:
 	movem.l	(a7)+,a5	| 01EE20
 	tst.l	(Stage_Timer-A5_BASE,a6)	| 01EE24
 	bne.w	loc_01EE30	| 01EE28
-	clr.b	(ram_1039A0-A5_BASE,a6)	| 01EE2C
+	clr.b	(Boss_Alive-A5_BASE,a6)	| 01EE2C
 loc_01EE30:
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01EE30
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01EE30
 	bne.w	loc_01EDA0	| 01EE34
 	move.w	#0xC0,0x74(a5)	| 01EE38
 	move.l	#loc_01EE48,0x4(a5)	| 01EE3E
@@ -26222,7 +26239,7 @@ loc_01EE30:
 loc_01EE48:
 	subq.w	#0x1,0x74(a5)	| 01EE48
 	bcc.w	loc_01EDA0	| 01EE4C
-	jmp	(Form_End).l	| 01EE50
+	jmp	(Boss_End).l	| 01EE50
 loc_01EE56:
 	move.w	#0x5000,(0.w,a5)	| 01EE56
 	move.w	#0x6400,0x2(a5)	| 01EE5C
@@ -26248,7 +26265,7 @@ loc_01EEB0:
 	move.l	#loc_01EEC4,0x4(a5)	| 01EEBA
 	rts	| 01EEC2
 loc_01EEC4:
-	jsr	(Form_Update,pc)	| 01EEC4
+	jsr	(Boss_Update,pc)	| 01EEC4
 	bmi.w	loc_01F2C0	| 01EEC8
 	jsr	(Player_StepAnim).l	| 01EECC
 	cmpi.b	#0x1,0x72(a5)	| 01EED2
@@ -26258,7 +26275,7 @@ loc_01EEC4:
 	clr.w	0xE(a5)	| 01EEEA
 	move.w	#0xFFF0,0x10(a5)	| 01EEEE
 	clr.w	0x12(a5)	| 01EEF4
-	jsr	(Form_Update,pc)	| 01EEF8
+	jsr	(Boss_Update,pc)	| 01EEF8
 	bmi.w	loc_01F2C0	| 01EEFC
 	cmpi.w	#0xB000,(0.w,a5)	| 01EF00
 	bcc.w	loc_01EF1A	| 01EF06
@@ -26281,7 +26298,7 @@ loc_01EF1A:
 	move.l	#loc_01EF4A,0x4(a5)	| 01EF40
 	rts	| 01EF48
 loc_01EF4A:
-	jsr	(Form_Update,pc)	| 01EF4A
+	jsr	(Boss_Update,pc)	| 01EF4A
 	bmi.w	loc_01F2C0	| 01EF4E
 	jsr	(Object_Move).l	| 01EF52
 	cmpi.w	#0xFD00,0xC(a5)	| 01EF58
@@ -26312,7 +26329,7 @@ loc_01EF98:
 loc_01EFC0:
 	bclr.b	#0x7,0x21(a5)	| 01EFC0
 loc_01EFC6:
-	jsr	(Form_Update,pc)	| 01EFC6
+	jsr	(Boss_Update,pc)	| 01EFC6
 	bmi.w	loc_01F2C0	| 01EFCA
 	jsr	(Player_StepAnim).l	| 01EFCE
 	cmpi.b	#0x1,0x72(a5)	| 01EFD4
@@ -26325,14 +26342,14 @@ loc_01EFDE:
 	move.w	#0x4C54,0x8(a5)	| 01EFF4
 	rts	| 01EFFA
 loc_01EFFC:
-	jsr	(Form_Update,pc)	| 01EFFC
+	jsr	(Boss_Update,pc)	| 01EFFC
 	bmi.w	loc_01F2C0	| 01F000
 	subq.w	#0x1,0x74(a5)	| 01F004
 	bcc.w	loc_01EDA0	| 01F008
 	move.l	#loc_01F016,0x4(a5)	| 01F00C
 	rts	| 01F014
 loc_01F016:
-	jsr	(Form_Update,pc)	| 01F016
+	jsr	(Boss_Update,pc)	| 01F016
 	bmi.w	loc_01F2C0	| 01F01A
 	jsr	(Random_Next).l	| 01F01E
 	swap	d0	| 01F024
@@ -26375,7 +26392,7 @@ loc_01F0A8:
 	jsr	(Player_SetAnim).l	| 01F0B4
 	rts	| 01F0BA
 loc_01F0BC:
-	jsr	(Form_Update,pc)	| 01F0BC
+	jsr	(Boss_Update,pc)	| 01F0BC
 	bmi.w	loc_01F2C0	| 01F0C0
 	jsr	(Player_StepAnim).l	| 01F0C4
 	cmpi.b	#0x1,0x72(a5)	| 01F0CA
@@ -26392,7 +26409,7 @@ loc_01F0BC:
 	move.l	#loc_01F110,0x4(a5)	| 01F106
 	rts	| 01F10E
 loc_01F110:
-	jsr	(Form_Update,pc)	| 01F110
+	jsr	(Boss_Update,pc)	| 01F110
 	bmi.w	loc_01F2C0	| 01F114
 	jsr	(Player_StepAnim).l	| 01F118
 	cmpi.b	#0x1,0x72(a5)	| 01F11E
@@ -26418,9 +26435,9 @@ loc_01F16A:
 	rts	| 01F17C
 loc_01F17E:
 	jsr	(Object_GetParent).l	| 01F17E
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01F184
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01F184
 	beq.w	loc_01B8C4	| 01F188
-	jsr	(Form_Update,pc)	| 01F18C
+	jsr	(Boss_Update,pc)	| 01F18C
 	bmi.w	loc_01B8C4	| 01F190
 	jsr	(Player_StepAnim).l	| 01F194
 	jsr	(Object_GetParent).l	| 01F19A
@@ -26436,7 +26453,7 @@ loc_01F17E:
 	move.w	d0,0x74(a5)	| 01F1D2
 	rts	| 01F1D6
 loc_01F1D8:
-	jsr	(Form_Update,pc)	| 01F1D8
+	jsr	(Boss_Update,pc)	| 01F1D8
 	bmi.w	loc_01B8C4	| 01F1DC
 	subq.w	#0x1,0x74(a5)	| 01F1E0
 	bcs.w	loc_01F1FA	| 01F1E4
@@ -26448,7 +26465,7 @@ loc_01F1FA:
 	move.l	#loc_01F204,0x4(a5)	| 01F1FA
 	rts	| 01F202
 loc_01F204:
-	jsr	(Form_Update,pc)	| 01F204
+	jsr	(Boss_Update,pc)	| 01F204
 	bmi.w	loc_01B8C4	| 01F208
 	subq.b	#0x8,0x26(a5)	| 01F20C
 	subq.b	#0x8,0x27(a5)	| 01F210
@@ -26475,7 +26492,7 @@ loc_01F224:
 	dbra	d0,loc_01F224	| 01F268
 	jmp	(loc_01EDBE).l	| 01F26C
 loc_01F272:
-	jsr	(Form_Update,pc)	| 01F272
+	jsr	(Boss_Update,pc)	| 01F272
 	bmi.w	loc_01B8C4	| 01F276
 	move.w	0x44(a5),d0	| 01F27A
 	move.w	0x46(a5),d1	| 01F27E
@@ -26486,7 +26503,7 @@ loc_01F272:
 	neg.w	0x40(a5)	| 01F29A
 	rts	| 01F29E
 loc_01F2A0:
-	jsr	(Form_Update,pc)	| 01F2A0
+	jsr	(Boss_Update,pc)	| 01F2A0
 	bmi.w	loc_01B8C4	| 01F2A4
 	move.w	0x44(a5),d0	| 01F2A8
 	move.w	0x46(a5),d1	| 01F2AC
@@ -26498,7 +26515,7 @@ loc_01F2C0:
 	andi.b	#0x80,0x21(a5)	| 01F2C0
 	ori.b	#0x5,0x21(a5)	| 01F2C6
 	jsr	(loc_01B76E).l	| 01F2CC
-	clr.b	(ram_1039A0-A5_BASE,a6)	| 01F2D2
+	clr.b	(Boss_Alive-A5_BASE,a6)	| 01F2D2
 	move.l	#0x1F2DE,0x4(a5)	| 01F2D6
 	tst.w	0x26(a5)	| 01F2DE
 	bne.w	loc_01EDA0	| 01F2E2
@@ -26508,7 +26525,7 @@ loc_01F2C0:
 	dc.b	0x4E,0xF9
 	dc.l	loc_01B76E
 	dc.b	0x4E,0xF9
-	dc.l	Form_End
+	dc.l	Boss_End
 	dc.b	0x4E,0xF9
 	dc.l	loc_01B8C4
 	dc.b	0x4E,0xF9
@@ -26530,8 +26547,9 @@ loc_01F32C:
 loc_01F336:
 	clr.b	0x28(a5)	| 01F336
 	rts	| 01F33A
-loc_01F33C:
-	clr.l	(ram_1039A0-A5_BASE,a6)	| 01F33C
+| Boss_AzAtorse [I] last boss
+Boss_AzAtorse:
+	clr.l	(Boss_Alive-A5_BASE,a6)	| 01F33C
 	clr.l	(ram_1039A4-A5_BASE,a6)	| 01F340
 	jsr	(Object_Create).l	| 01F344
 	bne.w	loc_01B58C	| 01F34A
@@ -26547,9 +26565,9 @@ loc_01F33C:
 loc_01F386:
 	tst.l	(Stage_Timer-A5_BASE,a6)	| 01F386
 	bne.w	loc_01F392	| 01F38A
-	clr.b	(ram_1039A0-A5_BASE,a6)	| 01F38E
+	clr.b	(Boss_Alive-A5_BASE,a6)	| 01F38E
 loc_01F392:
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01F392
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01F392
 	bne.b	loc_01F318	| 01F396
 	jmp	(loc_01B58C).l	| 01F398
 loc_01F39E:
@@ -26572,7 +26590,7 @@ loc_01F3C6:
 	move.w	#0x80,0xE(a5)	| 01F3EA
 	move.w	#0x0,0x8(a5)	| 01F3F0
 	move.l	#loc_01F406,0x4(a5)	| 01F3F6
-	move.b	#0x1,(ram_1039A0-A5_BASE,a6)	| 01F3FE
+	move.b	#0x1,(Boss_Alive-A5_BASE,a6)	| 01F3FE
 	rts	| 01F404
 loc_01F406:
 	jsr	(Object_Move).l	| 01F406
@@ -26580,11 +26598,11 @@ loc_01F406:
 	bcs.w	loc_01F318	| 01F412
 	move.w	#0x80,0xC(a5)	| 01F416
 	clr.w	0xE(a5)	| 01F41C
-	move.b	#0x2,(ram_1039A0-A5_BASE,a6)	| 01F420
+	move.b	#0x2,(Boss_Alive-A5_BASE,a6)	| 01F420
 	move.l	#loc_01F430,0x4(a5)	| 01F426
 	rts	| 01F42E
 loc_01F430:
-	cmpi.b	#0x3,(ram_1039A0-A5_BASE,a6)	| 01F430
+	cmpi.b	#0x3,(Boss_Alive-A5_BASE,a6)	| 01F430
 	bne.w	loc_01F318	| 01F436
 	jsr	(Object_Move).l	| 01F43A
 	move.w	(0.w,a5),d0	| 01F440
@@ -26605,22 +26623,22 @@ loc_01F46E:
 	cmpi.w	#0x7000,0x3C(a5)	| 01F480
 	bcs.w	loc_01F318	| 01F486
 	move.l	#loc_01F4A0,0x4(a5)	| 01F48A
-	move.b	#0x4,(ram_1039A0-A5_BASE,a6)	| 01F492
+	move.b	#0x4,(Boss_Alive-A5_BASE,a6)	| 01F492
 	move.w	#0x80,0x74(a5)	| 01F498
 	rts	| 01F49E
 loc_01F4A0:
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01F4A0
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01F4A0
 	beq.w	loc_01F5C6	| 01F4A4
 	subq.w	#0x1,0x74(a5)	| 01F4A8
 	bne.w	loc_01F318	| 01F4AC
-	move.b	#0x5,(ram_1039A0-A5_BASE,a6)	| 01F4B0
+	move.b	#0x5,(Boss_Alive-A5_BASE,a6)	| 01F4B0
 	move.l	#loc_01F4D2,0x4(a5)	| 01F4B6
 	move.w	#0x7000,0x3C(a5)	| 01F4BE
 	move.w	#0x0,0x40(a5)	| 01F4C4
 	move.w	#0xFF00,0x42(a5)	| 01F4CA
 	rts	| 01F4D0
 loc_01F4D2:
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01F4D2
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01F4D2
 	beq.w	loc_01F5C6	| 01F4D6
 	move.w	#0x9000,d0	| 01F4DA
 	move.w	#0x4000,d1	| 01F4DE
@@ -26630,22 +26648,22 @@ loc_01F4D2:
 	cmpi.w	#0x4000,0x3E(a5)	| 01F4EC
 	bcc.w	loc_01F318	| 01F4F2
 	move.l	#loc_01F50C,0x4(a5)	| 01F4F6
-	move.b	#0x6,(ram_1039A0-A5_BASE,a6)	| 01F4FE
+	move.b	#0x6,(Boss_Alive-A5_BASE,a6)	| 01F4FE
 	move.w	#0x80,0x74(a5)	| 01F504
 	rts	| 01F50A
 loc_01F50C:
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01F50C
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01F50C
 	beq.w	loc_01F5C6	| 01F510
 	subq.w	#0x1,0x74(a5)	| 01F514
 	bne.w	loc_01F318	| 01F518
-	move.b	#0x7,(ram_1039A0-A5_BASE,a6)	| 01F51C
+	move.b	#0x7,(Boss_Alive-A5_BASE,a6)	| 01F51C
 	move.l	#loc_01F53E,0x4(a5)	| 01F522
 	move.w	#0x7000,0x3C(a5)	| 01F52A
 	move.w	#0x0,0x40(a5)	| 01F530
 	move.w	#0x100,0x42(a5)	| 01F536
 	rts	| 01F53C
 loc_01F53E:
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01F53E
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01F53E
 	beq.w	loc_01F5C6	| 01F542
 	move.w	#0x9000,d0	| 01F546
 	move.w	#0x4000,d1	| 01F54A
@@ -26655,15 +26673,15 @@ loc_01F53E:
 	cmpi.w	#0x8000,0x3E(a5)	| 01F558
 	bcs.w	loc_01F318	| 01F55E
 	move.l	#0x1F570,0x4(a5)	| 01F562
-	move.b	#0x9,(ram_1039A0-A5_BASE,a6)	| 01F56A
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01F570
+	move.b	#0x9,(Boss_Alive-A5_BASE,a6)	| 01F56A
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01F570
 	beq.w	loc_01F5C6	| 01F574
-	cmpi.b	#0x7,(ram_1039A0-A5_BASE,a6)	| 01F578
+	cmpi.b	#0x7,(Boss_Alive-A5_BASE,a6)	| 01F578
 	bne.w	loc_01F318	| 01F57E
 	move.l	#loc_01F58C,0x4(a5)	| 01F582
 	rts	| 01F58A
 loc_01F58C:
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01F58C
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01F58C
 	beq.w	loc_01F5C6	| 01F590
 	move.w	#0x9000,d0	| 01F594
 	move.w	#0x4000,d1	| 01F598
@@ -26674,7 +26692,7 @@ loc_01F58C:
 	bcs.w	loc_01F318	| 01F5AC
 	move.l	#loc_01F4A0,0x4(a5)	| 01F5B0
 	move.w	#0x80,0x74(a5)	| 01F5B8
-	move.b	#0x4,(ram_1039A0-A5_BASE,a6)	| 01F5BE
+	move.b	#0x4,(Boss_Alive-A5_BASE,a6)	| 01F5BE
 	rts	| 01F5C4
 loc_01F5C6:
 	jsr	(loc_01B76E).l	| 01F5C6
@@ -26695,9 +26713,9 @@ loc_01F5D6:
 	move.w	#0x800,0x42(a5)	| 01F61A
 	rts	| 01F620
 loc_01F622:
-	cmpi.b	#0x2,(ram_1039A0-A5_BASE,a6)	| 01F622
+	cmpi.b	#0x2,(Boss_Alive-A5_BASE,a6)	| 01F622
 	beq.w	loc_01F63A	| 01F628
-	cmpi.b	#0x1,(ram_1039A0-A5_BASE,a6)	| 01F62C
+	cmpi.b	#0x1,(Boss_Alive-A5_BASE,a6)	| 01F62C
 	beq.w	loc_01F69E	| 01F632
 	bra.w	loc_01F6C0	| 01F636
 loc_01F63A:
@@ -26718,7 +26736,7 @@ loc_01F64A:
 	subq.w	#0x1,0x74(a5)	| 01F67C
 	bne.w	loc_01F6C0	| 01F680
 	move.l	#loc_01F696,0x4(a5)	| 01F684
-	move.b	#0x3,(ram_1039A0-A5_BASE,a6)	| 01F68C
+	move.b	#0x3,(Boss_Alive-A5_BASE,a6)	| 01F68C
 	bra.w	loc_01F6C0	| 01F692
 loc_01F696:
 	bsr.w	loc_01F69E	| 01F696
@@ -26732,7 +26750,7 @@ loc_01F69E:
 	move.w	0x46(a5),0x2(a5)	| 01F6B8
 	rts	| 01F6BE
 loc_01F6C0:
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01F6C0
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01F6C0
 	beq.w	loc_01B76E	| 01F6C4
 	jsr	(Object_GetChild).l	| 01F6C8
 	tst.b	0x28(a0)	| 01F6CE
@@ -26748,7 +26766,7 @@ loc_01F6E0:
 	rts	| 01F700
 loc_01F702:
 	bsr.w	sub_01F886	| 01F702
-	cmpi.b	#0x3,(ram_1039A0-A5_BASE,a6)	| 01F706
+	cmpi.b	#0x3,(Boss_Alive-A5_BASE,a6)	| 01F706
 	bne.w	loc_01F7F2	| 01F70C
 	move.w	#0x4BC4,0x8(a5)	| 01F710
 	move.l	#loc_01F776,0x4(a5)	| 01F716
@@ -26789,7 +26807,7 @@ loc_01F79C:
 	bsr.w	sub_01F886	| 01F79C
 	subq.w	#0x1,0x74(a5)	| 01F7A0
 	bcc.w	loc_01F7F2	| 01F7A4
-	move.b	#0x5,(ram_1039A0-A5_BASE,a6)	| 01F7A8
+	move.b	#0x5,(Boss_Alive-A5_BASE,a6)	| 01F7A8
 	move.l	#loc_01F776,0x4(a5)	| 01F7AE
 	bra.w	loc_01F7F2	| 01F7B6
 	jsr	(Random_Next).l	| 01F7BA
@@ -26801,13 +26819,13 @@ loc_01F79C:
 loc_01F7D8:
 	subq.w	#0x1,0x74(a5)	| 01F7D8
 	bcc.w	loc_01F7F2	| 01F7DC
-	move.b	#0x7,(ram_1039A0-A5_BASE,a6)	| 01F7E0
+	move.b	#0x7,(Boss_Alive-A5_BASE,a6)	| 01F7E0
 	move.l	#loc_01F776,0x4(a5)	| 01F7E6
 	bra.w	loc_01F7F2	| 01F7EE
 loc_01F7F2:
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01F7F2
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01F7F2
 	beq.w	loc_01F808	| 01F7F6
-	jsr	(Form_Update).l	| 01F7FA
+	jsr	(Boss_Update).l	| 01F7FA
 	beq.w	loc_01F846	| 01F800
 	bpl.w	loc_01F826	| 01F804
 loc_01F808:
@@ -26869,7 +26887,7 @@ loc_01F8A6:
 	move.l	#0x1F8C0,0x4(a5)	| 01F8AC
 	addi.w	#0x800,0x2(a5)	| 01F8B4
 	move.b	#0x80,0x28(a5)	| 01F8BA
-	cmpi.b	#0x9,(ram_1039A0-A5_BASE,a6)	| 01F8C0
+	cmpi.b	#0x9,(Boss_Alive-A5_BASE,a6)	| 01F8C0
 	bne.w	loc_01F924	| 01F8C6
 	jsr	(Object_Create).l	| 01F8CA
 	bne.w	loc_01B58C	| 01F8D0
@@ -26886,7 +26904,7 @@ loc_01F904:
 	bne.w	loc_01F924	| 01F908
 	move.w	#0x4BD8,0x8(a5)	| 01F90C
 	move.l	#0x1F8C0,0x4(a5)	| 01F912
-	move.b	#0x7,(ram_1039A0-A5_BASE,a6)	| 01F91A
+	move.b	#0x7,(Boss_Alive-A5_BASE,a6)	| 01F91A
 	bra.w	loc_01F924	| 01F920
 loc_01F924:
 	jsr	(Object_GetParent).l	| 01F924
@@ -26901,7 +26919,7 @@ loc_01F944:
 	move.l	#0x1F95E,0x4(a5)	| 01F94A
 	addi.w	#0x800,0x2(a5)	| 01F952
 	move.b	#0x90,0x28(a5)	| 01F958
-	cmpi.b	#0x9,(ram_1039A0-A5_BASE,a6)	| 01F95E
+	cmpi.b	#0x9,(Boss_Alive-A5_BASE,a6)	| 01F95E
 	bne.w	loc_01F9C2	| 01F964
 	jsr	(Object_Create).l	| 01F968
 	bne.w	loc_01B58C	| 01F96E
@@ -26918,7 +26936,7 @@ loc_01F9A2:
 	bne.w	loc_01F9C2	| 01F9A6
 	move.w	#0x4BDC,0x8(a5)	| 01F9AA
 	move.l	#0x1F95E,0x4(a5)	| 01F9B0
-	move.b	#0x7,(ram_1039A0-A5_BASE,a6)	| 01F9B8
+	move.b	#0x7,(Boss_Alive-A5_BASE,a6)	| 01F9B8
 	bra.w	loc_01F9C2	| 01F9BE
 loc_01F9C2:
 	jsr	(Object_GetParent).l	| 01F9C2
@@ -27019,7 +27037,7 @@ loc_01FB66:
 	jsr	(Player_StepAnim).l	| 01FB66
 	rts	| 01FB6C
 loc_01FB6E:
-	tst.b	(ram_1039A0-A5_BASE,a6)	| 01FB6E
+	tst.b	(Boss_Alive-A5_BASE,a6)	| 01FB6E
 	beq.w	loc_01FB80	| 01FB72
 	jsr	(loc_01B8F8).l	| 01FB76
 	beq.w	loc_01F318	| 01FB7C
@@ -27033,7 +27051,7 @@ loc_01FB94:
 loc_01FB9A:
 	move.w	#0x4BC8,0x8(a5)	| 01FB9A
 	move.l	#0x1FBA8,0x4(a5)	| 01FBA0
-	cmpi.b	#0x6,(ram_1039A0-A5_BASE,a6)	| 01FBA8
+	cmpi.b	#0x6,(Boss_Alive-A5_BASE,a6)	| 01FBA8
 	bne.w	loc_01FC1A	| 01FBAE
 	jsr	(Random_Next).l	| 01FBB2
 	andi.w	#0x3,d0	| 01FBB8
@@ -27051,7 +27069,7 @@ loc_01FB9A:
 	move.l	#loc_01FC08,0x4(a5)	| 01FBFC
 	bra.w	loc_01FC1A	| 01FC04
 loc_01FC08:
-	cmpi.b	#0x6,(ram_1039A0-A5_BASE,a6)	| 01FC08
+	cmpi.b	#0x6,(Boss_Alive-A5_BASE,a6)	| 01FC08
 	beq.w	loc_01FC1A	| 01FC0E
 	move.l	#0x1FBA8,0x4(a5)	| 01FC12
 loc_01FC1A:
@@ -27066,7 +27084,7 @@ loc_01FC1A:
 loc_01FC40:
 	move.w	#0x0,0x8(a5)	| 01FC40
 	move.l	#0x1FC4E,0x4(a5)	| 01FC46
-	cmpi.b	#0x6,(ram_1039A0-A5_BASE,a6)	| 01FC4E
+	cmpi.b	#0x6,(Boss_Alive-A5_BASE,a6)	| 01FC4E
 	bne.w	loc_01FCC0	| 01FC54
 	jsr	(Random_Next).l	| 01FC58
 	andi.w	#0x3,d0	| 01FC5E
@@ -27084,7 +27102,7 @@ loc_01FC40:
 	move.l	#loc_01FCAE,0x4(a5)	| 01FCA2
 	bra.w	loc_01FC1A	| 01FCAA
 loc_01FCAE:
-	cmpi.b	#0x6,(ram_1039A0-A5_BASE,a6)	| 01FCAE
+	cmpi.b	#0x6,(Boss_Alive-A5_BASE,a6)	| 01FCAE
 	beq.w	loc_01FCC0	| 01FCB4
 	move.l	#0x1FC4E,0x4(a5)	| 01FCB8
 loc_01FCC0:
@@ -27100,7 +27118,7 @@ loc_01FCC0:
 loc_01FCEC:
 	move.w	#0x4BCC,0x8(a5)	| 01FCEC
 	move.l	#0x1FCFA,0x4(a5)	| 01FCF2
-	cmpi.b	#0x6,(ram_1039A0-A5_BASE,a6)	| 01FCFA
+	cmpi.b	#0x6,(Boss_Alive-A5_BASE,a6)	| 01FCFA
 	bne.w	loc_01FD66	| 01FD00
 	jsr	(Random_Next).l	| 01FD04
 	andi.w	#0x3,d0	| 01FD0A
@@ -27117,7 +27135,7 @@ loc_01FCEC:
 	move.l	#loc_01FD54,0x4(a5)	| 01FD48
 	bra.w	loc_01FD66	| 01FD50
 loc_01FD54:
-	cmpi.b	#0x6,(ram_1039A0-A5_BASE,a6)	| 01FD54
+	cmpi.b	#0x6,(Boss_Alive-A5_BASE,a6)	| 01FD54
 	beq.w	loc_01FD66	| 01FD5A
 	move.l	#0x1FCFA,0x4(a5)	| 01FD5E
 loc_01FD66:
@@ -27133,7 +27151,7 @@ loc_01FD66:
 loc_01FD92:
 	move.w	#0x4C2C,0x8(a5)	| 01FD92
 	move.l	#0x1FDA0,0x4(a5)	| 01FD98
-	cmpi.b	#0x4,(ram_1039A0-A5_BASE,a6)	| 01FDA0
+	cmpi.b	#0x4,(Boss_Alive-A5_BASE,a6)	| 01FDA0
 	bne.w	loc_01FE06	| 01FDA6
 	jsr	(Random_Next).l	| 01FDAA
 	andi.w	#0x3,d0	| 01FDB0
@@ -27149,7 +27167,7 @@ loc_01FD92:
 	move.l	#loc_01FDF4,0x4(a5)	| 01FDE8
 	bra.w	loc_01FE06	| 01FDF0
 loc_01FDF4:
-	cmpi.b	#0x4,(ram_1039A0-A5_BASE,a6)	| 01FDF4
+	cmpi.b	#0x4,(Boss_Alive-A5_BASE,a6)	| 01FDF4
 	beq.w	loc_01FE06	| 01FDFA
 	move.l	#0x1FDA0,0x4(a5)	| 01FDFE
 loc_01FE06:
@@ -27165,7 +27183,7 @@ loc_01FE06:
 loc_01FE32:
 	move.w	#0x4C30,0x8(a5)	| 01FE32
 	move.l	#0x1FE40,0x4(a5)	| 01FE38
-	cmpi.b	#0x4,(ram_1039A0-A5_BASE,a6)	| 01FE40
+	cmpi.b	#0x4,(Boss_Alive-A5_BASE,a6)	| 01FE40
 	bne.w	loc_01FEAC	| 01FE46
 	jsr	(Random_Next).l	| 01FE4A
 	andi.w	#0x3,d0	| 01FE50
@@ -27182,7 +27200,7 @@ loc_01FE32:
 	move.l	#loc_01FE9A,0x4(a5)	| 01FE8E
 	bra.w	loc_01FEAC	| 01FE96
 loc_01FE9A:
-	cmpi.b	#0x4,(ram_1039A0-A5_BASE,a6)	| 01FE9A
+	cmpi.b	#0x4,(Boss_Alive-A5_BASE,a6)	| 01FE9A
 	beq.w	loc_01FEAC	| 01FEA0
 	move.l	#0x1FE40,0x4(a5)	| 01FEA4
 loc_01FEAC:
@@ -27234,7 +27252,7 @@ loc_01FF34:
 	jsr	(Player_StepAnim).l	| 01FF78
 	rts	| 01FF7E
 loc_01FF80:
-	cmpi.b	#0x9,(ram_1039A0-A5_BASE,a6)	| 01FF80
+	cmpi.b	#0x9,(Boss_Alive-A5_BASE,a6)	| 01FF80
 	bne.w	loc_01F69E	| 01FF86
 	move.w	#0x14,0x74(a5)	| 01FF8A
 	move.l	#0x1FF98,0x4(a5)	| 01FF90
@@ -27297,7 +27315,7 @@ loc_020072:
 loc_0200A4:
 	jsr	(loc_01B76E).l	| 0200A4
 	move.l	#loc_01F318,0x4(a5)	| 0200AA
-	clr.b	(ram_1039A0-A5_BASE,a6)	| 0200B2
+	clr.b	(Boss_Alive-A5_BASE,a6)	| 0200B2
 	rts	| 0200B6
 loc_0200B8:
 	move.b	#0x89,0x30(a5)	| 0200B8
@@ -32866,10 +32884,10 @@ sub_029650:
 	clr.b	(ram_100B00-A5_BASE,a6)	| 029654
 	tst.b	(Game_Player-A5_BASE,a6)	| 029658
 	bmi.b	loc_029664	| 02965C
-	move.l	(ram_100CA0-A5_BASE,a6),d4	| 02965E
+	move.l	(Score_Player1-A5_BASE,a6),d4	| 02965E
 	bra.b	loc_029668	| 029662
 loc_029664:
-	move.l	(ram_100CA4-A5_BASE,a6),d4	| 029664
+	move.l	(Score_Player2-A5_BASE,a6),d4	| 029664
 loc_029668:
 	cmp.l	(a0)+,d4	| 029668
 	bgt.b	loc_02967C	| 02966A
@@ -34229,7 +34247,7 @@ loc_02ABE2:
 loc_02AC00:
 	lea.l	0x80(a0),a0	| 02AC00
 	dbra	d7,loc_02ABE2	| 02AC04
-	clr.b	(ram_100C65-A5_BASE,a6)	| 02AC08
+	clr.b	(Timer_MonsterHere-A5_BASE,a6)	| 02AC08
 	movem.l	(a7)+,d0-d1/d7/a0	| 02AC0C
 	rts	| 02AC10
 sub_02AC12:
@@ -34244,7 +34262,7 @@ loc_02AC20:
 loc_02AC2A:
 	lea.l	0x80(a0),a0	| 02AC2A
 	dbra	d7,loc_02AC20	| 02AC2E
-	clr.b	(ram_100C65-A5_BASE,a6)	| 02AC32
+	clr.b	(Timer_MonsterHere-A5_BASE,a6)	| 02AC32
 	movem.l	(a7)+,d0-d1/d7/a0	| 02AC36
 	rts	| 02AC3A
 sub_02AC3C:
@@ -34763,7 +34781,8 @@ loc_02B2B6:
 	bclr.b	#0x7,0x21(a5)	| 02B2B6
 	moveq	#0x0,d2	| 02B2BC
 	rts	| 02B2BE
-loc_02B2C0:
+| Guardian_End [I] a guardian is beaten: sound, then the object of routine $031D48
+Guardian_End:
 	moveq	#-0x10,d0	| 02B2C0
 	jsr	(Sound_Play).l	| 02B2C2
 	jsr	(Object_Create).l	| 02B2C8
@@ -35053,7 +35072,8 @@ loc_02B7E6:
 loc_02B7F0:
 	clr.b	0x28(a5)	| 02B7F0
 	rts	| 02B7F4
-loc_02B7F6:
+| Enemy_MosquitoPair [I] creates mosquitoes from the sides
+Enemy_MosquitoPair:
 	lea.l	(loc_02B806,pc),a0	| 02B7F6
 	jsr	(Object_CreateChild).l	| 02B7FA
 	jmp	(loc_02F52A).l	| 02B800
@@ -35068,7 +35088,8 @@ loc_02B816:
 loc_02B81A:
 	move.w	d1,0x2(a5)	| 02B81A
 	bra.w	loc_02B8DE	| 02B81E
-loc_02B822:
+| Enemy_Mosquito [C] flying insect (forced)
+Enemy_Mosquito:
 	lea.l	(loc_02B8DE,pc),a0	| 02B822
 	jsr	(Object_CreateChild).l	| 02B826
 	jmp	(loc_02F52A).l	| 02B82C
@@ -35193,7 +35214,8 @@ loc_02B9E0:
 dat_02B9FC:
 	dc.b	0x74,0x80,0x00,0x03,0x00,0x00,0x00,0x01,0x00,0x02,0x00,0x03,0x00,0x04,0x00,0x05
 	dc.b	0x00,0x06,0x00,0x07,0x00,0x08,0x00,0x09,0x80,0x00
-loc_02BA16:
+| Unused_Beast [C] dark beast with a white back that walks; entry 8 of the object table, placed in no stage (forced)
+Unused_Beast:
 	tst.b	0x30(a5)	| 02BA16
 	beq.w	loc_02BB98	| 02BA1A
 loc_02BA1E:
@@ -35454,7 +35476,8 @@ loc_02BDC4:
 	neg.w	0xE(a5)	| 02BDF6
 loc_02BDFA:
 	bra.w	loc_02BC14	| 02BDFA
-loc_02BDFE:
+| Enemy_TreasureHider [I] small enemy hidden in some chests
+Enemy_TreasureHider:
 	tst.b	0x30(a5)	| 02BDFE
 	beq.b	loc_02BE4C	| 02BE02
 loc_02BE04:
@@ -35633,8 +35656,11 @@ loc_02C0A6:
 loc_02C0B0:
 	clr.b	0x28(a5)	| 02C0B0
 	rts	| 02C0B4
-loc_02C0B6:
+| Enemy_ArmDemon2 [C] as Enemy_ArmDemon, second entry (forced)
+Enemy_ArmDemon2:
 	bset.b	#0x7,0x21(a5)	| 02C0B6
+| Enemy_ArmDemon [C] long arm that launches and comes back (forced)
+Enemy_ArmDemon:
 	move.b	#0x12,0x30(a5)	| 02C0BC
 	move.b	#0x80,0x28(a5)	| 02C0C2
 	move.w	#0x400,0x46(a5)	| 02C0C8
@@ -35741,7 +35767,8 @@ loc_02C254:
 	movea.l	0x68(a5),a0	| 02C254
 	move.l	a0,0x4(a5)	| 02C258
 	rts	| 02C25C
-loc_02C25E:
+| Enemy_EyeballSkeleton [C] shoots eyeballs that follow the player (forced)
+Enemy_EyeballSkeleton:
 	move.b	#0x30,0x30(a5)	| 02C25E
 	move.b	#0x80,0x28(a5)	| 02C264
 	move.l	#0x2C272,0x4(a5)	| 02C26A
@@ -35860,7 +35887,8 @@ dat_02C48E:
 	dc.b	0x00,0x00
 loc_02C49E:
 	bra.w	loc_02C0B0	| 02C49E
-loc_02C4A2:
+| Door_Main [C] door that leads to another part of the stage (forced)
+Door_Main:
 	move.b	#0xFC,0x28(a5)	| 02C4A2
 	move.w	0x2E(a5),d0	| 02C4A8
 	andi.w	#0x1F,d0	| 02C4AC
@@ -36349,7 +36377,8 @@ dat_02D1EE:
 dat_02D200:
 	dc.b	0x41,0x6C,0x00,0x03,0x00,0x00,0x00,0x01,0x90,0x02,0xFF,0xFF,0x41,0xA0,0x00,0x03
 	dc.b	0x00,0x00,0x00,0x01,0x90,0x02,0xFF,0xFF
-loc_02D218:
+| Enemy_ElectroBird [C] hole in the ground, then the bird (forced)
+Enemy_ElectroBird:
 	move.b	#0xA,0x30(a5)	| 02D218
 	bset.b	#0x0,0x36(a5)	| 02D21E
 	lea.l	(dat_02D342,pc),a0	| 02D224
@@ -36462,7 +36491,8 @@ loc_02D410:
 loc_02D41A:
 	clr.b	0x28(a5)	| 02D41A
 	rts	| 02D41E
-loc_02D420:
+| Enemy_Gargoyle [C] flies in an arc and shoots (forced)
+Enemy_Gargoyle:
 	move.b	#0x80,0x28(a5)	| 02D420
 	move.b	#0x21,0x30(a5)	| 02D426
 	move.l	#0x2D434,0x4(a5)	| 02D42C
@@ -36597,7 +36627,8 @@ dat_02D64E:
 	dc.b	0x00,0x80,0x20,0x00,0xFF,0x80,0x00,0x40,0x00,0x00,0x00,0x00,0x74,0x80,0x00,0x03
 	dc.b	0x00,0x00,0x00,0x01,0x00,0x02,0x00,0x03,0x00,0x04,0x00,0x05,0x00,0x06,0x00,0x07
 	dc.b	0x00,0x08,0x00,0x09,0x80,0x08
-loc_02D684:
+| Enemy_WanderingSkeleton [C] sits, then walks to the player (forced)
+Enemy_WanderingSkeleton:
 	move.b	#0x80,0x28(a5)	| 02D684
 	move.b	#0x20,0x30(a5)	| 02D68A
 	movem.w	(0.w,a5),d0-d1	| 02D690
@@ -36904,7 +36935,8 @@ loc_02DD26:
 loc_02DD30:
 	clr.b	0x28(a5)	| 02DD30
 	rts	| 02DD34
-loc_02DD36:
+| Enemy_FloatingTrilobite [C] floats to the player and shoots (forced)
+Enemy_FloatingTrilobite:
 	move.b	#0x80,0x28(a5)	| 02DD36
 	move.b	#0x18,0x30(a5)	| 02DD3C
 	move.w	#0xF000,0x44(a5)	| 02DD42
@@ -36983,7 +37015,8 @@ dat_02DE9A:
 	dc.b	0x41,0x08,0x00,0x03,0x00,0x00,0x00,0x01,0x00,0x02,0x00,0x03,0x00,0x00,0xFF,0xFF
 	dc.b	0x00,0x02,0xDE,0xAE,0x41,0x08,0x00,0x03,0x00,0x05,0x00,0x06,0x90,0x07,0x00,0x07
 	dc.b	0x00,0x07,0xFF,0xFF
-loc_02DEBE:
+| Enemy_WingedDemon [C] teleports, throws a blue ball (forced)
+Enemy_WingedDemon:
 	move.b	#0x80,0x28(a5)	| 02DEBE
 	move.b	#0x26,0x30(a5)	| 02DEC4
 	move.w	#0x0,0x44(a5)	| 02DECA
@@ -37108,8 +37141,11 @@ loc_02E092:
 	dc.b	0x00,0x00,0x08,0x00,0x08,0x00,0x00,0x02,0xE1,0x22,0xFF,0xFF,0x74,0x00,0x00,0x03
 	dc.b	0x00,0x00,0x00,0x01,0x00,0x02,0x00,0x03,0x00,0x04,0x00,0x05,0x00,0x06,0x00,0x07
 	dc.b	0x80,0x00
-loc_02E138:
+| Enemy_Trilobite2 [I] as Enemy_Trilobite, second entry
+Enemy_Trilobite2:
 	bset.b	#0x7,0x21(a5)	| 02E138
+| Enemy_Trilobite [C] sits on a ledge and shoots two bullets (forced)
+Enemy_Trilobite:
 	move.b	#0x80,0x28(a5)	| 02E13E
 	move.b	#0x25,0x30(a5)	| 02E144
 	move.w	#0xF000,0x44(a5)	| 02E14A
@@ -37146,7 +37182,8 @@ loc_02E1AE:
 	dc.b	0xE2,0x34,0x00,0x02,0xE2,0x42,0x43,0xC0,0x00,0x03,0x00,0x00,0x00,0x01,0x00,0x02
 	dc.b	0x00,0x03,0x80,0x00,0x43,0xC0,0x00,0x03,0x00,0x04,0x00,0x05,0x00,0x06,0x90,0x07
 	dc.b	0x00,0x06,0x00,0x05,0x00,0x04,0xFF,0xFF
-loc_02E256:
+| Enemy_FaceShooter [C] small button on the floor that shoots (forced)
+Enemy_FaceShooter:
 	move.b	#0x80,0x28(a5)	| 02E256
 	move.b	#0x24,0x30(a5)	| 02E25C
 	move.w	#0xF000,0x44(a5)	| 02E262
@@ -37167,7 +37204,8 @@ loc_02E256:
 	dc.b	0x00,0x08,0x00,0x09,0x00,0x0A,0x00,0x0B,0x00,0x0C,0x00,0x0D,0x00,0x0E,0x90,0x0F
 	dc.b	0x00,0x0C,0x00,0x0B,0x00,0x0A,0x00,0x09,0x00,0x08,0x00,0x07,0x00,0x06,0x00,0x05
 	dc.b	0x00,0x04,0xFF,0xFF
-loc_02E32E:
+| Enemy_LeapDemon [C] red demon that leaps from the background (forced)
+Enemy_LeapDemon:
 	cmpi.w	#0xD000,0x2(a5)	| 02E32E
 	bcc.b	loc_02E346	| 02E334
 	cmpi.w	#0x5000,0x2(a5)	| 02E336
@@ -37178,7 +37216,8 @@ loc_02E346:
 	bset.b	#0x7,0x21(a5)	| 02E346
 	move.w	#0x1000,0x46(a5)	| 02E34C
 	bra.b	loc_02E38E	| 02E352
-loc_02E354:
+| Enemy_LeapDemon2 [C] as Enemy_LeapDemon, other place (forced)
+Enemy_LeapDemon2:
 	cmpi.w	#0xD000,0x2(a5)	| 02E354
 	bcc.b	loc_02E372	| 02E35A
 	cmpi.w	#0x5000,0x2(a5)	| 02E35C
@@ -37310,6 +37349,8 @@ loc_02E5BA:
 	move.b	#0x22,0x30(a5)	| 02E5BA
 	move.b	#0x60,0x28(a5)	| 02E5C0
 	move.b	#0x5,0x21(a5)	| 02E5C6
+| Enemy_Skull [C] comes from the background, shoots and flies away (forced)
+Enemy_Skull:
 	cmpi.w	#0xD000,0x2(a5)	| 02E5CC
 	bcc.b	loc_02E5DC	| 02E5D2
 	move.w	#0x9000,0x46(a5)	| 02E5D4
@@ -37317,7 +37358,8 @@ loc_02E5BA:
 loc_02E5DC:
 	move.w	#0x1000,0x46(a5)	| 02E5DC
 	bra.b	loc_02E5FC	| 02E5E2
-loc_02E5E4:
+| Enemy_Skull2 [C] as Enemy_Skull, from the other side (forced)
+Enemy_Skull2:
 	cmpi.w	#0xD000,0x2(a5)	| 02E5E4
 	bcc.w	loc_02E5F6	| 02E5EA
 	move.w	#0x1000,0x46(a5)	| 02E5EE
@@ -37567,11 +37609,12 @@ loc_02E968:
 	move.l	0x2(a0),d0	| 02E968
 	tst.b	0x31(a5)	| 02E96C
 	bmi.b	loc_02E978	| 02E970
-	lea.l	(ram_100CA0-A5_BASE,a6),a0	| 02E972
-	bra.b	sub_02E97C	| 02E976
+	lea.l	(Score_Player1-A5_BASE,a6),a0	| 02E972
+	bra.b	Score_Add	| 02E976
 loc_02E978:
-	lea.l	(ram_100CA4-A5_BASE,a6),a0	| 02E978
-sub_02E97C:
+	lea.l	(Score_Player2-A5_BASE,a6),a0	| 02E978
+| Score_Add [I] adds d0 to the score, one life more at some scores
+Score_Add:
 	move.l	a0,-(a7)	| 02E97C
 	jsr	(sub_0076D6).l	| 02E97E
 	movea.l	(a7)+,a0	| 02E984
@@ -37586,13 +37629,13 @@ loc_02E998:
 sub_02E99A:
 	tst.b	(Game_Player-A5_BASE,a6)	| 02E99A
 	bmi.b	loc_02E9B0	| 02E99E
-	move.l	(ram_100CA0-A5_BASE,a6),d0	| 02E9A0
+	move.l	(Score_Player1-A5_BASE,a6),d0	| 02E9A0
 	move.l	(ram_100C70-A5_BASE,a6),d1	| 02E9A4
 	bsr.b	sub_02E9C0	| 02E9A8
 	move.l	d1,(ram_100C70-A5_BASE,a6)	| 02E9AA
 	rts	| 02E9AE
 loc_02E9B0:
-	move.l	(ram_100CA4-A5_BASE,a6),d0	| 02E9B0
+	move.l	(Score_Player2-A5_BASE,a6),d0	| 02E9B0
 	move.l	(ram_100C74-A5_BASE,a6),d1	| 02E9B4
 	bsr.b	sub_02E9C0	| 02E9B8
 	move.l	d1,(ram_100C74-A5_BASE,a6)	| 02E9BA
@@ -37602,7 +37645,7 @@ sub_02E9C0:
 	beq.b	loc_02EA04	| 02E9C2
 	cmp.l	d1,d0	| 02E9C4
 	bcs.b	loc_02EA02	| 02E9C6
-	bsr.w	sub_02EA6C	| 02E9C8
+	bsr.w	Player_AddLife	| 02E9C8
 	move.b	(ram_100C79-A5_BASE,a6),d2	| 02E9CC
 	beq.b	loc_02E9D8	| 02E9D0
 	subq.b	#0x1,d2	| 02E9D2
@@ -37649,7 +37692,8 @@ tbl_02EA2C:
 	dc.b	0x00,0x03,0x00,0x00,0x00,0x02,0x00,0x00,0x00,0x04,0x00,0x00,0x00,0x03,0x00,0x00
 	dc.b	0x00,0x05,0x00,0x00,0x00,0x03,0x00,0x00,0x00,0x06,0x00,0x00,0x00,0x03,0x00,0x00
 	dc.b	0x00,0x07,0x00,0x00,0x00,0x05,0x00,0x00,0x00,0x10,0x00,0x00,0x00,0x05,0x00,0x00
-sub_02EA6C:
+| Player_AddLife [I] one life more, 9 at most
+Player_AddLife:
 	move.l	a0,-(a7)	| 02EA6C
 	tst.b	(ram_104028-A5_BASE,a6)	| 02EA6E
 	beq.b	loc_02EA92	| 02EA72
@@ -38550,7 +38594,8 @@ loc_02F7BC:
 	bset.b	#0x7,0x21(a5)	| 02F7BC
 	move.w	#0xF000,0x2(a5)	| 02F7C2
 	bra.b	loc_02F7D0	| 02F7C8
-loc_02F7CA:
+| Enemy_GargoyleKnight [C] small boss, the scroll stops for it (forced)
+Enemy_GargoyleKnight:
 	move.w	#0xA000,0x2(a5)	| 02F7CA
 loc_02F7D0:
 	move.b	#0x1,(ram_100CBC-A5_BASE,a6)	| 02F7D0
@@ -38738,7 +38783,8 @@ dat_02FB40:
 	dc.b	0x00,0x02,0xFB,0x60,0x00,0x02,0xFB,0x62,0x00,0x02,0xFB,0x64,0x00,0x02,0xFB,0x66
 	dc.b	0x00,0x02,0xFB,0x68,0x00,0x02,0xFB,0x6A,0x00,0x02,0xFB,0x6C,0x00,0x02,0xFB,0x6E
 	dc.b	0x03,0x40,0x03,0x80,0x03,0xC0,0x04,0x00,0x04,0x40,0x04,0x80,0x04,0xC0,0x06,0x00
-loc_02FB70:
+| Enemy_Skeleton [C] appears on the ground and runs (forced)
+Enemy_Skeleton:
 	cmpi.w	#0xD000,0x2(a5)	| 02FB70
 	bcc.b	loc_02FB88	| 02FB76
 	cmpi.w	#0x5000,0x2(a5)	| 02FB78
@@ -38749,7 +38795,8 @@ loc_02FB88:
 	move.w	#0x1000,0x46(a5)	| 02FB88
 	bset.b	#0x7,0x21(a5)	| 02FB8E
 	bra.b	loc_02FBD0	| 02FB94
-loc_02FB96:
+| Enemy_Skeleton2 [C] as Enemy_Skeleton, other way of appearing (forced)
+Enemy_Skeleton2:
 	cmpi.w	#0xD000,0x2(a5)	| 02FB96
 	bcc.b	loc_02FBB4	| 02FB9C
 	cmpi.w	#0x5000,0x2(a5)	| 02FB9E
@@ -38878,11 +38925,13 @@ dat_02FDA4:
 dat_02FDD6:
 	dc.b	0x49,0x70,0x00,0x03,0x00,0x0E,0x00,0x0F,0x00,0x10,0x00,0x11,0xFF,0xFF,0x71,0x2C
 	dc.b	0x00,0x01,0x00,0x00,0x00,0x01,0x00,0x02,0x00,0x03,0xFF,0xFF
-loc_02FDF2:
+| Enemy_FrogGrowing [C] frog that grows into a frogman (forced)
+Enemy_FrogGrowing:
 	move.b	#0x29,0x30(a5)	| 02FDF2
 	move.b	#0x80,0x28(a5)	| 02FDF8
 	bra.b	loc_02FE14	| 02FDFE
-loc_02FE00:
+| Enemy_Frog [C] harmless frog (forced)
+Enemy_Frog:
 	move.b	#0x28,0x30(a5)	| 02FE00
 	move.b	#0x80,0x28(a5)	| 02FE06
 	bra.b	loc_02FE14	| 02FE0C
@@ -39072,14 +39121,15 @@ loc_030140:
 loc_03014A:
 	clr.b	0x28(a5)	| 03014A
 	rts	| 03014E
-sub_030150:
-	tst.b	(ram_100C65-A5_BASE,a6)	| 030150
+| Timer_SpawnDeathBringer [I] creates the Death Bringer when Stage_Timer is over, once
+Timer_SpawnDeathBringer:
+	tst.b	(Timer_MonsterHere-A5_BASE,a6)	| 030150
 	bne.b	loc_03012C	| 030154
 	tst.l	(Stage_Timer-A5_BASE,a6)	| 030156
 	bne.b	loc_03012C	| 03015A
 	jsr	(Object_Create).l	| 03015C
 	bne.b	loc_03012C	| 030162
-	move.l	#loc_0303B6,0x4(a1)	| 030164
+	move.l	#Enemy_DeathBringer,0x4(a1)	| 030164
 	rts	| 03016C
 sub_03016E:
 	clr.l	(ram_100CB8-A5_BASE,a6)	| 03016E
@@ -39156,37 +39206,37 @@ loc_030248:
 	lea.l	(dat_03026E,pc),a0	| 030266
 	bra.w	loc_030398	| 03026A
 dat_03026E:
-	dc.l	loc_02DD36
+	dc.l	Enemy_FloatingTrilobite
 	dc.b	0x80,0x00,0x60,0x00
-	dc.l	loc_02DD36
+	dc.l	Enemy_FloatingTrilobite
 	dc.b	0x80,0x00,0xB0,0x00
-	dc.l	loc_02DD36
+	dc.l	Enemy_FloatingTrilobite
 	dc.b	0x40,0x00,0xB0,0x00,0x00,0x00,0x00,0x00
 loc_03028A:
 	lea.l	(dat_030292,pc),a0	| 03028A
 	bra.w	loc_030398	| 03028E
 dat_030292:
-	dc.l	loc_02DD36
+	dc.l	Enemy_FloatingTrilobite
 	dc.b	0x80,0x00,0x40,0x00
-	dc.l	loc_02DD36
+	dc.l	Enemy_FloatingTrilobite
 	dc.b	0x80,0x00,0xF0,0x00
-	dc.l	loc_02DD36
+	dc.l	Enemy_FloatingTrilobite
 	dc.b	0x40,0x00,0xF0,0x00,0x00,0x00,0x00,0x00
 loc_0302AE:
 	lea.l	(dat_0302B6,pc),a0	| 0302AE
 	bra.w	loc_030398	| 0302B2
 dat_0302B6:
-	dc.l	loc_02DD36
+	dc.l	Enemy_FloatingTrilobite
 	dc.b	0x40,0x00,0xF0,0x00
-	dc.l	loc_02DD36
+	dc.l	Enemy_FloatingTrilobite
 	dc.b	0x40,0x00,0xB0,0x00,0x00,0x00,0x00,0x00
 loc_0302CA:
 	lea.l	(dat_0302D2,pc),a0	| 0302CA
 	bra.w	loc_030398	| 0302CE
 dat_0302D2:
-	dc.l	loc_02DD36
+	dc.l	Enemy_FloatingTrilobite
 	dc.b	0x80,0x00,0x30,0x00
-	dc.l	loc_02DD36
+	dc.l	Enemy_FloatingTrilobite
 	dc.b	0x80,0x00,0x70,0x00,0x00,0x00,0x00,0x00
 loc_0302E6:
 	jsr	(Object_Create).l	| 0302E6
@@ -39246,7 +39296,8 @@ loc_030398:
 	move.l	(a0)+,0x4(a1)	| 0303AC
 	move.l	(a0)+,(0.w,a1)	| 0303B0
 	bra.b	loc_030398	| 0303B4
-loc_0303B6:
+| Enemy_DeathBringer [I] the monster that comes when the time is over: body and two parts
+Enemy_DeathBringer:
 	jsr	(Object_Create).l	| 0303B6
 	bne.w	loc_03014A	| 0303BC
 	jsr	(Object_Link).l	| 0303C0
@@ -39329,7 +39380,8 @@ loc_030520:
 loc_03052A:
 	clr.b	0x28(a5)	| 03052A
 	rts	| 03052E
-loc_030530:
+| Enemy_AlienSpider [C] the scroll stops for it (forced)
+Enemy_AlienSpider:
 	move.b	#0x80,0x28(a5)	| 030530
 	move.b	#0x31,0x30(a5)	| 030536
 	move.w	#0xFFC8,0x44(a5)	| 03053C
@@ -39494,7 +39546,8 @@ dat_0307D6:
 	dc.b	0x03,0x00,0xFF,0x80,0xFF,0xE0,0x00,0x00
 	dc.l	loc_030662
 	dc.b	0x03,0x00,0xFF,0xC0,0xFF,0xE0,0x00,0x00,0x00,0x00,0x00,0x00
-loc_0307FE:
+| Enemy_ArmorDog [C] seen in MAME (forced)
+Enemy_ArmorDog:
 	move.b	#0x80,0x28(a5)	| 0307FE
 	move.b	#0x2D,0x30(a5)	| 030804
 	move.w	#0xEC00,0x44(a5)	| 03080A
@@ -39672,7 +39725,8 @@ loc_030B9C:
 	move.w	0xE(a5),d0	| 030B9C
 	add.w	d0,0x2(a5)	| 030BA0
 	rts	| 030BA4
-loc_030BA6:
+| Enemy_CatGirl2 [C] as Enemy_CatGirl, second entry (forced)
+Enemy_CatGirl2:
 	move.b	#0x80,0x28(a5)	| 030BA6
 	move.b	#0x2C,0x30(a5)	| 030BAC
 	move.w	#0xE400,0x44(a5)	| 030BB2
@@ -39696,7 +39750,8 @@ loc_030BE4:
 	jmp	(a4)	| 030C06
 loc_030C08:
 	bra.w	loc_030C58	| 030C08
-loc_030C0C:
+| Enemy_CatGirl [C] seen in MAME (forced)
+Enemy_CatGirl:
 	move.b	#0x80,0x28(a5)	| 030C0C
 	move.b	#0x2C,0x30(a5)	| 030C12
 	move.w	#0xE400,0x44(a5)	| 030C18
@@ -39868,7 +39923,8 @@ dat_030EAC:
 	dc.b	0x00,0x0F,0x00,0x10,0x00,0x10,0x00,0x10,0xA0,0x03,0x00,0x03,0x00,0x04,0x00,0x04
 	dc.b	0xFF,0xFF,0x4A,0x70,0x00,0x03,0x00,0x00,0x00,0x00,0x00,0x0A,0xFF,0xFF,0x4A,0x70
 	dc.b	0x00,0x03,0x00,0x0C,0x00,0x0C,0x00,0x0C,0xFF,0xFF
-loc_030F26:
+| Enemy_Chariot [C] small boss, the scroll stops for it (forced)
+Enemy_Chariot:
 	bset.b	#0x7,0x21(a5)	| 030F26
 	move.w	0x2(a5),d0	| 030F2C
 	move.w	#0x90,0x38(a5)	| 030F30
@@ -40012,14 +40068,16 @@ loc_03117E:
 loc_031188:
 	clr.b	0x28(a5)	| 031188
 	rts	| 03118C
-loc_03118E:
+| Enemy_FloatingEye2 [I] as Enemy_FloatingEye, second entry
+Enemy_FloatingEye2:
 	lea.l	(loc_03119E,pc),a0	| 03118E
 	jsr	(Object_CreateChild).l	| 031192
 	jmp	(loc_02F52A).l	| 031198
 loc_03119E:
 	move.w	#0xF000,0x2(a5)	| 03119E
 	bra.b	loc_0311B6	| 0311A4
-loc_0311A6:
+| Enemy_FloatingEye [C] seen in MAME (forced)
+Enemy_FloatingEye:
 	lea.l	(loc_0311B6,pc),a0	| 0311A6
 	jsr	(Object_CreateChild).l	| 0311AA
 	jmp	(loc_02F52A).l	| 0311B0
@@ -40118,7 +40176,8 @@ dat_031366:
 	dc.b	0x42,0xC0,0x00,0x03,0x00,0x04,0x00,0x05,0x00,0x06,0x00,0x07,0x00,0x06,0x00,0x05
 	dc.b	0x00,0x04,0x00,0x00,0x00,0x01,0x00,0x02,0x00,0x03,0xFF,0xFF,0x00,0x03,0x13,0x86
 	dc.b	0x42,0xC0,0x00,0x04,0x00,0x05,0x00,0x06,0x90,0x07,0x00,0x07,0x00,0x07,0xFF,0xFF
-loc_031396:
+| Enemy_Fish [C] moves straight, shoots a smaller fish (forced)
+Enemy_Fish:
 	lea.l	(loc_0313A6,pc),a0	| 031396
 	jsr	(Object_CreateChild).l	| 03139A
 	jmp	(loc_02F52A).l	| 0313A0
@@ -40301,7 +40360,8 @@ loc_0316CC:
 	jsr	(Flag_Clear).l	| 0316D0
 	clr.b	0x28(a5)	| 0316D6
 	rts	| 0316DA
-loc_0316DC:
+| Guardian_SwordSkeleton [C] guardian of stage 1 (forced)
+Guardian_SwordSkeleton:
 	move.l	#0x1680,(Stage_Timer-A5_BASE,a6)	| 0316DC
 	jsr	(Stage_AddTimer).l	| 0316E4
 	lea.l	(loc_031758,pc),a0	| 0316EA
@@ -40315,7 +40375,7 @@ loc_031708:
 	beq.w	loc_031712	| 03170C
 	rts	| 031710
 loc_031712:
-	jmp	(loc_02B2C0).l	| 031712
+	jmp	(Guardian_End).l	| 031712
 dat_031718:
 	dc.b	0x00,0x03,0x17,0x38,0x00,0x03,0x17,0x3C,0x00,0x03,0x17,0x40,0x00,0x03,0x17,0x44
 	dc.b	0x00,0x03,0x17,0x48,0x00,0x03,0x17,0x4C,0x00,0x03,0x17,0x50,0x00,0x03,0x17,0x54
@@ -40858,7 +40918,8 @@ loc_03206E:
 	movea.l	(a7)+,a1	| 03207C
 	movea.l	(a7)+,a5	| 03207E
 	bra.w	loc_031F9C	| 032080
-loc_032084:
+| Unused_Pedestal [C] round pedestal; entry 112, placed in no stage. Tests the debug byte $DB (forced)
+Unused_Pedestal:
 	move.b	#0x81,0x28(a5)	| 032084
 	move.b	#0x5,0x21(a5)	| 03208A
 	lea.l	(dat_0321A2,pc),a0	| 032090
@@ -40956,7 +41017,8 @@ loc_03220A:
 loc_032214:
 	clr.b	0x28(a5)	| 032214
 	rts	| 032218
-loc_03221A:
+| Guardian_MoonDemon [C] guardian of stage 2 (forced)
+Guardian_MoonDemon:
 	move.l	#0x1680,(Stage_Timer-A5_BASE,a6)	| 03221A
 	jsr	(Stage_AddTimer).l	| 032222
 	lea.l	(loc_032292,pc),a0	| 032228
@@ -40970,7 +41032,7 @@ loc_032244:
 	beq.b	loc_03224C	| 032248
 	rts	| 03224A
 loc_03224C:
-	jmp	(loc_02B2C0).l	| 03224C
+	jmp	(Guardian_End).l	| 03224C
 dat_032252:
 	dc.b	0x00,0x03,0x22,0x72,0x00,0x03,0x22,0x76,0x00,0x03,0x22,0x7A,0x00,0x03,0x22,0x7E
 	dc.b	0x00,0x03,0x22,0x82,0x00,0x03,0x22,0x86,0x00,0x03,0x22,0x8A,0x00,0x03,0x22,0x8E
@@ -41291,7 +41353,8 @@ loc_032774:
 loc_03277E:
 	clr.b	0x28(a5)	| 03277E
 	rts	| 032782
-loc_032784:
+| Guardian_AlienFish [C] guardian of stage 3 (forced)
+Guardian_AlienFish:
 	move.l	#0x1680,(Stage_Timer-A5_BASE,a6)	| 032784
 	jsr	(Stage_AddTimer).l	| 03278C
 	lea.l	(loc_032800,pc),a0	| 032792
@@ -41305,7 +41368,7 @@ loc_0327B0:
 	beq.w	loc_0327BA	| 0327B4
 	rts	| 0327B8
 loc_0327BA:
-	jmp	(loc_02B2C0).l	| 0327BA
+	jmp	(Guardian_End).l	| 0327BA
 dat_0327C0:
 	dc.b	0x00,0x03,0x27,0xE0,0x00,0x03,0x27,0xE4,0x00,0x03,0x27,0xE8,0x00,0x03,0x27,0xEC
 	dc.b	0x00,0x03,0x27,0xF0,0x00,0x03,0x27,0xF4,0x00,0x03,0x27,0xF8,0x00,0x03,0x27,0xFC
@@ -41751,7 +41814,8 @@ loc_032EA8:
 loc_032EB2:
 	clr.b	0x28(a5)	| 032EB2
 	rts	| 032EB6
-loc_032EB8:
+| Guardian_AxeWarrior [C] guardian of stage 5 (forced)
+Guardian_AxeWarrior:
 	move.l	#0x1680,(Stage_Timer-A5_BASE,a6)	| 032EB8
 	jsr	(Stage_AddTimer).l	| 032EC0
 	lea.l	(loc_032F04,pc),a0	| 032EC6
@@ -41765,7 +41829,7 @@ loc_032EE2:
 	beq.b	loc_032EEA	| 032EE6
 	rts	| 032EE8
 loc_032EEA:
-	jmp	(loc_02B2C0).l	| 032EEA
+	jmp	(Guardian_End).l	| 032EEA
 loc_032EF0:
 	jsr	(sub_02AF16).l	| 032EF0
 	jsr	(Object_GetParent).l	| 032EF6
@@ -42019,7 +42083,8 @@ loc_033300:
 loc_03330A:
 	clr.b	0x28(a5)	| 03330A
 	rts	| 03330E
-loc_033310:
+| Guardian_SwordKnight [C] guardian of stage 7 (forced)
+Guardian_SwordKnight:
 	move.l	#0x1680,(Stage_Timer-A5_BASE,a6)	| 033310
 	jsr	(Stage_AddTimer).l	| 033318
 	lea.l	(loc_03339C,pc),a0	| 03331E
@@ -42033,7 +42098,7 @@ loc_03333A:
 	beq.b	loc_033342	| 03333E
 	rts	| 033340
 loc_033342:
-	jmp	(loc_02B2C0).l	| 033342
+	jmp	(Guardian_End).l	| 033342
 loc_033348:
 	jsr	(sub_02AF16).l	| 033348
 	jsr	(Object_GetParent).l	| 03334E
@@ -42217,7 +42282,8 @@ loc_03365E:
 loc_033668:
 	clr.b	0x28(a5)	| 033668
 	rts	| 03366C
-loc_03366E:
+| Guardian_Wizard [C] guardian of stage 4 (forced)
+Guardian_Wizard:
 	move.l	#0x1680,(Stage_Timer-A5_BASE,a6)	| 03366E
 	jsr	(Stage_AddTimer).l	| 033676
 	lea.l	(loc_033704,pc),a0	| 03367C
@@ -42231,7 +42297,7 @@ loc_033698:
 	beq.b	loc_0336A0	| 03369C
 	rts	| 03369E
 loc_0336A0:
-	jmp	(loc_02B2C0).l	| 0336A0
+	jmp	(Guardian_End).l	| 0336A0
 loc_0336A6:
 	jsr	(sub_02ACEE).l	| 0336A6
 	bsr.b	loc_0336B0	| 0336AC
@@ -42578,10 +42644,11 @@ loc_033C22:
 loc_033C28:
 	bra.b	loc_033C22	| 033C28
 	dc.b	0x4E,0xF9
-	dc.l	loc_02B2C0
+	dc.l	Guardian_End
 loc_033C30:
 	rts	| 033C30
-loc_033C32:
+| Enemy_SwordMaster2 [C] as Enemy_SwordMaster, leaps in from the side (forced)
+Enemy_SwordMaster2:
 	lea.l	(loc_033C42,pc),a0	| 033C32
 	jsr	(Object_CreateChild).l	| 033C36
 	jmp	(loc_02F52A).l	| 033C3C
@@ -42590,7 +42657,8 @@ loc_033C42:
 	move.w	#0xE000,0x2(a5)	| 033C48
 	move.w	#0x200,0xE(a5)	| 033C4E
 	bra.b	loc_033C72	| 033C54
-loc_033C56:
+| Enemy_SwordMaster [C] seen in MAME (forced)
+Enemy_SwordMaster:
 	lea.l	(loc_033C66,pc),a0	| 033C56
 	jsr	(Object_CreateChild).l	| 033C5A
 	jmp	(loc_02F52A).l	| 033C60
@@ -42858,7 +42926,8 @@ loc_0340F2:
 loc_0340FC:
 	clr.b	0x28(a5)	| 0340FC
 	rts	| 034100
-loc_034102:
+| Guardian_HellMistress [C] guardian of stage 6, with two sword masters (forced)
+Guardian_HellMistress:
 	move.l	#0x1680,(Stage_Timer-A5_BASE,a6)	| 034102
 	jsr	(Stage_AddTimer).l	| 03410A
 	lea.l	(loc_03414C,pc),a0	| 034110
@@ -42870,7 +42939,7 @@ loc_034102:
 	beq.b	loc_034132	| 03412E
 	rts	| 034130
 loc_034132:
-	jmp	(loc_02B2C0).l	| 034132
+	jmp	(Guardian_End).l	| 034132
 sub_034138:
 	jsr	(sub_02AF16).l	| 034138
 	jsr	(Object_GetParent).l	| 03413E
@@ -43159,7 +43228,8 @@ loc_0345DE:
 	jsr	(Flag_Clear).l	| 0345E2
 	clr.b	0x28(a5)	| 0345E8
 	rts	| 0345EC
-loc_0345EE:
+| Rematch_SwordSkeleton [C] stage 8: first guardian again (forced)
+Rematch_SwordSkeleton:
 	move.w	#0x3800,(Player_Object-A5_BASE,a6)	| 0345EE
 	move.w	#0x4000,(ram_104002-A5_BASE,a6)	| 0345F4
 	move.l	(Player_Object-A5_BASE,a6),(ram_100C5C-A5_BASE,a6)	| 0345FA
@@ -43182,7 +43252,8 @@ loc_0345EE:
 loc_034654:
 	move.l	#0x3,(Section_Restart-A5_BASE,a6)	| 034654
 	bra.w	loc_0349DA	| 03465C
-loc_034660:
+| Rematch_MoonDemon [I] stage 8: second guardian again
+Rematch_MoonDemon:
 	move.w	#0x3800,(Player_Object-A5_BASE,a6)	| 034660
 	move.w	#0x4000,(ram_104002-A5_BASE,a6)	| 034666
 	move.l	(Player_Object-A5_BASE,a6),(ram_100C5C-A5_BASE,a6)	| 03466C
@@ -43207,7 +43278,8 @@ loc_034660:
 loc_0346D4:
 	move.l	#0x5,(Section_Restart-A5_BASE,a6)	| 0346D4
 	bra.w	loc_0349DA	| 0346DC
-loc_0346E0:
+| Rematch_AlienFish [I] stage 8: third guardian again
+Rematch_AlienFish:
 	move.w	#0x3800,(Player_Object-A5_BASE,a6)	| 0346E0
 	move.w	#0x4000,(ram_104002-A5_BASE,a6)	| 0346E6
 	move.l	(Player_Object-A5_BASE,a6),(ram_100C5C-A5_BASE,a6)	| 0346EC
@@ -43232,7 +43304,8 @@ loc_0346E0:
 loc_034754:
 	move.l	#0x7,(Section_Restart-A5_BASE,a6)	| 034754
 	bra.w	loc_0349DA	| 03475C
-loc_034760:
+| Rematch_Wizard [I] stage 8: fourth guardian again
+Rematch_Wizard:
 	move.w	#0x3800,(Player_Object-A5_BASE,a6)	| 034760
 	move.w	#0x4000,(ram_104002-A5_BASE,a6)	| 034766
 	move.l	(Player_Object-A5_BASE,a6),(ram_100C5C-A5_BASE,a6)	| 03476C
@@ -43257,7 +43330,8 @@ loc_034760:
 loc_0347D4:
 	move.l	#0x9,(Section_Restart-A5_BASE,a6)	| 0347D4
 	bra.w	loc_0349DA	| 0347DC
-loc_0347E0:
+| Rematch_AxeWarrior [I] stage 8: fifth guardian again
+Rematch_AxeWarrior:
 	move.w	#0x3800,(Player_Object-A5_BASE,a6)	| 0347E0
 	move.w	#0x4000,(ram_104002-A5_BASE,a6)	| 0347E6
 	move.l	(Player_Object-A5_BASE,a6),(ram_100C5C-A5_BASE,a6)	| 0347EC
@@ -43282,7 +43356,8 @@ loc_0347E0:
 loc_034854:
 	move.l	#0xB,(Section_Restart-A5_BASE,a6)	| 034854
 	bra.w	loc_0349DA	| 03485C
-loc_034860:
+| Rematch_HellMistress [I] stage 8: sixth guardian again
+Rematch_HellMistress:
 	move.w	#0x3800,(Player_Object-A5_BASE,a6)	| 034860
 	move.w	#0x4000,(ram_104002-A5_BASE,a6)	| 034866
 	move.l	(Player_Object-A5_BASE,a6),(ram_100C5C-A5_BASE,a6)	| 03486C
@@ -43307,7 +43382,8 @@ loc_034860:
 loc_0348D4:
 	move.l	#0xD,(Section_Restart-A5_BASE,a6)	| 0348D4
 	bra.w	loc_0349DA	| 0348DC
-loc_0348E0:
+| Rematch_SwordKnight [I] stage 8: seventh guardian again
+Rematch_SwordKnight:
 	move.w	#0x3800,(Player_Object-A5_BASE,a6)	| 0348E0
 	move.w	#0x4000,(ram_104002-A5_BASE,a6)	| 0348E6
 	move.l	(Player_Object-A5_BASE,a6),(ram_100C5C-A5_BASE,a6)	| 0348EC
@@ -43337,12 +43413,13 @@ loc_034954:
 	bsr.w	loc_0349DA	| 03496A
 	move.b	#0xB,(Game_State-A5_BASE,a6)	| 03496E
 	rts	| 034974
-loc_034976:
+| Final_Start [I] stage 8: starts the last boss
+Final_Start:
 	dc.w	0x1D7C,0xFFFF,0x0C65	| 034976: move.b #$ff, $c65(a6)
 	move.w	#0x3800,(Player_Object-A5_BASE,a6)	| 03497C
 	move.w	#0x4000,(ram_104002-A5_BASE,a6)	| 034982
 	move.l	(Player_Object-A5_BASE,a6),(ram_100C5C-A5_BASE,a6)	| 034988
-	lea.l	(loc_01F33C).l,a0	| 03498E
+	lea.l	(Boss_AzAtorse).l,a0	| 03498E
 	jsr	(Object_CreateChild).l	| 034994
 	move.l	#0x349A2,0x4(a5)	| 03499A
 	cmpi.b	#0x1,(Game_State-A5_BASE,a6)	| 0349A2
@@ -43402,7 +43479,8 @@ loc_034A54:
 	move.w	#0x7010,0x3C(a5)	| 034A54
 	bra.b	loc_034A72	| 034A5A
 	dc.b	0x3B,0x7C,0x70,0x08,0x00,0x3C,0x60,0x0E,0x3B,0x7C,0x70,0x0C,0x00,0x3C,0x60,0x06
-loc_034A6C:
+| Unused_WheelPath [C] the same wheel on a path; entries 366 and 367, placed in no stage (forced)
+Unused_WheelPath:
 	move.w	#0x7048,0x3C(a5)	| 034A6C
 loc_034A72:
 	move.w	0x2E(a5),d0	| 034A72
@@ -43637,7 +43715,8 @@ loc_034DBE:
 	move.l	0x3C(a5),0xC(a5)	| 034DBE
 	move.l	#loc_034D20,0x4(a5)	| 034DC4
 	bra.w	loc_034C80	| 034DCC
-loc_034DD0:
+| Object_Elevator [C] elevator of stage 2 (forced)
+Object_Elevator:
 	clr.b	0x4F(a5)	| 034DD0
 	move.w	#0x73E0,0x8(a5)	| 034DD4
 	move.l	#loc_034DEA,0x4(a5)	| 034DDA
@@ -43854,7 +43933,8 @@ loc_035116:
 	clr.w	0xC(a5)	| 035116
 	move.l	#0x350A6,0x4(a5)	| 03511A
 	bra.b	loc_0350FA	| 035122
-loc_035124:
+| Hazard_CeilingSpike [I] falls when the player is under it
+Hazard_CeilingSpike:
 	move.w	#0x7024,0x8(a5)	| 035124
 	move.l	#0x35132,0x4(a5)	| 03512A
 	jsr	(Object_OffScreen).l	| 035132
@@ -43926,9 +44006,13 @@ loc_03521C:
 	btst.b	#0x0,d0	| 035234
 	bne.w	loc_036182	| 035238
 	bra.w	loc_0351A2	| 03523C
+| Hazard_WallSpear2 [I] same, to the other side
+Hazard_WallSpear2:
 	move.w	#0x7044,0x8(a5)	| 035240
 	ori.b	#0x80,0x21(a5)	| 035246
 	bra.b	loc_035254	| 03524C
+| Hazard_WallSpear [I] spear on the side of a ladder
+Hazard_WallSpear:
 	move.w	#0x7044,0x8(a5)	| 03524E
 loc_035254:
 	move.l	#0x3525C,0x4(a5)	| 035254
@@ -43984,7 +44068,8 @@ loc_03531C:
 	bne.w	loc_036196	| 035326
 	move.l	#0x3525C,0x4(a5)	| 03532A
 	rts	| 035332
-loc_035334:
+| Hazard_BallAndChain [C] seen in MAME (forced)
+Hazard_BallAndChain:
 	move.w	#0x7074,(ram_100B02-A5_BASE,a6)	| 035334
 	move.w	(ram_100B02-A5_BASE,a6),0x8(a5)	| 03533A
 	move.l	#0x35348,0x4(a5)	| 035340
@@ -44085,7 +44170,8 @@ dat_0354A6:
 	dc.b	0x70,0xB8,0x00,0x01,0x00,0x00,0x00,0x01,0x00,0x02,0x00,0x03,0x80,0x00
 dat_0354B4:
 	dc.b	0x70,0xD8,0x00,0x01,0x00,0x00,0x00,0x01,0x00,0x02,0x00,0x03,0x80,0x00
-loc_0354C2:
+| Hazard_AlienCannon [C] seen in MAME (forced)
+Hazard_AlienCannon:
 	move.w	#0x70C8,0x8(a5)	| 0354C2
 	move.l	#0x354E4,0x4(a5)	| 0354C8
 	move.b	0x2F(a5),d0	| 0354D0
@@ -44288,13 +44374,15 @@ loc_0357D6:
 	clr.b	0x4F(a5)	| 0357D6
 	move.w	0x44(a5),(0.w,a5)	| 0357DA
 	rts	| 0357E0
-loc_0357E2:
+| Hazard_AerialSpike [C] seen in MAME (forced)
+Hazard_AerialSpike:
 	move.w	#0x7118,0x8(a5)	| 0357E2
 	move.l	#0x357F0,0x4(a5)	| 0357E8
 	jsr	(Object_OffScreen).l	| 0357F0
 	beq.w	loc_036188	| 0357F6
 	rts	| 0357FA
-loc_0357FC:
+| Chest_Main [C] treasure chest, contents by the object number less 400 (forced)
+Chest_Main:
 	clr.b	0x37(a5)	| 0357FC
 	move.b	#0xC0,0x28(a5)	| 035800
 	move.w	#0x7390,0x8(a5)	| 035806
@@ -44424,7 +44512,7 @@ loc_035996:
 	rts	| 0359B6
 loc_0359B8:
 	move.b	#0x0,0x34(a5)	| 0359B8
-	move.l	#loc_0142AE,0x4(a5)	| 0359BE
+	move.l	#Item_RedOrb,0x4(a5)	| 0359BE
 	rts	| 0359C6
 loc_0359C8:
 	move.w	#0x7F14,0x8(a5)	| 0359C8
@@ -44436,7 +44524,7 @@ loc_0359C8:
 	rts	| 0359E8
 loc_0359EA:
 	move.b	#0x1,0x34(a5)	| 0359EA
-	move.l	#loc_0142E4,0x4(a5)	| 0359F0
+	move.l	#Item_BlueOrb,0x4(a5)	| 0359F0
 	rts	| 0359F8
 loc_0359FA:
 	move.w	#0x7F24,0x8(a5)	| 0359FA
@@ -44448,9 +44536,10 @@ loc_0359FA:
 	rts	| 035A1A
 loc_035A1C:
 	move.b	#0x2,0x34(a5)	| 035A1C
-	move.l	#loc_014320,0x4(a5)	| 035A22
+	move.l	#Item_GreenOrb,0x4(a5)	| 035A22
 	rts	| 035A2A
-loc_035A2C:
+| Item_PowerOrbFalling [I] power orb that jumps out of a chest
+Item_PowerOrbFalling:
 	tst.b	0x31(a5)	| 035A2C
 	bne.w	loc_036182	| 035A30
 	move.w	#0x7F40,0x8(a5)	| 035A34
@@ -44461,9 +44550,10 @@ loc_035A2C:
 	rts	| 035A4C
 loc_035A4E:
 	move.b	#0x3,0x34(a5)	| 035A4E
-	move.l	#loc_01435C,0x4(a5)	| 035A54
+	move.l	#Item_PowerOrb,0x4(a5)	| 035A54
 	rts	| 035A5C
-loc_035A5E:
+| Item_ExtraLifeFalling [I] 1UP that jumps out of a chest
+Item_ExtraLifeFalling:
 	tst.b	0x31(a5)	| 035A5E
 	bne.w	loc_036182	| 035A62
 	move.w	#0x7B00,0x8(a5)	| 035A66
@@ -44474,7 +44564,7 @@ loc_035A5E:
 	rts	| 035A7E
 loc_035A80:
 	move.b	#0x4,0x34(a5)	| 035A80
-	move.l	#loc_0143AE,0x4(a5)	| 035A86
+	move.l	#Item_ExtraLife,0x4(a5)	| 035A86
 	rts	| 035A8E
 loc_035A90:
 	tst.b	0x31(a5)	| 035A90
@@ -44793,17 +44883,17 @@ loc_035F40:
 loc_035F42:
 	clr.l	0xC(a5)	| 035F42
 	clr.w	0x10(a5)	| 035F46
-	move.l	#loc_02FE00,0x4(a5)	| 035F4A
+	move.l	#Enemy_Frog,0x4(a5)	| 035F4A
 	rts	| 035F52
 loc_035F54:
 	clr.l	0xC(a5)	| 035F54
 	clr.w	0x10(a5)	| 035F58
-	move.l	#loc_02FDF2,0x4(a5)	| 035F5C
+	move.l	#Enemy_FrogGrowing,0x4(a5)	| 035F5C
 	rts	| 035F64
 loc_035F66:
 	clr.l	0xC(a5)	| 035F66
 	clr.w	0x10(a5)	| 035F6A
-	move.l	#loc_02BDFE,0x4(a5)	| 035F6E
+	move.l	#Enemy_TreasureHider,0x4(a5)	| 035F6E
 	rts	| 035F76
 loc_035F78:
 	clr.l	0xC(a5)	| 035F78
@@ -45037,8 +45127,8 @@ dat_036424:
 	dc.l	loc_035946
 	dc.l	loc_035950
 	dc.l	loc_03595A
-	dc.l	loc_035A2C
-	dc.l	loc_035A5E
+	dc.l	Item_PowerOrbFalling
+	dc.l	Item_ExtraLifeFalling
 	dc.l	loc_035A90
 	dc.l	loc_035AC2
 	dc.l	loc_035AF4
@@ -45110,13 +45200,15 @@ dat_036424:
 	clr.w	0x8(a5)	| 036642
 loc_036646:
 	rts	| 036646
-loc_036648:
+| Hazard_SpearBed [C] seen in MAME (forced)
+Hazard_SpearBed:
 	move.w	#0x7028,0x8(a5)	| 036648
 	move.l	#0x36656,0x4(a5)	| 03664E
 	jsr	(Object_OffScreen).l	| 036656
 	beq.w	loc_036AA2	| 03665C
 	rts	| 036660
-loc_036662:
+| Hazard_SpearBed2 [C] seen in MAME (forced)
+Hazard_SpearBed2:
 	move.w	#0x702C,0x8(a5)	| 036662
 	move.l	#0x36656,0x4(a5)	| 036668
 	rts	| 036670
@@ -45124,13 +45216,15 @@ loc_036672:
 	move.w	#0x7030,0x8(a5)	| 036672
 	move.l	#0x36656,0x4(a5)	| 036678
 	rts	| 036680
-loc_036682:
+| Hazard_FirePit [C] seen in MAME (forced)
+Hazard_FirePit:
 	jsr	(Object_OffScreen).l	| 036682
 	beq.w	loc_036AA2	| 036688
 	lea.l	(dat_0366AE,pc),a0	| 03668C
 	jsr	(Object_Animate).l	| 036690
 	rts	| 036696
-loc_036698:
+| Hazard_FirePit2 [C] seen in MAME (forced)
+Hazard_FirePit2:
 	jsr	(Object_OffScreen).l	| 036698
 	beq.w	loc_036AA2	| 03669E
 	lea.l	(dat_0366BC,pc),a0	| 0366A2
@@ -45176,7 +45270,8 @@ loc_036754:
 	move.l	#0x36656,0x4(a5)	| 03675A
 	move.b	#0x1,0x28(a5)	| 036762
 	rts	| 036768
-loc_03676A:
+| Unused_Wheel [C] large wheel that rolls through the screen; entry 282, placed in no stage (forced)
+Unused_Wheel:
 	move.w	#0x4000,0x38(a5)	| 03676A
 	move.l	#loc_03677A,0x4(a5)	| 036770
 	rts	| 036778
@@ -45205,7 +45300,8 @@ loc_0367C2:
 	cmpi.w	#0xC380,0x2(a5)	| 0367CC
 	bpl.w	loc_036A9A	| 0367D2
 	bra.w	loc_036AA2	| 0367D6
-loc_0367DA:
+| Unused_Wheel2 [C] the same wheel, other movement; entry 316, placed in no stage (forced)
+Unused_Wheel2:
 	move.l	#0x367EE,0x4(a5)	| 0367DA
 	move.w	#0x12C,0x38(a5)	| 0367E2
 	move.w	#0x80,0xE(a5)	| 0367E8
@@ -45226,7 +45322,7 @@ loc_0367DA:
 	jsr	(Object_Animate).l	| 036838
 	subq.w	#0x1,0x38(a5)	| 03683E
 	bne.w	loc_03684E	| 036842
-	move.l	#loc_0367DA,0x4(a5)	| 036846
+	move.l	#Unused_Wheel2,0x4(a5)	| 036846
 loc_03684E:
 	rts	| 03684E
 dat_036850:
@@ -45317,7 +45413,8 @@ loc_0369E0:
 	move.w	#0xFFE0,0x10(a5)	| 0369F0
 	jsr	(Object_Move).l	| 0369F6
 	rts	| 0369FC
-loc_0369FE:
+| Object_BreakableBlock [C] block in the floor of stage 6 (forced)
+Object_BreakableBlock:
 	move.l	#loc_036A14,0x4(a5)	| 0369FE
 	move.w	#0x70A4,0x8(a5)	| 036A06
 	move.b	#0xFE,0x30(a5)	| 036A0C
@@ -45393,25 +45490,25 @@ dat_036AF2:
 	dc.b	0x00,0x07,0x00,0x05,0x00,0x06,0x00,0x04,0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.b	0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00
 	dc.l	Object_Free
-	dc.l	loc_02BDFE
+	dc.l	Enemy_TreasureHider
 	dc.l	loc_02BE7A
-	dc.l	loc_02D218
+	dc.l	Enemy_ElectroBird
 	dc.l	loc_02BC04
 	dc.l	loc_02BC08
 	dc.l	loc_02BC00
 	dc.l	loc_02BBFC
-	dc.l	loc_02BA16
-	dc.l	loc_02B822
+	dc.l	Unused_Beast
+	dc.l	Enemy_Mosquito
 	dc.b	0x00,0x02,0xCE,0x7C
 	dc.l	loc_02CE76
 	dc.b	0x00,0x02,0xC0,0xBC
-	dc.l	loc_02C0B6
-	dc.l	loc_02B7F6
+	dc.l	Enemy_ArmDemon2
+	dc.l	Enemy_MosquitoPair
 	dc.b	0x38,0x42,0xBD,0xFE
-	dc.l	loc_02C25E
-	dc.l	loc_030530
-	dc.l	loc_02DD36
-	dc.l	loc_031396
+	dc.l	Enemy_EyeballSkeleton
+	dc.l	Enemy_AlienSpider
+	dc.l	Enemy_FloatingTrilobite
+	dc.l	Enemy_Fish
 	dc.l	Object_Free
 	dc.l	Object_Free
 	dc.l	Object_Free
@@ -45422,38 +45519,38 @@ dat_036AF2:
 	dc.l	Object_Free
 	dc.l	Object_Free
 	dc.l	Object_Free
-	dc.l	loc_033C56
-	dc.l	loc_033C32
-	dc.l	loc_02D684
-	dc.l	loc_02D420
+	dc.l	Enemy_SwordMaster
+	dc.l	Enemy_SwordMaster2
+	dc.l	Enemy_WanderingSkeleton
+	dc.l	Enemy_Gargoyle
 	dc.b	0x00,0x02,0xE5,0xCC
-	dc.l	loc_02E32E
-	dc.l	loc_02E354
-	dc.l	loc_02E256
+	dc.l	Enemy_LeapDemon
+	dc.l	Enemy_LeapDemon2
+	dc.l	Enemy_FaceShooter
 	dc.b	0x00,0x02,0xE1,0x3E
-	dc.l	loc_02E138
-	dc.l	loc_02DEBE
-	dc.l	loc_02FB70
-	dc.l	loc_02FB96
-	dc.l	loc_02FE00
-	dc.l	loc_02FDF2
-	dc.l	loc_02F7CA
+	dc.l	Enemy_Trilobite2
+	dc.l	Enemy_WingedDemon
+	dc.l	Enemy_Skeleton
+	dc.l	Enemy_Skeleton2
+	dc.l	Enemy_Frog
+	dc.l	Enemy_FrogGrowing
+	dc.l	Enemy_GargoyleKnight
 	dc.l	loc_02F7BC
 	dc.l	loc_030F38
-	dc.l	loc_030F26
-	dc.l	loc_030C0C
-	dc.l	loc_030BA6
-	dc.l	loc_0307FE
+	dc.l	Enemy_Chariot
+	dc.l	Enemy_CatGirl
+	dc.l	Enemy_CatGirl2
+	dc.l	Enemy_ArmorDog
 	dc.b	0x00,0x02,0xE5,0xCC
-	dc.l	loc_02E5E4
+	dc.l	Enemy_Skull2
 	dc.l	loc_02FBBC
 	dc.l	loc_02FBCA
 	dc.l	Object_Free
 	dc.l	Object_Free
 	dc.l	Object_Free
 	dc.l	Object_Free
-	dc.l	loc_0311A6
-	dc.l	loc_03118E
+	dc.l	Enemy_FloatingEye
+	dc.l	Enemy_FloatingEye2
 	dc.l	Object_Free
 	dc.l	Object_Free
 	dc.l	Object_Free
@@ -45472,15 +45569,15 @@ dat_036AF2:
 	dc.l	Object_Free
 	dc.l	Object_Free
 	dc.l	Object_Free
-	dc.l	loc_0316DC
-	dc.l	loc_03221A
-	dc.l	loc_032784
+	dc.l	Guardian_SwordSkeleton
+	dc.l	Guardian_MoonDemon
+	dc.l	Guardian_AlienFish
 	dc.l	Object_Free
-	dc.l	loc_032EB8
-	dc.l	loc_033310
-	dc.l	loc_03366E
+	dc.l	Guardian_AxeWarrior
+	dc.l	Guardian_SwordKnight
+	dc.l	Guardian_Wizard
 	dc.l	loc_033C28
-	dc.l	loc_034102
+	dc.l	Guardian_HellMistress
 	dc.l	Object_Free
 	dc.l	Object_Free
 	dc.l	Object_Free
@@ -45504,15 +45601,15 @@ dat_036AF2:
 	dc.l	Object_Free
 	dc.l	Object_Free
 	dc.l	Object_Free
-	dc.l	loc_032084
-	dc.l	loc_0345EE
-	dc.l	loc_034660
-	dc.l	loc_0346E0
-	dc.l	loc_034760
-	dc.l	loc_0347E0
-	dc.l	loc_034860
-	dc.l	loc_0348E0
-	dc.l	loc_034976
+	dc.l	Unused_Pedestal
+	dc.l	Rematch_SwordSkeleton
+	dc.l	Rematch_MoonDemon
+	dc.l	Rematch_AlienFish
+	dc.l	Rematch_Wizard
+	dc.l	Rematch_AxeWarrior
+	dc.l	Rematch_HellMistress
+	dc.l	Rematch_SwordKnight
+	dc.l	Final_Start
 	dc.l	Object_Free
 	dc.l	Object_Free
 	dc.l	Object_Free
@@ -45520,38 +45617,38 @@ dat_036AF2:
 	dc.l	Object_Free
 	dc.l	Object_Free
 	dc.l	Object_Free
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
-	dc.l	loc_02C4A2
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
+	dc.l	Door_Main
 	dc.l	Object_Free
 	dc.l	Object_Free
 	dc.l	Object_Free
@@ -45617,13 +45714,13 @@ dat_036AF2:
 	dc.l	Object_Free
 	dc.l	Object_Free
 	dc.b	0x02,0x01,0xB9,0x7E
-	dc.l	loc_01C4C6
-	dc.l	loc_01CAAC
-	dc.l	loc_01D772
-	dc.l	loc_01DC4E
-	dc.l	loc_01E650
-	dc.l	loc_01EDC4
-	dc.l	loc_01F33C
+	dc.l	Boss_GiantEye
+	dc.l	Boss_AlienDragon
+	dc.l	Boss_Hellhound
+	dc.l	Boss_EyeTower
+	dc.l	Boss_HellSpawn
+	dc.l	Boss_DemonGiant
+	dc.l	Boss_AzAtorse
 	dc.l	Object_Free
 	dc.l	Object_Free
 	dc.l	Object_Free
@@ -45650,7 +45747,7 @@ dat_036AF2:
 	dc.l	Object_Free
 	dc.l	loc_035650
 	dc.l	loc_035FF8
-	dc.l	loc_0357E2
+	dc.l	Hazard_AerialSpike
 	dc.l	Object_Free
 	dc.l	Object_Free
 	dc.l	Object_Free
@@ -45664,16 +45761,16 @@ dat_036AF2:
 	dc.l	loc_034C04
 	dc.b	0x02,0x03,0x4B,0xFC,0x02,0x03,0x4B,0xFC
 	dc.l	loc_034F4E
-	dc.l	loc_034DD0
+	dc.l	Object_Elevator
 	dc.l	Object_Free
 	dc.b	0x02,0x03,0x50,0x94
-	dc.l	loc_035124
-	dc.l	loc_036648
-	dc.l	loc_036662
+	dc.l	Hazard_CeilingSpike
+	dc.l	Hazard_SpearBed
+	dc.l	Hazard_SpearBed2
 	dc.l	loc_036672
-	dc.l	loc_036682
-	dc.l	loc_036698
-	dc.l	loc_03676A
+	dc.l	Hazard_FirePit
+	dc.l	Hazard_FirePit2
+	dc.l	Unused_Wheel
 	dc.l	loc_036878
 	dc.l	loc_03687C
 	dc.l	loc_036880
@@ -45700,18 +45797,18 @@ dat_036AF2:
 	dc.l	loc_035432
 	dc.l	loc_035432
 	dc.l	loc_035432
-	dc.l	loc_0369FE
+	dc.l	Object_BreakableBlock
 	dc.l	loc_036A96
 	dc.l	Object_Free
 	dc.l	Object_Free
-	dc.l	loc_0367DA
+	dc.l	Unused_Wheel2
 	dc.l	loc_036A4A
 	dc.l	loc_036A60
 	dc.l	loc_036A92
 	dc.b	0x02,0x03,0x52,0x40,0x02,0x03,0x52,0x40,0x02,0x03,0x52,0x40,0x02,0x03,0x52,0x40
-	dc.l	loc_0354C2
-	dc.l	loc_0354C2
-	dc.l	loc_0354C2
+	dc.l	Hazard_AlienCannon
+	dc.l	Hazard_AlienCannon
+	dc.l	Hazard_AlienCannon
 	dc.b	0x00,0x03,0x56,0xEA
 	dc.l	loc_0356E6
 	dc.l	loc_0356E6
@@ -45751,31 +45848,31 @@ dat_036AF2:
 	dc.l	Object_Free
 	dc.l	Object_Free
 	dc.l	Object_Free
-	dc.l	loc_034A6C
-	dc.l	loc_034A6C
+	dc.l	Unused_WheelPath
+	dc.l	Unused_WheelPath
 	dc.l	loc_036712
 	dc.l	loc_036728
 	dc.l	loc_03673E
 	dc.l	loc_036754
-	dc.l	loc_035334
-	dc.l	loc_035334
-	dc.l	loc_035334
-	dc.l	loc_035334
-	dc.l	loc_035334
-	dc.l	loc_035334
+	dc.l	Hazard_BallAndChain
+	dc.l	Hazard_BallAndChain
+	dc.l	Hazard_BallAndChain
+	dc.l	Hazard_BallAndChain
+	dc.l	Hazard_BallAndChain
+	dc.l	Hazard_BallAndChain
 	dc.l	Object_Free
 	dc.l	Object_Free
 	dc.l	Object_Free
 	dc.l	Object_Free
 	dc.l	Object_Free
 	dc.l	Object_Free
-	dc.l	loc_0142AE
-	dc.l	loc_014320
-	dc.l	loc_0142E4
-	dc.l	loc_01435C
+	dc.l	Item_RedOrb
+	dc.l	Item_GreenOrb
+	dc.l	Item_BlueOrb
+	dc.l	Item_PowerOrb
 	dc.l	loc_01438E
 	dc.l	loc_01439E
-	dc.l	loc_0143AE
+	dc.l	Item_ExtraLife
 	dc.l	Object_Free
 	dc.l	Object_Free
 	dc.l	Object_Free
@@ -45785,54 +45882,54 @@ dat_036AF2:
 	dc.l	Object_Free
 	dc.l	Object_Free
 	dc.l	Object_Free
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
-	dc.l	loc_0357FC
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
+	dc.l	Chest_Main
 	dc.l	loc_03580E
 	dc.l	loc_03580E
 	dc.l	loc_03580E

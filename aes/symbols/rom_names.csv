@@ -84,7 +84,7 @@ addr,name,tag,note
 00BE9C,Game_RunStates,I,main loop: calls the routine of Game_State until the state is 8 (name carried by port.py)
 00BF08,State_Quit,I,state 6: goes to state 8 (name carried by port.py)
 00BF10,Bios_SetPlayerMod,I,writes d0 in BIOS_PLAYER_MOD of the current player (name carried by port.py)
-00BF3C,State_11,?,"state 11, set at $034A56: screen that ends after 1200 frames or on a choice, then a new section (name carried by port.py)"
+00BF3C,State_FormChoice,I,"state 11, before the last battle: the player chooses a form"
 00BF4A,State_Continue,I,"state 4: a player has no life left, continue or game over (name carried by port.py)"
 00BFD4,State_GameOver,I,"state 5: memory card question, then as state 10 (name carried by port.py)"
 00BFDA,State_NameEntry,I,"state 10: name entry, then the other player or the end (name carried by port.py)"
@@ -138,14 +138,31 @@ addr,name,tag,note
 012FBE,Debug_Flag391E_Off,I,item of an earlier debug menu; nothing calls it (name carried by port.py)
 012FCC,Debug_UnderCheck_Toggle,I,item of an earlier debug menu; nothing calls it (name carried by port.py)
 012FDC,Debug_Muteki,I,MUTEKI: keeps the invincibility timer of the player at $FF (forced) (name carried by port.py)
+013E02,Player_TakeItem,I,"effect of the item touched, by byte $34 of the item: 0 to 2 orbs, 3 power orb, 4 one life, more treasure (name carried by port.py)"
+013EE6,Player_TakeOrb,I,"pushes the orb in byte 5 of the player, changes the form by the table $014832 and fills the health (name carried by port.py)"
+013F4C,Player_TakePowerOrb,I,"power level, 2 at most (shown 3) (name carried by port.py)"
+013F76,Item_RedOrb,I,change orb (forced) (name carried by port.py)
+013FAC,Item_BlueOrb,I,change orb (forced) (name carried by port.py)
+013FE8,Item_GreenOrb,I,change orb (forced) (name carried by port.py)
+014024,Item_PowerOrb,I,seen in MAME (forced) (name carried by port.py)
+014076,Item_ExtraLife,I,1UP; only a chest that is placed in no stage holds it (forced) (name carried by port.py)
+0140F4,Player_Transform,I,effect of the change of form (name carried by port.py)
 0157F4,Fix_PrintHex,I,prints d2 + 1 bytes of a0 in hexadecimal (name carried by port.py)
 015840,Debug_OldMenu,I,earlier debug menu whose items are routines; nothing calls it (name carried by port.py)
 016946,Player_DrawHealth,I,health gauge (name carried by port.py)
 01AE18,Stage_LoadPalettes,I,palettes of the stage (name carried by port.py)
 01AF24,Stage_SetObjectLists,I,object lists of the stage (name carried by port.py)
 01AF48,Stage_DrawPlanes,I,maps and first picture of the planes of the stage (name carried by port.py)
-01B250,Form_End,I,end of a transformation: makes the player invincible and creates the object of routine $01B288 (name carried by port.py)
-01B6F6,Form_Update,I,"transformed player: negative when Stage_Timer is over, else counts and takes damage (name carried by port.py)"
+01B250,Boss_End,I,end of a boss: makes the player invincible and creates the object that carries on
+01B6F6,Boss_Update,I,"routine shared by the parts of the bosses: negative when Stage_Timer is over, else counts the hits and takes damage"
+01B78C,Boss_Face,I,boss of stage 1 (forced) (name carried by port.py)
+01C2D4,Boss_GiantEye,I,boss of stage 2 (forced) (name carried by port.py)
+01C8BA,Boss_AlienDragon,I,boss of stage 3 (forced) (name carried by port.py)
+01D592,Boss_Hellhound,I,boss of stage 4 (forced) (name carried by port.py)
+01DA6E,Boss_EyeTower,I,boss of stage 5 (forced) (name carried by port.py)
+01E470,Boss_HellSpawn,I,boss of stage 6 (forced) (name carried by port.py)
+01EBE4,Boss_DemonGiant,I,boss of stage 7 (forced) (name carried by port.py)
+01F15C,Boss_AzAtorse,I,last boss (name carried by port.py)
 02005C,Story_Play,I,"whole opening story (book, seal, Gal Agiese, old man); called after HOW TO PLAY; nothing calls it in the MVS program (name carried by port.py)"
 022450,Pad_APressed,I,"d0 = 1 when the current player presses A, read from the pad bytes of the system ROM (name carried by port.py)"
 022490,Screen_Step,I,blanks a menu screen and runs one frame of its objects (name carried by port.py)
@@ -161,17 +178,91 @@ addr,name,tag,note
 02AD44,Scenery_TypeAt,I,"d0 = type of the scenery at the point d0, d1, $FF outside the screen (name carried by port.py)"
 02AE1C,Debug_MoveObjectPad2,I,moves the object with pad 2; nothing calls it (name carried by port.py)
 02B0F8,Object_FacePlayer,I,turns the object to the player (name carried by port.py)
-02B154,Stage_PlayMusic,I,"music of the stage (name carried by port.py)"
+02B120,Guardian_End,I,"a guardian is beaten: sound, then the object of routine $031B4E (name carried by port.py)"
+02B154,Stage_PlayMusic,I,music of the stage (name carried by port.py)
 02B1CC,Fix_PrintLarge,I,"prints one large character, 2 by 2 tiles (name carried by port.py)"
 02B5E4,Table_ByDifficulty,I,a0 = entry of the table a0 for the difficulty (name carried by port.py)
 02B5F6,Stage_AddTimer,I,adds to Stage_Timer the value of soft DIP $10FD90 (name carried by port.py)
+02B652,Enemy_MosquitoPair,I,creates mosquitoes from the sides (name carried by port.py)
+02B67E,Enemy_Mosquito,I,flying insect (forced) (name carried by port.py)
+02B872,Unused_Beast,I,"dark beast with a white back that walks; entry 8 of the object table, placed in no stage (forced) (name carried by port.py)"
+02BC5A,Enemy_TreasureHider,I,small enemy hidden in some chests (name carried by port.py)
+02BF12,Enemy_ArmDemon2,I,"as Enemy_ArmDemon, second entry (forced) (name carried by port.py)"
+02BF18,Enemy_ArmDemon,I,long arm that launches and comes back (forced) (name carried by port.py)
+02C0BA,Enemy_EyeballSkeleton,I,shoots eyeballs that follow the player (forced) (name carried by port.py)
+02C2FE,Door_Main,I,door that leads to another part of the stage (forced) (name carried by port.py)
+02D008,Enemy_ElectroBird,I,"hole in the ground, then the bird (forced) (name carried by port.py)"
+02D210,Enemy_Gargoyle,I,flies in an arc and shoots (forced) (name carried by port.py)
+02D474,Enemy_WanderingSkeleton,I,"sits, then walks to the player (forced) (name carried by port.py)"
+02DB26,Enemy_FloatingTrilobite,I,floats to the player and shoots (forced) (name carried by port.py)
+02DCAE,Enemy_WingedDemon,I,"teleports, throws a blue ball (forced) (name carried by port.py)"
+02DF28,Enemy_Trilobite2,I,"as Enemy_Trilobite, second entry (name carried by port.py)"
+02DF2E,Enemy_Trilobite,I,sits on a ledge and shoots two bullets (forced) (name carried by port.py)
+02E046,Enemy_FaceShooter,I,small button on the floor that shoots (forced) (name carried by port.py)
+02E11E,Enemy_LeapDemon,I,red demon that leaps from the background (forced) (name carried by port.py)
+02E144,Enemy_LeapDemon2,I,"as Enemy_LeapDemon, other place (forced) (name carried by port.py)"
+02E3BC,Enemy_Skull,I,"comes from the background, shoots and flies away (forced) (name carried by port.py)"
+02E3D4,Enemy_Skull2,I,"as Enemy_Skull, from the other side (forced) (name carried by port.py)"
 02E63A,Object_GetParent,I,a0 = object whose number is in byte $48 (name carried by port.py)
 02E650,Object_GetChild,I,a0 = object whose number is in byte $49 (name carried by port.py)
 02E666,Object_Link,I,"links the object a1 to its creator a5, bytes $48 and $49 (name carried by port.py)"
 02E6D0,Object_OffScreen,I,tells if the object is outside the screen and its margin (name carried by port.py)
 02E6FA,Object_TakeDamage,I,takes the damage of the hit in byte $31 from the object (name carried by port.py)
+02E76C,Score_Add,I,"adds d0 to the score, one life more at some scores (name carried by port.py)"
+02E85C,Player_AddLife,I,"one life more, 9 at most (name carried by port.py)"
 02E888,Object_AnimateByType,I,"animation step, table found by bytes $30 and $37 of the object (name carried by port.py)"
 02E922,Object_Animate,I,animation step from the table a0 (name carried by port.py)
 02EEBC,Random_Next,I,"next random number, d0 (name carried by port.py)"
 02EEDA,Object_ToPlayer,I,"d0, d1 = distance from the object to the player (name carried by port.py)"
 02F2DE,Object_CreateChild,I,"creates an object with routine a0 at the place of a5, same speeds (name carried by port.py)"
+02F5BA,Enemy_GargoyleKnight,I,"small boss, the scroll stops for it (forced) (name carried by port.py)"
+02F962,Enemy_Skeleton,I,appears on the ground and runs (forced) (name carried by port.py)
+02F988,Enemy_Skeleton2,I,"as Enemy_Skeleton, other way of appearing (forced) (name carried by port.py)"
+02FBE4,Enemy_FrogGrowing,I,frog that grows into a frogman (forced) (name carried by port.py)
+02FBF2,Enemy_Frog,I,harmless frog (forced) (name carried by port.py)
+02FF42,Timer_SpawnDeathBringer,I,"creates the Death Bringer when Stage_Timer is over, once (name carried by port.py)"
+0301A8,Enemy_DeathBringer,I,the monster that comes when the time is over: body and two parts (name carried by port.py)
+03032A,Enemy_AlienSpider,I,the scroll stops for it (forced) (name carried by port.py)
+0305FE,Enemy_ArmorDog,I,seen in MAME (forced) (name carried by port.py)
+0309A6,Enemy_CatGirl2,I,"as Enemy_CatGirl, second entry (forced) (name carried by port.py)"
+030A0C,Enemy_CatGirl,I,seen in MAME (forced) (name carried by port.py)
+030D26,Enemy_Chariot,I,"small boss, the scroll stops for it (forced) (name carried by port.py)"
+030F8E,Enemy_FloatingEye2,I,"as Enemy_FloatingEye, second entry (name carried by port.py)"
+030FA6,Enemy_FloatingEye,I,seen in MAME (forced) (name carried by port.py)
+031196,Enemy_Fish,I,"moves straight, shoots a smaller fish (forced) (name carried by port.py)"
+0314DC,Guardian_SwordSkeleton,I,guardian of stage 1 (forced) (name carried by port.py)
+032148,Unused_Pedestal,I,"round pedestal; entry 112, placed in no stage. Tests the debug byte $DB (forced) (name carried by port.py)"
+0322DE,Guardian_MoonDemon,I,guardian of stage 2 (forced) (name carried by port.py)
+03284E,Guardian_AlienFish,I,guardian of stage 3 (forced) (name carried by port.py)
+032F88,Guardian_AxeWarrior,I,guardian of stage 5 (forced) (name carried by port.py)
+0333E6,Guardian_SwordKnight,I,guardian of stage 7 (forced) (name carried by port.py)
+03374A,Guardian_Wizard,I,guardian of stage 4 (forced) (name carried by port.py)
+033D14,Enemy_SwordMaster2,I,"as Enemy_SwordMaster, leaps in from the side (forced) (name carried by port.py)"
+033D38,Enemy_SwordMaster,I,seen in MAME (forced) (name carried by port.py)
+0341E4,Guardian_HellMistress,I,"guardian of stage 6, with two sword masters (forced) (name carried by port.py)"
+0346D6,Rematch_SwordSkeleton,I,stage 8: first guardian again (forced) (name carried by port.py)
+034748,Rematch_MoonDemon,I,stage 8: second guardian again (name carried by port.py)
+0347C8,Rematch_AlienFish,I,stage 8: third guardian again (name carried by port.py)
+034848,Rematch_Wizard,I,stage 8: fourth guardian again (name carried by port.py)
+0348C8,Rematch_AxeWarrior,I,stage 8: fifth guardian again (name carried by port.py)
+034948,Rematch_HellMistress,I,stage 8: sixth guardian again (name carried by port.py)
+0349C8,Rematch_SwordKnight,I,stage 8: seventh guardian again (name carried by port.py)
+034A5E,Final_Start,I,stage 8: starts the last boss (name carried by port.py)
+034B6E,Unused_WheelPath,I,"the same wheel on a path; entries 366 and 367, placed in no stage (forced) (name carried by port.py)"
+034ED2,Object_Elevator,I,elevator of stage 2 (forced) (name carried by port.py)
+035226,Hazard_CeilingSpike,I,falls when the player is under it (name carried by port.py)
+035342,Hazard_WallSpear2,I,"same, to the other side (name carried by port.py)"
+035350,Hazard_WallSpear,I,spear on the side of a ladder (name carried by port.py)
+035436,Hazard_BallAndChain,I,seen in MAME (forced) (name carried by port.py)
+0355C4,Hazard_AlienCannon,I,seen in MAME (forced) (name carried by port.py)
+0358E4,Hazard_AerialSpike,I,seen in MAME (forced) (name carried by port.py)
+0358FE,Chest_Main,I,"treasure chest, contents by the object number less 400 (forced) (name carried by port.py)"
+035B2E,Item_PowerOrbFalling,I,power orb that jumps out of a chest (name carried by port.py)
+035B60,Item_ExtraLifeFalling,I,1UP that jumps out of a chest (name carried by port.py)
+03674A,Hazard_SpearBed,I,seen in MAME (forced) (name carried by port.py)
+036764,Hazard_SpearBed2,I,seen in MAME (forced) (name carried by port.py)
+036784,Hazard_FirePit,I,seen in MAME (forced) (name carried by port.py)
+03679A,Hazard_FirePit2,I,seen in MAME (forced) (name carried by port.py)
+03686C,Unused_Wheel,I,"large wheel that rolls through the screen; entry 282, placed in no stage (forced) (name carried by port.py)"
+0368DC,Unused_Wheel2,I,"the same wheel, other movement; entry 316, placed in no stage (forced) (name carried by port.py)"
+036B00,Object_BreakableBlock,I,block in the floor of stage 6 (forced) (name carried by port.py)

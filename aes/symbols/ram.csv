@@ -18,14 +18,18 @@ addr,name,tag,note
 1002D4,Demo_Pad2Count,I,frames left for the entry (name carried by port.py)
 100500,Objects_Order,I,"addresses of the objects, in the order of priority (name carried by port.py)"
 100C04,Game_State,I,"state run by Game_RunStates, 0 to 11 (name carried by port.py)"
-100C05,Stage_Number,I,"stage, 0 to 7 (name carried by port.py)"
+100C05,Stage_Number,C,"0 to 7 the stages, 8 to 15 the rooms of their bosses"
 100C1F,Game_StartLives,I,"lives at the start, from the soft DIP (name carried by port.py)"
 100C20,Random_Seed,I,seed of Random_Next (name carried by port.py)
 100C24,Section_Restart,I,place of the stage where the player starts again (name carried by port.py)
 100C63,Game_Difficulty,I,"LEVEL soft DIP, minus 1 (name carried by port.py)"
 100C64,Game_LivesSetting,I,lives soft DIP (name carried by port.py)
+100C65,Timer_MonsterHere,I,$FF when the Death Bringer is there or must not come (name carried by port.py)
 100C68,Lspc_ModeCopy,I,"copy of the value written in REG_LSPCMODE, bit 3 stops the automatic animation (name carried by port.py)"
 100C6F,Game_SeenHowToPlay,I,"bit 0 player 1, bit 1 player 2: HOW TO PLAY already shown (name carried by port.py)"
+100C9C,Score_High,I,"high score, BCD (name carried by port.py)"
+100CA0,Score_Player1,I,BCD (name carried by port.py)
+100CA4,Score_Player2,I,BCD (name carried by port.py)
 100F00,Flag_Bits,I,"flags, set by Flag_Set"
 103820,Game_Player,I,bit 7 player 2 plays; bits 0 and 1 players in the game (name carried by port.py)
 103823,Player_Mode,I,"0 to 5, routine of the player object (name carried by port.py)"
@@ -52,8 +56,19 @@ addr,name,tag,note
 103986,Debug_ElementChange,I,change element item (name carried by port.py)
 103987,Debug_Transform,I,transform item (name carried by port.py)
 103988,Debug_StatPrint,I,STATPRINT item: without it no other item works (name carried by port.py)
-103A0C,Stage_Timer,I,"frames left: set at the start of a stage, by a transformation and by a boss (name carried by port.py)"
+1039A0,Boss_Alive,I,0 when the boss is beaten or the time is over (name carried by port.py)
+103A0C,Stage_Timer,I,"time left, 64 for each second shown: 1:30 for a guardian, 3:00 for a boss, table by stage at the start"
 103C00,Player1_Block,I,"lives, form, speed, jump, element, health, invincibility... (name carried by port.py)"
+103C01,Player1_Form,I,"0 Elta, 1 Dragon Warrior, 2 Raijin, 3 Shinobi, 4 Samurai, 5 Poseidon, 6 Waterman (name carried by port.py)"
+103C04,Player1_Power,I,0 to 2 (name carried by port.py)
+103C05,Player1_Orbs,I,"bits 0-1 right box, bits 2-3 left box: 1 red, 2 blue, 3 green (name carried by port.py)"
+103C07,Player1_Health,I, (name carried by port.py)
+103C09,Player1_Invincible,I,"frames left, $FF for the debug switch (name carried by port.py)"
 103C80,Player2_Block,I,as Player1_Block (name carried by port.py)
+103C81,Player2_Form,I,as Player1_Form (name carried by port.py)
+103C84,Player2_Power,I,as Player1_Power (name carried by port.py)
+103C85,Player2_Orbs,I,as Player1_Orbs (name carried by port.py)
+103C87,Player2_Health,I, (name carried by port.py)
+103C89,Player2_Invincible,I, (name carried by port.py)
 104000,Player_Object,I,object of the player; objects are $80 bytes (name carried by port.py)
 104A00,Objects_Pool,I,objects of the enemies and shots (name carried by port.py)

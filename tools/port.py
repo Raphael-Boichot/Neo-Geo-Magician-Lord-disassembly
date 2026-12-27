@@ -183,7 +183,7 @@ def ram_held(ins, base):
 
 def port_ram(m, t, other, folder, lost):
     """RAM can move between two versions: each name follows the address held by the same instructions of the other program.
-    A name that no common instruction uses is left out; one that no instruction holds at all (a field, a table) stays in place."""
+    A name that no common instruction uses is left out; one that no instruction holds at all (a field, a table) follows the name before it."""
     path, u, votes, base = os.path.join(folder, 'ram.csv'), G.T.Tracer(other), {}, G.A5_BASE or 0
     with open(path, newline='') as f:
         reader = csv.DictReader(f)
@@ -202,14 +202,18 @@ def port_ram(m, t, other, folder, lost):
         for v, w in zip(held, ram_held(new, base)):
             if v in named:
                 votes[v].append(w)
-    kept = {}
-    for r in rows:
+    kept, near = {}, (0, 0)
+    for r in sorted(rows, key=lambda r: int(r['addr'], 16)):
         v = int(r['addr'], 16)
         found = votes.get(v)
         if found == []:
             lost.append(f'ram.csv {v:06X} {r["name"]}: no common instruction uses it')
             continue
-        w = max(set(found), key=found.count) if found else v
+        if found:
+            w = max(set(found), key=found.count)
+            near = v, w
+        else:                                   # held by no instruction: follows the closest name before it, within a block
+            w = v + near[1] - near[0] if v - near[0] < 0x80 else v
         if w in kept:
             lost.append(f'ram.csv {v:06X} {r["name"]}: ${w:06X} is already {kept[w]["name"]}')
             continue

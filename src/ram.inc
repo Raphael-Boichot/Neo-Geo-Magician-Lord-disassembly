@@ -166,7 +166,7 @@
 	.equ	ram_100C5C,0x100C5C
 	.equ	Game_Difficulty,0x100C63
 	.equ	Game_LivesSetting,0x100C64
-	.equ	ram_100C65,0x100C65
+	.equ	Timer_MonsterHere,0x100C65
 	.equ	ram_100C66,0x100C66
 	.equ	ram_100C67,0x100C67
 	.equ	Lspc_ModeCopy,0x100C68
@@ -180,11 +180,11 @@
 	.equ	ram_100C79,0x100C79
 	.equ	ram_100C9A,0x100C9A
 	.equ	ram_100C9B,0x100C9B
-	.equ	ram_100C9C,0x100C9C
+	.equ	Score_High,0x100C9C
 	.equ	ram_100C9D,0x100C9D
-	.equ	ram_100CA0,0x100CA0
+	.equ	Score_Player1,0x100CA0
 	.equ	ram_100CA1,0x100CA1
-	.equ	ram_100CA4,0x100CA4
+	.equ	Score_Player2,0x100CA4
 	.equ	ram_100CA5,0x100CA5
 	.equ	ram_100CA8,0x100CA8
 	.equ	ram_100CAC,0x100CAC
@@ -317,14 +317,24 @@
 	.equ	ram_103994,0x103994
 	.equ	ram_103998,0x103998
 	.equ	ram_10399C,0x10399C
-	.equ	ram_1039A0,0x1039A0
+	.equ	Boss_Alive,0x1039A0
 	.equ	ram_1039A1,0x1039A1
 	.equ	ram_1039A4,0x1039A4
 	.equ	ram_1039A7,0x1039A7
 	.equ	Stage_Timer,0x1039FC
 	.equ	Player1_Block,0x103B00
+	.equ	Player1_Form,0x103B01
+	.equ	Player1_Power,0x103B04
+	.equ	Player1_Orbs,0x103B05
+	.equ	Player1_Health,0x103B07
+	.equ	Player1_Invincible,0x103B09
 	.equ	ram_103B0A,0x103B0A
 	.equ	Player2_Block,0x103C00
+	.equ	Player2_Form,0x103C01
+	.equ	Player2_Power,0x103C04
+	.equ	Player2_Orbs,0x103C05
+	.equ	Player2_Health,0x103C07
+	.equ	Player2_Invincible,0x103C09
 	.equ	ram_103C0A,0x103C0A
 	.equ	Player_Object,0x104000
 	.equ	ram_104002,0x104002

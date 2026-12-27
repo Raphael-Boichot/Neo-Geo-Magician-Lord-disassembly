@@ -1,4 +1,4 @@
-# Hidden features: debug switches and an unused scene
+# Hidden features: debug switches, an unused scene and unused objects
 
 What the MVS program holds and nobody can reach, in home or arcade mode. The game has two program ROMs, so each one is judged on its own
 (owner's rule). Menus are in [menus.md](menus.md), button codes in [codes.md](codes.md).
@@ -58,3 +58,17 @@ It is not a debug tool. No player can reach it with this program, so it is hidde
 - Pad recorder in `Pad1_Read` (`$0074A0`) and `Pad2_Read` (`$007536`), in both programs. `Demo_PadMode` (`$1002C9`, one half byte for each pad) is 0 for the real pad and 1 to play a
   recorded demo. The value 2 records the pad at `$000B00` and `$000D00`, which is ROM in the cartridge and probably was RAM on the development board, and 3 goes
   on recording. The program only ever sets 0 and 1, so nothing starts a recording. Read in the code (I).
+
+## Objects that no stage uses
+
+The lists of the stages were read in full, in both programs (1,102 objects placed on MVS, 1,100 on AES). These entries of the object table `$036B8A` work and appear in no list.
+Each was put in the first stage of the MVS program in MAME by changing one number of the list (C, forced). The AES program holds the same code; it was not run there.
+
+| Object | Entry | Routine | What it does |
+|---|---|---|---|
+| 1UP item | 390 | `$0143AE` | gives one life: 2 lives became 3. A chest, entry 432, is made to hold it and is not placed either |
+| Dark beast with a white back | 8 | `$02BA16` | walks across the ground; neither guide of [game_terms.md](game_terms.md) lists it |
+| Large wheel | 282, 316, 366, 367 | `$03676A`, `$0367DA`, `$034A6C` | rolls through the screen |
+| Round pedestal | 112 | `$032084` | stands on the ground. It reads the debug byte `$DB` at `$0320B2`; without it, it needs bit 7 of byte 8 of the player |
+
+The extra lives given by the score are another thing, and genuine.

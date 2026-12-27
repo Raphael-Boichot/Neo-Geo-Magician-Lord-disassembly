@@ -84,7 +84,7 @@ addr,name,tag,note
 00BE9A,Game_RunStates,I,main loop: calls the routine of Game_State until the state is 8
 00BF06,State_Quit,I,state 6: goes to state 8
 00BF0E,Bios_SetPlayerMod,I,writes d0 in BIOS_PLAYER_MOD of the current player
-00BF3A,State_11,?,"state 11, set at $03496E: screen that ends after 1200 frames or on a choice, then a new section"
+00BF3A,State_FormChoice,I,"state 11, before the last battle: the player chooses a form"
 00BF52,State_Continue,I,"state 4: a player has no life left, continue or game over"
 00BFDA,State_GameOver,I,"state 5: memory card question, then as state 10"
 00BFE0,State_NameEntry,I,"state 10: name entry, then the other player or the end"
@@ -143,14 +143,31 @@ addr,name,tag,note
 0132F6,Debug_Flag391E_Off,I,item of an earlier debug menu; nothing calls it
 013304,Debug_UnderCheck_Toggle,I,item of an earlier debug menu; nothing calls it
 013314,Debug_Muteki,C,MUTEKI: keeps the invincibility timer of the player at $FF (forced)
+01413A,Player_TakeItem,I,"effect of the item touched, by byte $34 of the item: 0 to 2 orbs, 3 power orb, 4 one life, more treasure"
+01421E,Player_TakeOrb,I,"pushes the orb in byte 5 of the player, changes the form by the table $014B6A and fills the health"
+014284,Player_TakePowerOrb,I,"power level, 2 at most (shown 3)"
+0142AE,Item_RedOrb,C,change orb (forced)
+0142E4,Item_BlueOrb,C,change orb (forced)
+014320,Item_GreenOrb,C,change orb (forced)
+01435C,Item_PowerOrb,C,seen in MAME (forced)
+0143AE,Item_ExtraLife,C,1UP; only a chest that is placed in no stage holds it (forced)
+01442C,Player_Transform,I,effect of the change of form
 015B2C,Fix_PrintHex,I,prints d2 + 1 bytes of a0 in hexadecimal
 015B78,Debug_OldMenu,I,earlier debug menu whose items are routines; nothing calls it
 016C7E,Player_DrawHealth,I,health gauge
 01AF7A,Stage_LoadPalettes,I,palettes of the stage
 01B098,Stage_SetObjectLists,I,object lists of the stage
 01B0BC,Stage_DrawPlanes,I,maps and first picture of the planes of the stage
-01B438,Form_End,I,end of a transformation: makes the player invincible and creates the object of routine $01B470
-01B8E8,Form_Update,I,"transformed player: negative when Stage_Timer is over, else counts and takes damage"
+01B438,Boss_End,I,end of a boss: makes the player invincible and creates the object that carries on
+01B8E8,Boss_Update,I,"routine shared by the parts of the bosses: negative when Stage_Timer is over, else counts the hits and takes damage"
+01B97E,Boss_Face,C,boss of stage 1 (forced)
+01C4C6,Boss_GiantEye,C,boss of stage 2 (forced)
+01CAAC,Boss_AlienDragon,C,boss of stage 3 (forced)
+01D772,Boss_Hellhound,C,boss of stage 4 (forced)
+01DC4E,Boss_EyeTower,C,boss of stage 5 (forced)
+01E650,Boss_HellSpawn,C,boss of stage 6 (forced)
+01EDC4,Boss_DemonGiant,C,boss of stage 7 (forced)
+01F33C,Boss_AzAtorse,I,last boss
 02022A,Story_Play,C,"whole opening story (book, seal, Gal Agiese, old man); nothing calls it in the MVS program, AES calls its copy after HOW TO PLAY (forced on MVS)"
 02261E,Pad_APressed,I,"d0 = 1 when the current player presses A, read from the pad bytes of the system ROM"
 02265E,Screen_Step,I,blanks a menu screen and runs one frame of its objects
@@ -166,17 +183,91 @@ addr,name,tag,note
 02AF28,Scenery_TypeAt,I,"d0 = type of the scenery at the point d0, d1, $FF outside the screen"
 02AFEC,Debug_MoveObjectPad2,I,moves the object with pad 2; nothing calls it
 02B29C,Object_FacePlayer,I,turns the object to the player
+02B2C0,Guardian_End,I,"a guardian is beaten: sound, then the object of routine $031D48"
 02B2F2,Stage_PlayMusic,I,"music of the stage, or the one kept for the section"
 02B370,Fix_PrintLarge,I,"prints one large character, 2 by 2 tiles"
 02B788,Table_ByDifficulty,I,a0 = entry of the table a0 for the difficulty
 02B79A,Stage_AddTimer,I,adds to Stage_Timer the value of soft DIP $10FD90
+02B7F6,Enemy_MosquitoPair,I,creates mosquitoes from the sides
+02B822,Enemy_Mosquito,C,flying insect (forced)
+02BA16,Unused_Beast,C,"dark beast with a white back that walks; entry 8 of the object table, placed in no stage (forced)"
+02BDFE,Enemy_TreasureHider,I,small enemy hidden in some chests
+02C0B6,Enemy_ArmDemon2,C,"as Enemy_ArmDemon, second entry (forced)"
+02C0BC,Enemy_ArmDemon,C,long arm that launches and comes back (forced)
+02C25E,Enemy_EyeballSkeleton,C,shoots eyeballs that follow the player (forced)
+02C4A2,Door_Main,C,door that leads to another part of the stage (forced)
+02D218,Enemy_ElectroBird,C,"hole in the ground, then the bird (forced)"
+02D420,Enemy_Gargoyle,C,flies in an arc and shoots (forced)
+02D684,Enemy_WanderingSkeleton,C,"sits, then walks to the player (forced)"
+02DD36,Enemy_FloatingTrilobite,C,floats to the player and shoots (forced)
+02DEBE,Enemy_WingedDemon,C,"teleports, throws a blue ball (forced)"
+02E138,Enemy_Trilobite2,I,"as Enemy_Trilobite, second entry"
+02E13E,Enemy_Trilobite,C,sits on a ledge and shoots two bullets (forced)
+02E256,Enemy_FaceShooter,C,small button on the floor that shoots (forced)
+02E32E,Enemy_LeapDemon,C,red demon that leaps from the background (forced)
+02E354,Enemy_LeapDemon2,C,"as Enemy_LeapDemon, other place (forced)"
+02E5CC,Enemy_Skull,C,"comes from the background, shoots and flies away (forced)"
+02E5E4,Enemy_Skull2,C,"as Enemy_Skull, from the other side (forced)"
 02E84A,Object_GetParent,I,a0 = object whose number is in byte $48
 02E860,Object_GetChild,I,a0 = object whose number is in byte $49
 02E876,Object_Link,I,"links the object a1 to its creator a5, bytes $48 and $49"
 02E8E0,Object_OffScreen,I,tells if the object is outside the screen and its margin
 02E90A,Object_TakeDamage,I,takes the damage of the hit in byte $31 from the object
+02E97C,Score_Add,I,"adds d0 to the score, one life more at some scores"
+02EA6C,Player_AddLife,I,"one life more, 9 at most"
 02EA98,Object_AnimateByType,I,"animation step, table found by bytes $30 and $37 of the object"
 02EB32,Object_Animate,I,animation step from the table a0
 02F0CC,Random_Next,I,"next random number, d0"
 02F0EA,Object_ToPlayer,I,"d0, d1 = distance from the object to the player"
 02F4EE,Object_CreateChild,I,"creates an object with routine a0 at the place of a5, same speeds"
+02F7CA,Enemy_GargoyleKnight,C,"small boss, the scroll stops for it (forced)"
+02FB70,Enemy_Skeleton,C,appears on the ground and runs (forced)
+02FB96,Enemy_Skeleton2,C,"as Enemy_Skeleton, other way of appearing (forced)"
+02FDF2,Enemy_FrogGrowing,C,frog that grows into a frogman (forced)
+02FE00,Enemy_Frog,C,harmless frog (forced)
+030150,Timer_SpawnDeathBringer,I,"creates the Death Bringer when Stage_Timer is over, once"
+0303B6,Enemy_DeathBringer,I,the monster that comes when the time is over: body and two parts
+030530,Enemy_AlienSpider,C,the scroll stops for it (forced)
+0307FE,Enemy_ArmorDog,C,seen in MAME (forced)
+030BA6,Enemy_CatGirl2,C,"as Enemy_CatGirl, second entry (forced)"
+030C0C,Enemy_CatGirl,C,seen in MAME (forced)
+030F26,Enemy_Chariot,C,"small boss, the scroll stops for it (forced)"
+03118E,Enemy_FloatingEye2,I,"as Enemy_FloatingEye, second entry"
+0311A6,Enemy_FloatingEye,C,seen in MAME (forced)
+031396,Enemy_Fish,C,"moves straight, shoots a smaller fish (forced)"
+0316DC,Guardian_SwordSkeleton,C,guardian of stage 1 (forced)
+032084,Unused_Pedestal,C,"round pedestal; entry 112, placed in no stage. Tests the debug byte $DB (forced)"
+03221A,Guardian_MoonDemon,C,guardian of stage 2 (forced)
+032784,Guardian_AlienFish,C,guardian of stage 3 (forced)
+032EB8,Guardian_AxeWarrior,C,guardian of stage 5 (forced)
+033310,Guardian_SwordKnight,C,guardian of stage 7 (forced)
+03366E,Guardian_Wizard,C,guardian of stage 4 (forced)
+033C32,Enemy_SwordMaster2,C,"as Enemy_SwordMaster, leaps in from the side (forced)"
+033C56,Enemy_SwordMaster,C,seen in MAME (forced)
+034102,Guardian_HellMistress,C,"guardian of stage 6, with two sword masters (forced)"
+0345EE,Rematch_SwordSkeleton,C,stage 8: first guardian again (forced)
+034660,Rematch_MoonDemon,I,stage 8: second guardian again
+0346E0,Rematch_AlienFish,I,stage 8: third guardian again
+034760,Rematch_Wizard,I,stage 8: fourth guardian again
+0347E0,Rematch_AxeWarrior,I,stage 8: fifth guardian again
+034860,Rematch_HellMistress,I,stage 8: sixth guardian again
+0348E0,Rematch_SwordKnight,I,stage 8: seventh guardian again
+034976,Final_Start,I,stage 8: starts the last boss
+034A6C,Unused_WheelPath,C,"the same wheel on a path; entries 366 and 367, placed in no stage (forced)"
+034DD0,Object_Elevator,C,elevator of stage 2 (forced)
+035124,Hazard_CeilingSpike,I,falls when the player is under it
+035240,Hazard_WallSpear2,I,"same, to the other side"
+03524E,Hazard_WallSpear,I,spear on the side of a ladder
+035334,Hazard_BallAndChain,C,seen in MAME (forced)
+0354C2,Hazard_AlienCannon,C,seen in MAME (forced)
+0357E2,Hazard_AerialSpike,C,seen in MAME (forced)
+0357FC,Chest_Main,C,"treasure chest, contents by the object number less 400 (forced)"
+035A2C,Item_PowerOrbFalling,I,power orb that jumps out of a chest
+035A5E,Item_ExtraLifeFalling,I,1UP that jumps out of a chest
+036648,Hazard_SpearBed,C,seen in MAME (forced)
+036662,Hazard_SpearBed2,C,seen in MAME (forced)
+036682,Hazard_FirePit,C,seen in MAME (forced)
+036698,Hazard_FirePit2,C,seen in MAME (forced)
+03676A,Unused_Wheel,C,"large wheel that rolls through the screen; entry 282, placed in no stage (forced)"
+0367DA,Unused_Wheel2,C,"the same wheel, other movement; entry 316, placed in no stage (forced)"
+0369FE,Object_BreakableBlock,C,block in the floor of stage 6 (forced)
