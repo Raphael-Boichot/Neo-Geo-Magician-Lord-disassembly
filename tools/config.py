@@ -2,11 +2,21 @@
 
 Every tool of the shared kit takes its game-specific values from here, so that the tools stay identical in all the repositories.
 GAME_JSON=<file> selects another file (tests, other builds of the same game).
+
+A game with two different programs (AES and MVS dumps, revisions) keeps one folder per extra version, with its own game.json, roms.sha1,
+hints.txt, symbols/, src/, docs/ and coverage/. Its Makefile has these lines, and `make -C <folder> check` works as in the root:
+  export GAME_DIR := $(CURDIR)
+  T := ../tools
+  HINTS := hints.txt
+  include ../Makefile
+GAME_DIR is that folder; without it everything is read at the root of the repository. The tools and symbols/bios/ are shared, never copied.
 """
 import json
 import os
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.abspath(os.environ.get('GAME_DIR') or REPO)      # folder of the version being worked on
+HINTS = os.path.join(ROOT, 'hints.txt') if ROOT != REPO else os.path.join(REPO, 'tools', 'hints.txt')
 PATH = os.environ.get('GAME_JSON') or os.path.join(ROOT, 'game.json')
 DEFAULTS = {
     'title': 'Neo Geo game',

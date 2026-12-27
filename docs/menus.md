@@ -11,6 +11,6 @@
 
 `$02022A` plays the whole opening: "The following is a story of fantasy.", the book with the seal, Gal Agiese, "IT IS AN AGE OF TURMOIL." and the old man
 with Elta. It has a Japanese and an English version, chosen by the country code. **Nothing calls it in the MVS program.** The AES program calls its own
-copy (`$02005C`) at `$00C0B0`, right after HOW TO PLAY; the MVS code has the same instructions around, without this call. Seen in MAME (C, forced on MVS):
+copy (`$02005C`) at `$00C0AE`, right after HOW TO PLAY; the MVS code has the same instructions around, without this call. Seen in MAME (C, forced on MVS):
 with the call put back in place of HOW TO PLAY (`PATCH=C0AC=4EB90002022A`), the MVS cartridge plays the scene to its end and goes on to the first stage.
 It is not a debug tool, and no player can reach it on MVS.

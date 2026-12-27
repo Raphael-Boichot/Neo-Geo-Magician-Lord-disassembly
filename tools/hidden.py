@@ -25,6 +25,7 @@ import struct
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import config    # noqa: E402
 import gen_source as G  # noqa: E402
 import symbols as S     # noqa: E402
 import trace as T       # noqa: E402
@@ -198,7 +199,7 @@ def buried_code(rom, t, kinds):
 
 def main():
     rom = G.swap(open(sys.argv[1], 'rb').read())
-    t = T.trace(rom, T.load_hints(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hints.txt')))
+    t = T.trace(rom, T.load_hints(config.HINTS))
     G.setup(rom, t)
     kinds, _ = T.summary(rom, t)
     out = ['# Hidden features: candidates', '', 'Written by `tools/hidden.py`. Every line is a candidate (?) until it is read in the code and tried in MAME.', '']

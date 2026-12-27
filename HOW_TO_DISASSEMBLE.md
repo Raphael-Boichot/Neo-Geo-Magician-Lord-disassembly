@@ -12,6 +12,7 @@ pip install capstone
 ## 2. Dumps (never in git)
 
 `python3 tools/intake.py <MAME set> <zip or folder> [track01.bin]` compares your dumps with MAME's list, unpacks them in `roms/` and writes `game.json`.
+The AES program of this game is a version of its own: `GAME_DIR=$PWD/aes python3 tools/intake.py maglordh <zip>`, then every command as `make -C aes <target>`.
 For the MAME runs, put the set and `neogeo.zip` in `mame/roms/`. `roms/`, `build/` and `mame/` are git-ignored.
 
 ## 3. Commands

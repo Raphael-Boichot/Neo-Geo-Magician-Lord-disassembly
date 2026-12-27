@@ -17,7 +17,10 @@ import sys
 import xml.etree.ElementTree as ET
 import zipfile
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+import config
+
+ROOT = config.ROOT        # GAME_DIR=<folder> for another version of the same game
+
 MAME = os.environ.get('MAME') or shutil.which('mame') or '/usr/games/mame'
 
 
@@ -126,7 +129,7 @@ def main():
     while used and rom[used - 1] == rom[-1]:
         used -= 1
     doc = [f'# Intake of {title}', '', 'Written by `tools/intake.py`. SHA-1 of every input: `roms.sha1` (`make roms-check`). The dumps match the list of MAME (W).', '',
-           f'## MVS cartridge (MAME `{name}`)', '', '| ROM | Size | SHA-1 |', '|---|---|---|']
+           f'## Cartridge (MAME `{name}`)', '', '| ROM | Size | SHA-1 |', '|---|---|---|']
     doc += [f'| `{r["name"]}` | {int(r["size"]) // 1024} KB | `{r["sha1"]}` |' for r in wanted]
     doc += ['', f'- Header: NGH `${ngh:04X}`, backup RAM at `${longs["backup"]:06X}`, soft DIPs Japan `${longs["jp"]:06X}`, USA `${longs["us"]:06X}`, Europe `${longs["eu"]:06X}`.',
             f'- Entries: USER {entry(0x122)}, PLAYER_START {entry(0x128)}, DEMO_END {entry(0x12E)}, COIN_SOUND {entry(0x134)}.',

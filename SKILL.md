@@ -72,6 +72,8 @@ WORK RAM ERROR. In `probe`, a changed picture is a lead: a bot run can differ by
 - A P2 above 1 MB is switched at `$200000`: the tracer reads only the linear part. Pulstar needs this work.
 - Print the tracer's counts, not the listing.
 - A spawner may take its routine in another register: `spawner ADDR a3`. A hint pays: look for `lea routine,aN` before a call whose target is still data.
+- A game with two different programs (AES and MVS dumps, revisions): one folder per extra version, with its own `game.json`, `hints.txt`, `src/`... and a
+  Makefile of four lines; the tools are shared (`GAME_DIR`, explained in `tools/config.py`). Intake: `GAME_DIR=$PWD/<folder> python3 tools/intake.py <set> <zip>`.
 - `cover_runs` of `game.json` adds runs to `make cover`, for instance a forced start on each stage with `PATCH`: the bots alone stay in stage 1.
 - Compare the call sites of the AES and MVS programs when both exist: Magician Lord MVS holds a whole story scene that only the AES program calls.
 

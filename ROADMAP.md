@@ -5,7 +5,7 @@ Levels: see [SKILL.md](SKILL.md). `done` only when the test holds in full.
 | ROM | L0 | L1 | L2 | L3 | L4 | L5 | L6 |
 |---|---|---|---|---|---|---|---|
 | P (68000), MVS `005-pg1.p1` | done | | partial: 32,216 instructions, no computed jump unresolved, nothing executed outside the trace; 15,155 (47 %) seen running in MAME | | | | |
-| P (68000), AES `005-p1.p1` | not started: SHA-1 matches MAME `maglordh`, only the debug switch compared | | | | | | |
+| P (68000), AES `005-p1.p1` | done | | partial: instructions traced: 31,949, no computed jump unresolved, nothing executed outside the trace; 14,434 (45 %) seen running in MAME | | | | |
 | M1 (Z80) | not started | | | | | | |
 | S1, C (graphics) | not started | | | | | | |
 | V (samples) | not started | | | | | | |
@@ -23,4 +23,7 @@ Closed subjects and what remains in each, one line each (stop rule of SKILL.md).
 - Trace of the MVS program (step 5): 53 % of the instructions have not been seen running: probably (I) later parts of the stages, the bosses' ends, the six
   transformations, two-player play beyond the first stage, the ending, and code that nothing calls. Runs: attract mode, five bots, 14 forced starts
   (`cover_runs` of `game.json`), one with the debug switch, one with the unused story scene.
+- Trace of the AES program ([aes/](aes), step 5): the same runs and the same kinds of code left as for the MVS program. Its hints were carried over from
+  the MVS ones by matching the code. Runs with the MVS system ROM: an AES system ROM was not tried.
+- [Differences between the two programs](docs/aes_mvs_differences.md): one table of the AES program and four data blocks are not read yet.
 - About 35 entries marked "nothing calls it" in `tools/hints.txt` were traced from reading alone.

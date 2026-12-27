@@ -56,7 +56,7 @@ spawner 1233E a3 ; object creator of the player's shots: routine in a3
 spawner 2A9EA a2 ; gives the parts of a large enemy their next routine, in a2
 entry 2E4C0 ; field $70 of an object, by lea and move.l a0
 entry 30496 ; field $4 of two objects, by lea and move.l a0
-entry 2022A ; opening story, nothing calls it in the MVS program (the AES program calls its copy at $00C0B0)
+entry 2022A ; opening story, nothing calls it in the MVS program (the AES program calls its copy at $00C0AE)
 entry 132BC ; nothing calls it: read as code after the end of a routine
 entry 132C4 ; nothing calls it: read as code after the end of a routine
 entry 132CA ; nothing calls it: read as code after the end of a routine

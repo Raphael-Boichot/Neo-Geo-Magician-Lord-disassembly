@@ -1,0 +1,192 @@
+{
+ "title": "Magician Lord (AES)",
+ "set": "maglordh",
+ "base_register": "a6",
+ "program": [
+  [
+   "005-p1.p1",
+   "80000"
+  ]
+ ],
+ "banks": [],
+ "graphics": {
+  "fix": "005-s1.s1",
+  "sprites": [
+   [
+    "0",
+    "005-c1.c1",
+    "005-c2.c2",
+    "0",
+    "80000"
+   ],
+   [
+    "2000",
+    "005-c3.c3",
+    "005-c4.c4",
+    "0",
+    "80000"
+   ],
+   [
+    "4000",
+    "005-c5.c5",
+    "005-c6.c6",
+    "0",
+    "80000"
+   ]
+  ]
+ },
+ "samples": [
+  [
+   "005-v11.v11",
+   "80000"
+  ],
+  [
+   "005-v21.v21",
+   "80000"
+  ],
+  [
+   "005-v22.v22",
+   "80000"
+  ]
+ ],
+ "ngh": "0005",
+ "state_field": "\\$(4|68)\\(a[0-5]\\)",
+ "cover_runs": {
+  "forced_stage1": {
+   "BOT": "1",
+   "SEED": "11",
+   "LAST": "7200",
+   "PATCH": "C06C=1D7C00010C05",
+   "PATCH_AT": "600",
+   "POKES": "103C09=FF",
+   "POKES_AT": "1200"
+  },
+  "forced_stage2": {
+   "BOT": "1",
+   "SEED": "12",
+   "LAST": "7200",
+   "PATCH": "C06C=1D7C00020C05",
+   "PATCH_AT": "600",
+   "POKES": "103C09=FF",
+   "POKES_AT": "1200"
+  },
+  "forced_stage3": {
+   "BOT": "1",
+   "SEED": "13",
+   "LAST": "7200",
+   "PATCH": "C06C=1D7C00030C05",
+   "PATCH_AT": "600",
+   "POKES": "103C09=FF",
+   "POKES_AT": "1200"
+  },
+  "forced_stage4": {
+   "BOT": "1",
+   "SEED": "14",
+   "LAST": "7200",
+   "PATCH": "C06C=1D7C00040C05",
+   "PATCH_AT": "600",
+   "POKES": "103C09=FF",
+   "POKES_AT": "1200"
+  },
+  "forced_stage5": {
+   "BOT": "1",
+   "SEED": "15",
+   "LAST": "7200",
+   "PATCH": "C06C=1D7C00050C05",
+   "PATCH_AT": "600",
+   "POKES": "103C09=FF",
+   "POKES_AT": "1200"
+  },
+  "forced_stage6": {
+   "BOT": "1",
+   "SEED": "16",
+   "LAST": "7200",
+   "PATCH": "C06C=1D7C00060C05",
+   "PATCH_AT": "600",
+   "POKES": "103C09=FF",
+   "POKES_AT": "1200"
+  },
+  "forced_stage7": {
+   "BOT": "1",
+   "SEED": "17",
+   "LAST": "7200",
+   "PATCH": "C06C=1D7C00070C05",
+   "PATCH_AT": "600",
+   "POKES": "103C09=FF",
+   "POKES_AT": "1200"
+  },
+  "forced_stage8": {
+   "BOT": "1",
+   "SEED": "18",
+   "LAST": "7200",
+   "PATCH": "C06C=1D7C00080C05",
+   "PATCH_AT": "600",
+   "POKES": "103C09=FF",
+   "POKES_AT": "1200"
+  },
+  "forced_stage9": {
+   "BOT": "1",
+   "SEED": "19",
+   "LAST": "7200",
+   "PATCH": "C06C=1D7C00090C05",
+   "PATCH_AT": "600",
+   "POKES": "103C09=FF",
+   "POKES_AT": "1200"
+  },
+  "forced_stage10": {
+   "BOT": "1",
+   "SEED": "20",
+   "LAST": "7200",
+   "PATCH": "C06C=1D7C000A0C05",
+   "PATCH_AT": "600",
+   "POKES": "103C09=FF",
+   "POKES_AT": "1200"
+  },
+  "forced_stage11": {
+   "BOT": "1",
+   "SEED": "21",
+   "LAST": "7200",
+   "PATCH": "C06C=1D7C000B0C05",
+   "PATCH_AT": "600",
+   "POKES": "103C09=FF",
+   "POKES_AT": "1200"
+  },
+  "forced_stage12": {
+   "BOT": "1",
+   "SEED": "22",
+   "LAST": "7200",
+   "PATCH": "C06C=1D7C000C0C05",
+   "PATCH_AT": "600",
+   "POKES": "103C09=FF",
+   "POKES_AT": "1200"
+  },
+  "forced_stage13": {
+   "BOT": "1",
+   "SEED": "23",
+   "LAST": "7200",
+   "PATCH": "C06C=1D7C000D0C05",
+   "PATCH_AT": "600",
+   "POKES": "103C09=FF",
+   "POKES_AT": "1200"
+  },
+  "forced_stage14": {
+   "BOT": "1",
+   "SEED": "24",
+   "LAST": "7200",
+   "PATCH": "C06C=1D7C000E0C05",
+   "PATCH_AT": "600",
+   "POKES": "103C09=FF",
+   "POKES_AT": "1200"
+  },
+  "forced_debug": {
+   "BOT": "1",
+   "SEED": "30",
+   "LAST": "7200",
+   "ROMPOKES": "FF=DB"
+  },
+  "story": {
+   "KEYS": "700-705:Coin 1,900-905:1 Player Start",
+   "LAST": "6500"
+  }
+ }
+}

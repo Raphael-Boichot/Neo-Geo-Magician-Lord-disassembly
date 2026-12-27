@@ -753,7 +753,7 @@ def speculate(t):
                 changed = True
 
 
-COVERAGE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'coverage')
+COVERAGE_DIR = os.path.join(config.ROOT, 'coverage')
 
 
 def mame_addresses():

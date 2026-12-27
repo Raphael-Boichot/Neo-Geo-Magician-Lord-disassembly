@@ -28,7 +28,7 @@ sys.path.insert(0, HERE)
 import config    # noqa: E402
 
 MAME = os.environ.get('MAME') or shutil.which('mame') or '/usr/games/mame'
-ROMS = os.path.abspath(os.environ.get('MAME_ROMS') or 'mame/roms')
+ROMS = os.path.abspath(os.environ.get('MAME_ROMS') or ('mame/roms' if os.path.isdir('mame/roms') else os.path.join(config.REPO, 'mame', 'roms')))
 JOBS = int(os.environ.get('JOBS') or os.cpu_count() or 1)
 
 
@@ -59,7 +59,7 @@ def cover(seconds):
     import trace as T
     raw = open('build/prom.mame', 'rb').read()
     rom = bytes(raw[i ^ 1] for i in range(len(raw)))
-    t = T.trace(rom, T.load_hints('tools/hints.txt'))
+    t = T.trace(rom, T.load_hints(config.HINTS))
     starts = set(t.insn)
     inside = {a + k for a, i in t.insn.items() for k in range(2, i.size, 2)}
     # even longs anywhere that point into the code area at a place the tracer did not reach: code that it may have missed
