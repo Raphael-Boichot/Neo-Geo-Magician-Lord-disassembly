@@ -50,12 +50,17 @@ It is not a debug tool. No player can reach it with this program, so it is hidde
 
 ## Development code that nothing calls
 
+- `$000480` to `$000669`: monitor of the development board, at the same place in both programs. It waits for a command number in `$0006E8` and finds the routine
+  in the table at `$00066A`: 0 gives the address of the last error message, 1 starts or goes on with the program (or answers "Run Aborted! Mode=User"),
+  2 and 4 copy a block by bytes or by words, 3 reads or writes one byte or word. Its variables are in ROM on a cartridge, so it can't work there.
+  Next to it, `$000200` writes and checks a block of memory and leaves "OK" in a register. Read in the code (I).
+- `$01693C`: loads faded palettes from the table at `$001000`. `$016B26` and `$0276A4`: print pictures made of text tiles. Read in the code (I).
 - `$0073A2` and `$00AC88`: start code of the development board with a hardware test (PROG, WORK, VRAM, PALETTE, pads, DIP switches, sound codes:
   HARD CHECK). Read in the code (I). Forced once from inside the game, it gave garbage and a watchdog reset, so the screen was not seen.
 - `$0132BC` to `$013304`: small routines that turn debug flags on and off (`$10391C` to `$10391F`, `$103930`), left from an earlier menu whose items
   were routines (`$015B78`). Read in the code (I).
 - `$02AFEC`: moves an object with the pad of player 2. Nothing calls it (I).
-- Pad recorder in `Pad1_Read` (`$0074A0`) and `Pad2_Read` (`$007536`), in both programs. `Demo_PadMode` (`$1002C9`, one half byte for each pad) is 0 for the real pad and 1 to play a
+- Pad recorder in `Pad1_Read` (`$0074A0`) and `Pad2_Read` (`$007536`), in both programs. `bDemoPadMode` (`$1002C9`, one half byte for each pad) is 0 for the real pad and 1 to play a
   recorded demo. The value 2 records the pad at `$000B00` and `$000D00`, which is ROM in the cartridge and probably was RAM on the development board, and 3 goes
   on recording. The program only ever sets 0 and 1, so nothing starts a recording. Read in the code (I).
 

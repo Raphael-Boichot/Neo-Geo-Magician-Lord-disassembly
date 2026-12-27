@@ -43,7 +43,7 @@ Both were seen in MAME with the same bot in the first stage: killed at the stone
 - MVS clears and tests `$100CBC`, a flag that the bosses set while they start (I); AES changes the state `$100C1E` in those places.
 - In the attract mode the MVS program also stays silent when `$D00046` is not 0 (`$00D180`): that byte is the DEMO SOUND setting of the cabinet, 1 = WITHOUT (W, owner's
   BIOS disassembly). AES tests only the soft DIP (I).
-- AES has a table of 32 records at `$031D4C`, with code that uses it (`$032000`), not in the MVS program; not read yet (?).
+- AES has a table of 32 records of 22 bytes at `$031D4C` (position, speeds, flags of 32 objects, I), with code that uses it (`$032000`), not in the MVS program.
 - Data blocks that differ at `$04B442`, `$051EAE`, `$056578` and `$056A76` (addresses of the MVS program); not read yet (?).
 
 The [debug switches](debug_switches.md) are the same in both, at other addresses: see [aes/docs/debug_switches.md](../aes/docs/debug_switches.md).

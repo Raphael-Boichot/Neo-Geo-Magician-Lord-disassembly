@@ -1,1 +1,1175 @@
 start,end,row,index,tag,fields
+000100,000107,7t,,W,mark of the cartridge
+000107,000108,b,,W,system version
+000108,00010A,w,,W,game number (NGH)
+00010A,00010E,l,,W,size of the program
+00010E,000112,l,,W,backup RAM: address of the block
+000112,000114,w,,W,backup RAM: size of the block
+000114,000116,2b,,W,"eye-catcher flag, first tile of the logo"
+000116,00011A,p,,W,soft DIP block of one region
+00011A,00011E,p,,W,soft DIP block of one region
+00011E,000122,p,,W,soft DIP block of one region
+000182,000186,p,,W,security code
+0002AC,0002C4,b 22t b,,I,exception monitor of the developers: message
+00032C,00033C,b 15t,,I,exception monitor of the developers: message
+000348,00035C,b 19t,,I,exception monitor of the developers: message
+00036A,000384,b 25t,,I,exception monitor of the developers: message
+000392,0003A4,b 17t,,I,exception monitor of the developers: message
+0003B2,0003C8,b 21t,,I,exception monitor of the developers: message
+0003D6,0003EE,b 23t,,I,exception monitor of the developers: message
+0003FC,000418,b 27t,,I,exception monitor of the developers: message
+000426,000432,b 11t,,I,exception monitor of the developers: message
+000440,000456,b 20t b,,I,exception monitor of the developers: message
+000464,00047A,b 20t b,,I,exception monitor of the developers: message
+000570,000588,b 22t b,,I,exception monitor of the developers: message
+00066A,00067E,q,,C,exception monitor of the developers: command number and its routine
+00067E,000680,8w,,I,exception monitor of the developers
+000680,000682,8w,,I,exception monitor of the developers
+000682,000684,8w,,I,exception monitor of the developers
+000684,000688,8w,,I,exception monitor of the developers
+000688,0006C4,8w,,I,exception monitor of the developers
+0006C4,0006C8,8w,,I,exception monitor of the developers
+0006C8,0006CC,8w,,I,exception monitor of the developers
+0006CC,0006E0,8w,,I,exception monitor of the developers
+0006E0,0006E2,8w,,I,exception monitor of the developers
+0006E2,0006E4,8w,,I,exception monitor of the developers
+0006E4,0006E6,8w,,I,exception monitor of the developers
+0006E6,0006E8,8w,,I,exception monitor of the developers
+0006E8,0006EA,8w,,I,exception monitor of the developers
+0006EA,0006EB,16b,,I,exception monitor of the developers
+0006EB,0006EC,16b,,I,exception monitor of the developers
+0006EC,0006EE,8w,,I,exception monitor of the developers
+0006EE,0006EF,16b,,I,exception monitor of the developers
+0006EF,0006F0,16b,,I,exception monitor of the developers
+0006F0,0007EE,8w,,I,groups of words that nothing reads
+000B00,000D00,8w,,I,"recorded pad of player 1 for the demonstration: time, then pairs (buttons, time)"
+000D00,000F00,8w,,I,"recorded pad of player 2 for the demonstration: time, then pairs (buttons, time)"
+000F00,001000,8w,,I,"rest of the recording area, zeros"
+001000,007000,16w,1,I,palettes by number: 16 colours each
+007096,0070A6,16t,,W,soft DIP block: name of the game
+0070A6,0070B6,2w 12b,,W,"soft DIP block: two times, two counts, then default and number of choices of ten switches"
+0070B6,0072D2,12t,,W,soft DIP block: names of the switches and of their choices
+00A526,00A558,w 2b 7t 3b 3t 3b 10t 3b 16t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+00A564,00A5B0,w 2b 3t 3b 15t 3b 15t 3b 11t 3b 15t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+00A742,00A762,p,,I,"words read by the routine that takes this address, with addresses"
+00A850,00A856,8w,,I,words read by the routine that takes this address
+00A856,00A85C,8w,,I,words read by the routine that takes this address
+00A8E0,00A8E6,8w,,I,words read by the routine that takes this address
+00A8E6,00A8EC,8w,,I,words read by the routine that takes this address
+00A9A0,00AA20,16b,,I,bytes read by the routine that takes this address
+00AA20,00AA30,16b,,I,bytes read by the routine that takes this address
+00AA64,00AA72,8w,,I,words read by the routine that takes this address
+00AA72,00AA80,8w,,I,words read by the routine that takes this address
+00AAF6,00AB14,8w,,I,words read by the routine that takes this address
+00AB74,00AB84,w 2b 3t 3b 4t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+00AFB0,00B01A,8w,,I,words read by the routine that takes this address
+00B01A,00B02A,9t,,I,"name of a memory tested by the hardware check (first two characters: place on the screen), $00 end"
+00B02A,00B0BE,7t b 7t b 7t b 7t b 7t b 7t b 7t b 7t b 10t b 10t b 9t b 9t b 9t b 9t 3b 10t b 7t 2b,,I,characters read by the routine that takes this address
+00B0BE,00B0FE,8w,,I,longs read by the routine that takes this address
+00B0FE,00B116,8w,,I,words read by the routine that takes this address
+00B342,00B356,4l,,I,longs read by the routine that takes this address
+00B360,00B36A,w 2b 4t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+00B376,00B380,w 2b 4t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+00B3C2,00B3D4,w 2b 13t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+00B3DA,00B3EA,w 2b 11t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+00B41C,00B42A,w 2b 8t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+00B434,00B442,w 2b 8t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+00B532,00B535,16b,,C,characters
+00B535,00B538,16b,,C,characters
+00B5DC,00B5EC,16b,,C,bytes read by the routine that takes this address
+00B954,00B994,8w,,C,words read by the routine that takes this address
+00BA64,00BA74,p,,C,"words read by the routine that takes this address, with addresses"
+00BA7A,00BA98,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+00BAA6,00BAC4,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+00BED6,00BF06,p,,C,"longs read by the routine that takes this address, with addresses"
+00C4DE,00C4F0,w 2b 12t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+00C77C,00C7BC,2w,1,I,time of the stage in 1/64 second
+00C7DC,00C7E6,w 2b 5t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+00C820,00C82A,w 2b 5t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+00CA40,00CA4E,w 2b 8t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+00CA58,00CA66,w 2b 8t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+00CA8C,00CACC,p,,C,"longs read by the routine that takes this address, with addresses"
+00CACC,00CB0C,p,,C,"longs read by the routine that takes this address, with addresses"
+00CB12,00CB2C,w 2b 20t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+00CB34,00CB4C,w 2b 19t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+00CB54,00CB6E,w 2b 20t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+00CB74,00CB8E,w 2b 20t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+00CB96,00CBAE,w 2b 19t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+00CBB6,00CBD0,w 2b 20t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+00CBD6,00CBF0,w 2b 20t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+00CBF8,00CC12,w 2b 20t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+00CC18,00CC32,w 2b 20t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+00CC3A,00CC50,w 2b 17t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+00CC58,00CC72,w 2b 20t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+00CC78,00CC92,w 2b 20t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+00CF24,00CF44,8w,,C,words read by the routine that takes this address
+00CFC0,00CFD8,p,,C,"words read by the routine that takes this address, with addresses"
+00D0AA,00D0C8,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+00D196,00D1B6,p,,C,"longs read by the routine that takes this address, with addresses"
+00D5DC,00D634,p,,C,"longs read by the routine that takes this address, with addresses"
+00DFF8,00E016,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+00E07C,00E13C,p,,C,"longs read by the routine that takes this address, with addresses"
+00E1DE,00E262,p,,C,"longs read by the routine that takes this address, with addresses"
+00E262,00E2E6,p,,C,"longs read by the routine that takes this address, with addresses"
+00E50A,00E58E,p,,C,"longs read by the routine that takes this address, with addresses"
+00E5B2,00E636,p,,C,"longs read by the routine that takes this address, with addresses"
+00E75A,00E7DE,p,,C,"longs read by the routine that takes this address, with addresses"
+00E868,00E8EC,p,,C,"longs read by the routine that takes this address, with addresses"
+00E8FE,00E982,p,,C,"longs read by the routine that takes this address, with addresses"
+00E9B4,00EA38,p,,C,"longs read by the routine that takes this address, with addresses"
+00ECC4,00ED84,p,,I,"longs read by the routine that takes this address, with addresses"
+00EDC8,00EE4C,p,,I,"longs read by the routine that takes this address, with addresses"
+00EEAA,00EF2E,p,,I,"longs read by the routine that takes this address, with addresses"
+00F136,00F1BA,p,,I,"longs read by the routine that takes this address, with addresses"
+00F1E8,00F26C,p,,I,"longs read by the routine that takes this address, with addresses"
+00F3AE,00F3B0,16b,,I,bytes read by the routine that takes this address
+00F3B0,00F3B2,8w,,I,words read by the routine that takes this address
+00F3B2,00F3B4,8w,,I,words read by the routine that takes this address
+00F420,00F422,16b,,I,bytes read by the routine that takes this address
+00F422,00F424,8w,,I,words read by the routine that takes this address
+00F424,00F426,8w,,I,words read by the routine that takes this address
+00F44E,00F4D2,p,,I,"longs read by the routine that takes this address, with addresses"
+00F53A,00F53C,16b,,I,bytes read by the routine that takes this address
+00F53C,00F53E,8w,,I,words read by the routine that takes this address
+00F53E,00F540,8w,,I,words read by the routine that takes this address
+00F5B2,00F5B4,16b,,I,bytes read by the routine that takes this address
+00F5B4,00F5B6,8w,,I,words read by the routine that takes this address
+00F5B6,00F5B8,8w,,I,words read by the routine that takes this address
+00F668,00F66A,16b,,I,bytes read by the routine that takes this address
+00F66A,00F66C,8w,,I,words read by the routine that takes this address
+00F66C,00F6F2,w 33p,,I,"words read by the routine that takes this address, with addresses"
+00F7B4,00F838,p,,I,"longs read by the routine that takes this address, with addresses"
+00F870,00F8F4,p,,I,"longs read by the routine that takes this address, with addresses"
+00FB06,00FBC6,p,,I,"longs read by the routine that takes this address, with addresses"
+00FC0A,00FC8E,p,,I,"longs read by the routine that takes this address, with addresses"
+00FCEC,00FD70,p,,I,"longs read by the routine that takes this address, with addresses"
+00FFA2,010026,p,,I,"longs read by the routine that takes this address, with addresses"
+010054,0100D8,p,,I,"longs read by the routine that takes this address, with addresses"
+0101EA,01026E,p,,I,"longs read by the routine that takes this address, with addresses"
+010278,0102FC,p,,I,"longs read by the routine that takes this address, with addresses"
+01034A,0103CE,p,,I,"longs read by the routine that takes this address, with addresses"
+010402,010486,p,,I,"longs read by the routine that takes this address, with addresses"
+0104F4,010578,p,,I,"longs read by the routine that takes this address, with addresses"
+01078A,01098A,p,,C,"longs read by the routine that takes this address, with addresses"
+010E6A,010E88,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+010E9E,010EBC,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+010FE0,010FEC,4b,,I,"direction of a shot by the pad, $FF none, $FE special"
+010FEC,010FF8,4b,,I,direction of a shot by the pad
+010FF8,011004,4b,,I,direction of a shot by the pad
+011EB0,011EC0,8w,,I,words read by the routine that takes this address
+011EC0,011ED0,8w,,I,words read by the routine that takes this address
+011ED0,011EE0,8w,,I,words read by the routine that takes this address
+011EE0,011EF0,8w,,I,words read by the routine that takes this address
+011EF0,011F00,8w,,I,words read by the routine that takes this address
+011F00,011F10,8w,,I,words read by the routine that takes this address
+011F10,011F20,8w,,I,words read by the routine that takes this address
+012192,012196,16b,,C,bytes read by the routine that takes this address
+012236,01223E,8w,,C,words read by the routine that takes this address
+0122BE,0122C6,16b,,C,bytes read by the routine that takes this address
+0123A0,0123B8,8w,,C,words read by the routine that takes this address
+01276E,0127EE,p,,C,"words read by the routine that takes this address, with addresses"
+0127F4,012812,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+01281A,012838,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+012840,01285E,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+012866,012884,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+01288C,0128AA,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+0128B2,0128D0,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+0128D8,0128F6,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+0128FE,01291C,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+012924,012942,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+01294A,012968,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+012970,01298E,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+012996,0129B4,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+0129BC,0129DA,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+0129E2,012A00,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+012A08,012A26,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+012A2E,012A4C,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+012A54,012A72,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+012A7A,012A98,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+012AA0,012ABE,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+012AC6,012AE4,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+012AEC,012B0A,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+012B12,012B30,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+012B38,012B56,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+012B5E,012B7C,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+012B84,012BA2,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+012BAA,012BC8,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+012BD0,012BEE,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+012BF6,012C14,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+012C1C,012C3A,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+012C42,012C60,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+012C68,012C86,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+012C8E,012CAC,4w 2w 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+012EAC,012F84,12t 2w,,I,"debug menu: name of the line, then the RAM place of its routine or value"
+01390C,01391C,16t,,I,characters read by the routine that takes this address
+013974,013992,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+013A00,013A0A,w 2b 4t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+013A10,013A1A,w 2b 4t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+013A20,013A2A,w 2b 4t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+013A30,013A3A,w 2b 4t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+013A40,013A4A,w 2b 4t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+013AAC,013AB6,w 2b 4t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+013ABC,013AC6,w 2b 4t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+013ACC,013AD6,w 2b 4t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+013ADC,013AE6,w 2b 4t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+013AEC,013AF6,w 2b 4t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+013DA2,013E02,4w,,I,points and picture by item
+0140EC,0140F4,p 4b,,I,"bytes read by the routine that takes this address, with addresses"
+01411A,014138,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+0141A0,0141BE,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+014272,014282,16b,,I,bytes read by the routine that takes this address
+0145A4,0145A8,p,,I,"longs read by the routine that takes this address, with addresses"
+0145A8,0145AA,8w,,I,longs read by the routine that takes this address
+0145AA,0145B0,p w,,I,"longs read by the routine that takes this address, with addresses"
+0146F6,014736,8w,,C,words read by the routine that takes this address
+014736,01475A,p,,C,"longs read by the routine that takes this address, with addresses"
+01475A,0147B2,8w,,C,words read by the routine that takes this address
+0147B2,014832,8w,,C,words read by the routine that takes this address
+014832,014932,8b,1,I,"form of the hero by the two orbs held, $FF none"
+014932,014972,2w,1,I,by power of the hero: two words read by the shots
+014972,0149B2,2w,1,I,by step: speed of the hero
+0149B2,0149F2,2w,1,I,by step: speeds of a jump
+0149F2,014A02,16b,,C,bytes read by the routine that takes this address
+014A02,014A1E,16b,,C,bytes read by the routine that takes this address
+014A1E,014A26,16b,,I,bytes read by the routine that takes this address
+014A26,014A2E,16b,,C,bytes read by the routine that takes this address
+014A2E,01562E,p,1,C,"player animation by form, power and movement"
+0157E4,0157F4,16t,,C,characters read by the routine that takes this address
+015AFE,015B0E,p,,I,"bytes read by the routine that takes this address, with addresses"
+015B0E,015B16,16b,,I,bytes read by the routine that takes this address
+015B16,015B1E,16b,,I,bytes read by the routine that takes this address
+015B1E,015B26,16b,,I,bytes read by the routine that takes this address
+015B26,015B2E,16b,,I,bytes read by the routine that takes this address
+015B7C,015BA4,8w,,C,words read by the routine that takes this address
+015E4C,015E6C,32t,,I,characters
+015EC0,015EE0,16b,,I,characters
+01616C,016284,p,,I,"longs read by the routine that takes this address, with addresses"
+016284,0162A4,8w,,I,longs read by the routine that takes this address
+0162A4,0162C4,4l,,I,longs read by the routine that takes this address
+0162C4,0162E4,8w,,I,longs read by the routine that takes this address
+0162E4,016304,8w,,I,longs read by the routine that takes this address
+016304,016324,4l,,I,longs read by the routine that takes this address
+016324,016344,4l,,I,longs read by the routine that takes this address
+016344,016364,4l,,I,longs read by the routine that takes this address
+016364,016384,8w,,I,longs read by the routine that takes this address
+016384,0163A4,4l,,I,longs read by the routine that takes this address
+0163A4,0163C4,4l,,I,longs read by the routine that takes this address
+0163C4,0163E4,4l,,I,longs read by the routine that takes this address
+0163E4,016404,4l,,I,longs read by the routine that takes this address
+016404,016424,8w,,I,longs read by the routine that takes this address
+016424,016444,8w,,I,longs read by the routine that takes this address
+016444,016464,4l,,I,longs read by the routine that takes this address
+016464,016484,8w,,I,longs read by the routine that takes this address
+016484,0164A4,8w,,I,longs read by the routine that takes this address
+0164A4,0164C4,4l,,I,longs read by the routine that takes this address
+0164C4,0164E4,4l,,I,longs read by the routine that takes this address
+0164E4,016504,4l,,I,longs read by the routine that takes this address
+016504,016524,8w,,I,longs read by the routine that takes this address
+016524,016544,8w,,I,longs read by the routine that takes this address
+016544,016564,8w,,I,longs read by the routine that takes this address
+016564,016584,4l,,I,longs read by the routine that takes this address
+016584,0165A4,8w,,I,longs read by the routine that takes this address
+0165A4,0165C4,8w,,I,longs read by the routine that takes this address
+0165C4,0165E4,4l,,I,longs read by the routine that takes this address
+0165E4,016604,4l,,I,longs read by the routine that takes this address
+016670,016678,p,,I,"longs read by the routine that takes this address, with addresses"
+016678,01669A,8w,,I,longs read by the routine that takes this address
+016730,016740,w 2b 11t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+01675E,01676E,w 2b 11t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+01678A,01679A,w 2b 10t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+0167FC,016808,w 10b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016810,01681C,w 10b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016846,016856,p,,C,"words read by the routine that takes this address, with addresses"
+016856,016866,p,,C,"words read by the routine that takes this address, with addresses"
+01686C,016880,w 2b 3t 3b 3t 7b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016888,01689C,w 2b 3t 3b 3t 7b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+0168A4,0168B8,w 2b 3t 3b 3t 7b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+0168C0,0168D4,w 2b 3t 3b 3t 7b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+0168DC,0168F0,w 2b 3t 3b 3t 7b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+0168F8,01690C,w 2b 3t 3b 3t 7b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016914,016928,w 2b 3t 3b 3t 7b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016930,016944,w 2b 3t 3b 3t 7b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016980,0169A4,p,,I,"words read by the routine that takes this address, with addresses"
+0169AA,0169C8,w 2b 11t 3b 11t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+0169D0,0169EE,w 2b 11t 3b 11t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+0169F6,016A14,w 2b 11t 3b 11t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016A1C,016A3A,w 2b 11t 3b 11t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016A42,016A60,w 2b 11t 3b 11t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016A68,016A86,w 2b 11t 3b 11t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016A8E,016AAC,w 2b 11t 3b 11t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016AB4,016AD2,w 2b 11t 3b 11t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016ADA,016AF8,w 2b 11t 3b 11t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016B18,016B34,p,,C,"words read by the routine that takes this address, with addresses"
+016B3A,016B54,w 2b 9t 3b 9t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016B5C,016B76,w 2b 9t 3b 9t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016B7E,016B98,w 2b 9t 3b 9t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016BA0,016BBA,w 2b 9t 3b 9t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016BC2,016BDC,w 2b 9t 3b 9t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016BE4,016BFE,w 2b 9t 3b 9t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016C06,016C20,w 2b 9t 3b 9t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016C40,016C54,p,,I,"words read by the routine that takes this address, with addresses"
+016C5A,016C70,w 2b 7t 3b 7t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016C78,016C8E,w 2b 7t 3b 7t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016C96,016CAC,w 2b 7t 3b 7t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016CB4,016CCA,w 2b 7t 3b 7t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016CD2,016CE8,w 2b 7t 3b 7t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016D08,016D14,p,,I,"words read by the routine that takes this address, with addresses"
+016D1A,016D2C,w 2b 5t 3b 5t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016D34,016D46,w 2b 5t 3b 5t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016D4E,016D60,w 2b 5t 3b 5t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016D68,016D70,w 2b 3t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016D84,016D94,p,,C,"words read by the routine that takes this address, with addresses"
+016D9A,016DA6,w 2b 6t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016DAE,016DBA,w 2b 6t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016DC2,016DCE,w 2b 6t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016DD8,016DE4,w 2b 7t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016E52,016E5C,w 8b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+016EEC,016EF8,2w 2p,,C,"longs read by the routine that takes this address, with addresses"
+016EF8,016F88,8w,,C,words read by the routine that takes this address
+016F88,016F9C,8w,,C,words read by the routine that takes this address
+0170AA,0170EC,8w,,C,words read by the routine that takes this address
+0176A8,017708,3p,1,C,"three maps (planes 1, 2, 3) of each stage"
+017708,017746,8w,,I,words read by the scrolling of the planes
+017746,0177E6,8w,,I,map: blocks by column
+0177E6,017886,8w,,I,map: blocks by column
+017886,017926,8w,,I,map: blocks by column
+017926,0179C6,8w,,I,map: blocks by column
+0179C6,017A46,8w,,I,map: blocks by column
+017A46,017AC6,8w,,I,map: blocks by column
+017AC6,017B46,8w,,I,map: blocks by column
+017B46,017BC6,8w,,I,map: blocks by column
+017BC6,017BD6,8w,,I,map: blocks by column
+017BD6,017BE6,8w,,I,map: blocks by column
+017BE6,017BF6,8w,,I,map: blocks by column
+017BF6,017C06,8w,,I,map: blocks by column
+017C06,017C46,8w,,I,map: blocks by column
+017C46,017C86,8w,,I,map: blocks by column
+017C86,017CC6,8w,,I,map: blocks by column
+017CC6,017D06,8w,,I,map: blocks by column
+017D06,017E06,8w,,I,map: blocks by column
+017E06,017F06,8w,,I,map: blocks by column
+017F06,018006,8w,,I,map: blocks by column
+018006,018106,8w,,I,map: blocks by column
+018106,018206,8w,,I,map: blocks by column
+018206,018306,8w,,I,map: blocks by column
+018306,018406,8w,,I,map: blocks by column
+018406,018506,8w,,I,map: blocks by column
+018506,018546,8w,,I,map: blocks by column
+018546,018586,8w,,I,map: blocks by column
+018586,0185C6,8w,,I,map: blocks by column
+0185C6,018606,8w,,I,map: blocks by column
+018606,018666,8w,,I,map: blocks by column
+018666,0186C6,8w,,I,map: blocks by column
+0186C6,018726,8w,,I,map: blocks by column
+018726,018786,8w,,I,map: blocks by column
+018786,0187E6,8w,,I,map: blocks by column
+0187E6,018846,8w,,I,map: blocks by column
+018846,0188A6,8w,,I,map: blocks by column
+0188A6,018906,8w,,I,map: blocks by column
+018906,018986,8w,,I,map: blocks by column
+018986,018A06,8w,,I,map: blocks by column
+018A06,018A86,8w,,I,map: blocks by column
+018A86,018B06,8w,,I,map: blocks by column
+018B06,018BE6,8w,,I,map: blocks by column
+018BE6,018CC6,8w,,I,map: blocks by column
+018CC6,018DA6,8w,,I,map: blocks by column
+018DA6,018E86,8w,,I,map: blocks by column
+018E86,018F46,8w,,I,map: blocks by column
+018F46,019006,8w,,I,map: blocks by column
+019006,0190C6,8w,,I,map: blocks by column
+0190C6,019186,8w,,I,map: blocks by column
+019186,0191E6,8w,,I,map: blocks by column
+0191E6,019246,8w,,I,map: blocks by column
+019246,0192A6,8w,,I,map: blocks by column
+0192A6,019306,8w,,I,map: blocks by column
+019306,0193C6,8w,,I,map: blocks by column
+0193C6,019486,8w,,I,map: blocks by column
+019486,019546,8w,,I,map: blocks by column
+019546,019606,8w,,I,map: blocks by column
+019606,0196C6,8w,,I,map: blocks by column
+0196C6,019786,8w,,I,map: blocks by column
+019786,019846,8w,,I,map: blocks by column
+019846,019906,8w,,I,map: blocks by column
+019906,0199A6,8w,,I,map: blocks by column
+0199A6,019A46,8w,,I,map: blocks by column
+019A46,019AE6,8w,,I,map: blocks by column
+019AE6,019B86,8w,,I,map: blocks by column
+019B86,019C06,8w,,I,map: blocks by column
+019C06,019C86,8w,,I,map: blocks by column
+019C86,019D06,8w,,I,map: blocks by column
+019D06,019D86,8w,,I,map: blocks by column
+019D86,019DA6,8w,,I,map: blocks by column
+019DA6,019DC6,8w,,I,map: blocks by column
+019DC6,019DE6,8w,,I,map: blocks by column
+019DE6,019E06,8w,,I,map: blocks by column
+019E06,019E46,8w,,I,map: blocks by column
+019E46,019E86,8w,,I,map: blocks by column
+019E86,019EC6,8w,,I,map: blocks by column
+019EC6,019F06,8w,,I,map: blocks by column
+019F06,019FC6,8w,,I,map: blocks by column
+019FC6,01A086,8w,,I,map: blocks by column
+01A086,01A146,8w,,I,map: blocks by column
+01A146,01A206,8w,,I,map: blocks by column
+01A206,01A2C6,8w,,I,map: blocks by column
+01A2C6,01A386,8w,,I,map: blocks by column
+01A386,01A446,8w,,I,map: blocks by column
+01A446,01A506,8w,,I,map: blocks by column
+01A506,01A526,8w,,I,map: blocks by column
+01A526,01A546,8w,,I,map: blocks by column
+01A546,01A566,8w,,I,map: blocks by column
+01A566,01A586,8w,,I,map: blocks by column
+01A586,01A5A6,8w,,I,map: blocks by column
+01A5A6,01A5C6,8w,,I,map: blocks by column
+01A5C6,01A5E6,8w,,I,map: blocks by column
+01A5E6,01A606,8w,,I,map: blocks by column
+01A606,01A626,8w,,I,map: blocks by column
+01A626,01A646,8w,,I,map: blocks by column
+01A646,01A666,8w,,I,map: blocks by column
+01A666,01A688,8w,,I,map: blocks by column
+01A688,01A788,8w,1,C,"per stage, two object lists: first and last order entry, first sprite and count"
+01A788,01AA58,5p 2w,1,C,"map: four tables of words (columns of blocks), table of blocks, colour bank, zero"
+01AA58,01AA68,p 6w,,I,"map set shown in turn: map or 0, then speed and place words"
+01AA68,01AA78,p 6w,,I,"map set shown in turn: map or 0, then speed and place words"
+01AA78,01AA88,p 6w,,I,"map set shown in turn: map or 0, then speed and place words"
+01AA88,01AA98,p 6w,,I,"map set shown in turn: map or 0, then speed and place words"
+01AA98,01AAA8,p 6w,,I,"map set shown in turn: map or 0, then speed and place words"
+01AAA8,01AAB8,p 6w,,I,"map set shown in turn: map or 0, then speed and place words"
+01AAB8,01AAC8,p 6w,,I,"map set shown in turn: map or 0, then speed and place words"
+01AAC8,01AAD8,8w,,I,"map set shown in turn: map or 0, then speed and place words"
+01AAD8,01AAE8,8w,,I,"map set shown in turn: map or 0, then speed and place words"
+01AAE8,01AAF8,p 6w,,I,"map set shown in turn: map or 0, then speed and place words"
+01AAF8,01AB08,8w,,I,"map set shown in turn: map or 0, then speed and place words"
+01AB08,01AB18,8w,,I,"map set shown in turn: map or 0, then speed and place words"
+01AB18,01AB28,p 6w,,I,"map set shown in turn: map or 0, then speed and place words"
+01AB28,01AB38,8w,,I,"map set shown in turn: map or 0, then speed and place words"
+01AB38,01AB48,8w,,I,"map set shown in turn: map or 0, then speed and place words"
+01AB48,01AB58,p 6w,,I,"map set shown in turn: map or 0, then speed and place words"
+01AB58,01AB68,p 6w,,I,"map set shown in turn: map or 0, then speed and place words"
+01AB68,01AB78,8w,,I,"map set shown in turn: map or 0, then speed and place words"
+01AB78,01AB88,p 6w,,I,"map set shown in turn: map or 0, then speed and place words"
+01AB88,01AB98,p 6w,,I,"map set shown in turn: map or 0, then speed and place words"
+01AB98,01ABA8,8w,,I,"map set shown in turn: map or 0, then speed and place words"
+01ABA8,01ABB8,p 6w,,I,"map set shown in turn: map or 0, then speed and place words"
+01ABB8,01ABC8,p 6w,,I,"map set shown in turn: map or 0, then speed and place words"
+01ABC8,01ABD8,8w,,I,"map set shown in turn: map or 0, then speed and place words"
+01ABD8,01ABE8,p 6w,,I,"map set shown in turn: map or 0, then speed and place words"
+01ABE8,01ABF8,p 6w,,I,"map set shown in turn: map or 0, then speed and place words"
+01ABF8,01AC06,8w,,I,"map set shown in turn: map or 0, then speed and place words"
+01AC06,01AC26,8w,,I,map: blocks by column
+01AC26,01AC46,8w,,I,map: blocks by column
+01AC46,01AC66,8w,,I,map: blocks by column
+01AC66,01AC86,8w,,I,map: blocks by column
+01AC86,01ACA6,8w,,I,map: blocks by column
+01ACA6,01ACC6,8w,,I,map: blocks by column
+01ACC6,01ACE6,8w,,I,map: blocks by column
+01ACE6,01AD06,8w,,I,map: blocks by column
+01AD06,01AD26,8w,,I,map: blocks by column
+01AD26,01AD46,8w,,I,map: blocks by column
+01AD46,01AD66,8w,,I,map: blocks by column
+01AD66,01AD86,8w,,I,map: blocks by column
+01AD86,01ADA0,8w,,I,map: blocks by column
+01ADA0,01ADBA,8w,,I,map: blocks by column
+01ADBA,01ADD4,8w,,I,map: blocks by column
+01ADD4,01ADEE,8w,,I,map: blocks by column
+01ADEE,01ADF8,8w,,I,map: blocks by column
+01ADF8,01AE02,8w,,I,map: blocks by column
+01AE02,01AE0C,8w,,I,map: blocks by column
+01AE0C,01AE18,8w,,I,map: blocks by column
+01AE42,01AE82,p,,C,"longs read by the routine that takes this address, with addresses"
+01AE82,01AE94,8w,,C,words read by the routine that takes this address
+01AE94,01AEA6,8w,,C,words read by the routine that takes this address
+01AEA6,01AEB8,8w,,C,words read by the routine that takes this address
+01AEB8,01AECA,8w,,C,words read by the routine that takes this address
+01AECA,01AEDC,8w,,C,words read by the routine that takes this address
+01AEDC,01AEEE,8w,,C,words read by the routine that takes this address
+01AEEE,01AF00,8w,,C,words read by the routine that takes this address
+01AF00,01AF12,8w,,C,words read by the routine that takes this address
+01AF12,01AF24,8w,,C,words read by the routine that takes this address
+01BF3E,01BF52,8w,,I,words read by the routine that takes this address
+01C216,01C23A,8w,,C,words read by the routine that takes this address
+01D026,01D030,8w,,C,words read by the routine that takes this address
+01D858,01D85E,8w,,C,words read by the routine that takes this address
+01DEDE,01DEFA,8w,,C,words read by the routine that takes this address
+01DF88,01DFA4,8w,,C,words read by the routine that takes this address
+01E032,01E040,8w,,C,words read by the routine that takes this address
+01E558,01E568,3p 2w,,I,"words read by the routine that takes this address, with addresses"
+01ED32,01ED3A,8w,,C,words read by the routine that takes this address
+01F588,01F5A8,7p 2w,,I,"longs read by the routine that takes this address, with addresses"
+01F81A,01F820,8w,,I,words read by the routine that takes this address
+01F820,01F826,8w,,I,words read by the routine that takes this address
+01F826,01F836,8w,,I,words read by the routine that takes this address
+02111E,021144,37t b,,C,characters read by the routine that takes this address
+021144,02116A,37t b,,C,characters read by the routine that takes this address
+02116A,02146C,768t 2b,,C,characters read by the routine that takes this address
+02146C,0216BE,592t 2b,,C,characters read by the routine that takes this address
+0216BE,0216D8,16b,,C,characters
+0216D8,0216F2,16b,,C,characters
+0216F2,02170C,16b,,C,characters
+02170C,02171E,16b,,C,characters
+02171E,021730,16b,,C,characters
+021730,021758,16b,,C,characters
+021758,0217F2,8w,,I,story: picture made of text layer characters
+0217F2,021DF4,8w,,I,story: picture made of text layer characters
+021DF4,021E8E,8w,,I,story: picture made of text layer characters
+021E8E,022350,8w,,I,story: picture made of text layer characters
+022350,022450,8w,,C,words read by the routine that takes this address
+0224CA,0224D2,4l,,I,longs read by the routine that takes this address
+0224E8,022506,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+02366C,023686,16b,,I,characters
+023686,0236A0,16b,,I,characters
+0236A0,0263A2,8w,,I,story: columns of sprite tiles
+0263A2,026506,8w,,I,story: columns of sprite tiles
+026A12,026A1A,16b,,I,characters
+026A1A,026A22,16b,,I,characters
+026A22,026A2A,16b,,I,characters
+026A84,026B26,8w,,I,text as character words
+026B26,026C18,8w,,I,text as character words
+026F4C,026F6A,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+02702E,02704C,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+027088,027092,w 2b 4t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+02712A,02713C,w 2b 12t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+027146,027156,w 2b 11t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+02715C,027176,w 2b 20t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+027180,027192,w 2b 12t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+027198,0271B2,w 2b 20t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+0271E0,027200,w 30b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+027206,027214,w 2b 9t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+02721A,027220,w 4b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+027226,027230,w 2b 4t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+027236,027250,w 2b 21t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+02729C,0272B4,5p 2w,,I,"map: four tables of words (columns of blocks), table of blocks, colour bank"
+0272B4,0272CA,5p w,,I,"map: four tables of words (columns of blocks), table of blocks, colour bank"
+0272CA,0272DE,8w,,I,map: blocks by column
+0272DE,0272F2,8w,,I,map: blocks by column
+0272F2,027306,8w,,I,map: blocks by column
+027306,02731A,8w,,I,map: blocks by column
+02731A,027322,8w,,I,map: blocks by column
+027322,02732A,8w,,I,map: blocks by column
+02732A,027332,8w,,I,map: blocks by column
+027332,02733A,8w,,I,map: blocks by column
+02733A,02733C,w,,I,end of the table
+027390,027396,16b,,C,characters
+0273D0,0274D4,w 5b 11t 3b 4t 12b 4t 58b 8t 22b 10t 29b 9t 34b 3t 46b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+0274DC,02751C,w 7b 7t 3b 7t 12b 4t 3b 3t b 5t b 8t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+02756E,02758C,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+027592,0275B0,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+02760C,02761E,w 2b 12t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+027628,027638,w 2b 11t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+027642,027654,w 2b 12t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+027A18,027A26,16b,,I,"message in large letters: character pairs, $FF, $FE and $FD ends of line and of page"
+027A26,027A34,16b,,I,palette of each character of the text before
+027A34,027A60,22t 2b 20t,,I,message of the end
+027A60,027A76,8w,,C,words read by the routine that takes this address
+027A76,027A8C,8w,,C,words read by the routine that takes this address
+028040,028056,w 2b 6t 3b 7t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+02805C,02806A,w 2b 8t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+028070,02807E,w 2b 8t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+028084,028090,w 2b 7t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+028096,0280A2,w 2b 7t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+0280A8,0280B4,w 2b 6t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+028178,0281AC,w 50b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+0281C0,0281F4,w 50b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+028208,02823A,w 14b 4t 9b 4t 17b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+02824E,028280,w 48b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+028290,0282A8,w 22b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+0282BC,0282D4,w 22b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+0282DC,02839E,w 43b 4t 27b 6t 25b 4t 83b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+0283E0,0283F0,w 2b 11t b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+028422,02842A,8w,,C,words read by the routine that takes this address
+02842A,028466,8w,,C,words read by the routine that takes this address
+028466,0284AE,p,,C,"longs read by the routine that takes this address, with addresses"
+0284AE,0284B8,3w p,,C,"words read by the routine that takes this address, with addresses"
+0284B8,0284C2,3w p,,C,"words read by the routine that takes this address, with addresses"
+0284C2,0284CC,3w p,,C,"words read by the routine that takes this address, with addresses"
+0284CC,0284D6,3w p,,C,"words read by the routine that takes this address, with addresses"
+0284D6,0284E0,3w p,,C,"words read by the routine that takes this address, with addresses"
+0284E0,0284EA,3w p,,C,"words read by the routine that takes this address, with addresses"
+0284EA,0284F4,3w p,,C,"words read by the routine that takes this address, with addresses"
+0284F4,0284FE,3w p,,C,"words read by the routine that takes this address, with addresses"
+0284FE,028508,3w p,,C,"words read by the routine that takes this address, with addresses"
+028508,028512,3w p,,C,"words read by the routine that takes this address, with addresses"
+028512,02851C,3w p,,C,"words read by the routine that takes this address, with addresses"
+02851C,028526,3w p,,C,"words read by the routine that takes this address, with addresses"
+028526,028530,3w p,,C,"words read by the routine that takes this address, with addresses"
+028530,02853A,3w p,,C,"words read by the routine that takes this address, with addresses"
+02853A,028544,3w p,,C,"words read by the routine that takes this address, with addresses"
+028544,02854E,3w p,,C,"words read by the routine that takes this address, with addresses"
+02854E,028558,3w p,,C,"words read by the routine that takes this address, with addresses"
+028558,028562,3w p,,C,"words read by the routine that takes this address, with addresses"
+028562,028570,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+028570,02857E,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02857E,02858C,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02858C,0285A6,8w,,C,words read by the routine that takes this address
+0285A6,028602,8w,,C,words read by the routine that takes this address
+028602,02860A,16b,,I,bytes read by the routine that takes this address
+02860A,028612,16b,,C,bytes read by the routine that takes this address
+028612,028632,p,,I,"longs read by the routine that takes this address, with addresses"
+028632,028652,p,,I,"longs read by the routine that takes this address, with addresses"
+028652,028672,p,,C,"longs read by the routine that takes this address, with addresses"
+028672,028686,4l,,I,longs read by the routine that takes this address
+028686,02869A,4l,,I,longs read by the routine that takes this address
+02869A,0286AC,8w,,I,longs read by the routine that takes this address
+0286AC,0286BE,8w,,I,longs read by the routine that takes this address
+0286BE,0286D2,4l,,I,longs read by the routine that takes this address
+0286D2,0286E6,4l,,I,longs read by the routine that takes this address
+0286E6,0286F8,8w,,I,longs read by the routine that takes this address
+0286F8,02870A,8w,,I,longs read by the routine that takes this address
+02870A,02871E,4l,,I,longs read by the routine that takes this address
+02871E,028732,4l,,I,longs read by the routine that takes this address
+028732,028744,8w,,I,longs read by the routine that takes this address
+028744,028756,8w,,I,longs read by the routine that takes this address
+028756,028772,4l,,I,longs read by the routine that takes this address
+028772,02878E,4l,,I,longs read by the routine that takes this address
+02878E,0287B2,4l,,I,longs read by the routine that takes this address
+0287B2,0287D6,4l,,I,longs read by the routine that takes this address
+0287D6,0287FA,16b,,I,"message in large letters: character pairs, $FF, $FE and $FD ends of line and of page"
+0287FA,02881E,16b,,I,palette of each character of the text before
+02881E,028860,17t 3b 16t 3b 15t 3b 8t b,,C,characters read by the routine that takes this address
+028860,02887E,13t 3b 13t b,,C,characters read by the routine that takes this address
+02887E,0288AE,14t 3b 16t 3b 10t 2b,,C,characters read by the routine that takes this address
+0288AE,0288EA,16t 3b 13t 3b 15t 3b 5t 2b,,C,characters read by the routine that takes this address
+0288EA,02891C,15t 3b 16t 3b 11t 2b,,C,characters read by the routine that takes this address
+02891C,028950,14t 3b 10t 3b 12t 3b 6t b,,C,characters read by the routine that takes this address
+028950,02898C,9t 3b 9t 3b 16t 3b 16t b,,C,characters read by the routine that takes this address
+02898C,0289E8,10t 3b 11t 3b 9t 3b 10t 3b 14t 3b 13t 3b 5t 2b,,I,characters read by the routine that takes this address
+0289E8,028A42,12t 3b 14t 3b 16t 3b 10t 3b 15t 3b 6t 2b,,I,message of the end
+028B40,028B5E,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+028B66,028B84,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+028B96,028BB4,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+028BC6,028BE4,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+028BF6,028C14,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+028C26,028C44,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+028C56,028C74,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+028C86,028CA4,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+028CB4,028CD2,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+028D58,028D62,w 2b 4t 2b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+028EBE,028ED4,8w,,I,words read by the routine that takes this address
+028EDA,028F2C,w 80b,,I,"text: VRAM address, characters, $FC palette, $FD and $FE new place, $FF end"
+0294F2,0294FA,4l,,I,longs read by the routine that takes this address
+0294FA,029516,p,,I,"longs read by the routine that takes this address, with addresses"
+029516,029532,p,,I,"longs read by the routine that takes this address, with addresses"
+029532,029552,30t 2b,,I,characters read by the routine that takes this address
+02958A,0295A8,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+02982C,029854,16b,,C,characters
+029854,02986A,8w,,C,words read by the routine that takes this address
+02986A,029880,8w,,C,words read by the routine that takes this address
+029880,0298BE,8w,,C,words read by the routine that takes this address
+0298BE,0298FC,8w,,C,words read by the routine that takes this address
+029C60,029C7E,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+029C8A,029CA8,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+029CB4,029CD2,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+029CDE,029CFC,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+029D08,029D26,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+029D36,029D54,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+029D5A,029D78,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+029D7E,029D9C,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+029DA2,029DC0,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+029DC6,029DE4,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+029DEA,029E08,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+029E0E,029E2C,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+029E32,029E50,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+029E58,029E76,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+029E7C,029E9A,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+029EA2,029EC0,4w p 9w,,I,"new object: slot and count, height, horizontal position, routine, tile, flags, speeds, accelerations, zoom and palette words (fields $00 to $12, $20 to $2B)"
+02A4C6,02A4D2,8w,,C,words read by the routine that takes this address
+02A4D2,02A4FE,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02A4FE,02A518,8w,,C,words read by the routine that takes this address
+02A518,02A550,16b,,I,"message in large letters: character pairs, $FF, $FE and $FD ends of line and of page"
+02A550,02A588,16b,,I,palette of each character of the text before
+02A588,02A5F4,16b,,I,"message in large letters: character pairs, $FF, $FE and $FD ends of line and of page"
+02A5F4,02A660,16b,,I,palette of each character of the text before
+02A660,02A6AE,29t 3b 17t 3b 25t b,,I,message of the end
+02A6AE,02A7A0,30t b 25t b 39t b 25t b 18t b 33t b 26t b 36t 3b,,I,message of the end
+02A7B4,02A7BC,16b,,C,bytes read by the routine that takes this address
+02AAC6,02AAD6,8w,,C,words read by the routine that takes this address
+02AAD6,02AB16,p,,C,"longs read by the routine that takes this address, with addresses"
+02AC68,02AC78,4l,,I,longs read by the routine that takes this address
+02ACC4,02ACE4,p 14w,,I,"words read by the routine that takes this address, with addresses"
+02AE60,02AE70,16b,,I,bytes read by the routine that takes this address
+02AE70,02AE90,8w,,I,words read by the routine that takes this address
+02B174,02B184,16b,,C,bytes read by the routine that takes this address
+02B2D4,02B336,16b,,C,characters
+02B336,02B338,16b,,C,characters
+02B338,02B39A,b 97t,,C,characters
+02B39A,02B39C,16b,,C,characters
+02B39C,02B3FE,16b,,C,characters
+02B3FE,02B400,16b,,C,characters
+02B4B8,02B51A,16b,,C,characters
+02B51A,02B51C,16b,,C,characters
+02B51C,02B57E,16b,,C,characters
+02B57E,02B580,16b,,C,characters
+02B580,02B5E2,16b,,C,characters
+02B5E2,02B5E4,16b,,C,characters
+02B60E,02B61E,4l,,I,longs read by the routine that takes this address
+02B858,02B872,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02B8A4,02B8B0,p,,I,"words read by the routine that takes this address, with addresses"
+02BA9A,02BAA6,p,,I,"words read by the routine that takes this address, with addresses"
+02BBA4,02BBBA,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02BEBC,02BECC,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02BECC,02BEDE,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02C260,02C2B0,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02C2B0,02C2C2,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02C2C2,02C2EA,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02C2EA,02C2FA,5w p,,C,"words read by the routine that takes this address, with addresses"
+02C458,02CA08,2w 2w 2w 2w 2w 2w 2w 2w 2w 2w 2w 2w 2w,,I,"palettes and speeds, record of 52 bytes chosen by the object number"
+02CA08,02CC08,2p 4w,,C,"longs read by the routine that takes this address, with addresses"
+02CC08,02CC16,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02CC16,02CC1E,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02CC1E,02CC2C,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02CC2C,02CC34,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02CC34,02CC42,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02CC42,02CC50,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02CC50,02CC5E,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02CC5E,02CC66,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02CFC4,02CFDE,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02CFDE,02CFF0,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02CFF0,02D008,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02D132,02D172,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02D1C4,02D1DC,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02D3FC,02D40E,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02D40E,02D422,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02D422,02D43E,4l,,I,longs read by the routine that takes this address
+02D43E,02D45A,4l,,I,longs read by the routine that takes this address
+02D45A,02D474,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02D676,02D696,2w p,,C,"words read by the routine that takes this address, with addresses"
+02D696,02D6A8,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02D6A8,02D6BA,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02D6BA,02D6CC,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02D6CC,02D700,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02D700,02D732,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02D732,02D74E,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02D910,02D950,p,,C,"longs read by the routine that takes this address, with addresses"
+02D950,02D982,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02D982,02D9B4,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02D9B4,02D9E6,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02D9E6,02DA18,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02DA18,02DA36,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02DA36,02DA76,p,,I,"longs read by the routine that takes this address, with addresses"
+02DA76,02DA8E,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02DA8E,02DAB0,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02DAB0,02DADA,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02DADA,02DAF2,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02DC38,02DC44,p,,C,"words read by the routine that takes this address, with addresses"
+02DC44,02DC5A,8w p,,C,"words read by the routine that takes this address, with addresses"
+02DC5A,02DC70,8w p,,C,"words read by the routine that takes this address, with addresses"
+02DC70,02DC8A,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02DC8A,02DC9A,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02DC9A,02DC9E,p,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF, with addresses"
+02DC9E,02DCAE,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02DE86,02DE8E,p,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF, with addresses"
+02DE8E,02DEA4,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02DEA4,02DEDA,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02DEDA,02DEE6,p,,I,"words read by the routine that takes this address, with addresses"
+02DEE6,02DEFC,8w p,,I,"words read by the routine that takes this address, with addresses"
+02DEFC,02DF12,8w p,,I,"words read by the routine that takes this address, with addresses"
+02DF12,02DF28,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02DFA0,02DFA2,8w,,C,words read by the routine that takes this address
+02DFA2,02DFAE,p,,C,"words read by the routine that takes this address, with addresses"
+02DFAE,02DFD8,8w p,,C,"words read by the routine that takes this address, with addresses"
+02DFD8,02E002,8w p,,C,"words read by the routine that takes this address, with addresses"
+02E002,02E01C,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02E01C,02E024,p,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF, with addresses"
+02E024,02E032,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02E032,02E046,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02E07C,02E07E,8w,,I,words read by the routine that takes this address
+02E07E,02E08A,p,,I,"words read by the routine that takes this address, with addresses"
+02E08A,02E0A0,8w p,,I,"words read by the routine that takes this address, with addresses"
+02E0A0,02E0B6,8w p,,I,"words read by the routine that takes this address, with addresses"
+02E0B6,02E0D0,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02E0D0,02E0D8,p,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF, with addresses"
+02E0D8,02E0E6,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02E0E6,02E11E,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02E2F2,02E2FA,8w,,I,words read by the routine that takes this address
+02E2FA,02E302,8w,,I,words read by the routine that takes this address
+02E302,02E31C,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02E31C,02E32A,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02E32A,02E336,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02E336,02E37C,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02E594,02E5A4,5w p,,C,"words read by the routine that takes this address, with addresses"
+02E5A4,02E5BE,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02E5BE,02E5D8,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02E5D8,02E606,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02E81C,02E85C,8w,,C,longs read by the routine that takes this address
+02EA52,02EA54,2w,1,I,"cosine and sine of 256 directions, 256 = 1"
+02EA54,02EE52,8w,,C,words read by the routine that takes this address
+02F120,02F12A,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02F876,02F880,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02F880,02F8AE,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02F8AE,02F8D2,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02F8D2,02F8FE,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02F8FE,02F90C,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02F90C,02F916,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02F916,02F920,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02F920,02F932,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02F932,02F952,p,,C,"longs read by the routine that takes this address, with addresses"
+02F952,02F954,8w,,I,longs read by the routine that takes this address
+02F954,02F956,8w,,I,longs read by the routine that takes this address
+02F956,02F958,8w,,I,longs read by the routine that takes this address
+02F958,02F95A,8w,,C,words read by the routine that takes this address
+02F95A,02F95C,8w,,I,words read by the routine that takes this address
+02F95C,02F95E,8w,,I,words read by the routine that takes this address
+02F95E,02F960,8w,,I,words read by the routine that takes this address
+02F960,02F962,8w,,I,words read by the routine that takes this address
+02FB72,02FB96,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02FB96,02FBA4,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02FBA4,02FBC8,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02FBC8,02FBD6,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02FBD6,02FBE4,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02FE94,02FEA2,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02FEA2,02FEBA,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02FEBA,02FED6,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02FED6,02FEEC,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+02FFAA,02FFBE,p 2w p 4w,,C,"longs read by the routine that takes this address, with addresses"
+02FFCE,02FFE2,p 2w p 4w,,C,"longs read by the routine that takes this address, with addresses"
+02FFEA,02FFFE,p 2w p 4w,,C,"longs read by the routine that takes this address, with addresses"
+030060,03007C,p 2w p 2w p 4w,,I,"longs read by the routine that takes this address, with addresses"
+030084,0300A0,p 2w p 2w p 4w,,I,"longs read by the routine that takes this address, with addresses"
+0300A8,0300BC,p 2w p 4w,,I,"longs read by the routine that takes this address, with addresses"
+0300C4,0300D8,p 2w p 4w,,I,"longs read by the routine that takes this address, with addresses"
+030112,03012E,p 2w p 2w p 4w,,C,"longs read by the routine that takes this address, with addresses"
+030136,030152,p 2w p 2w p 4w,,C,"longs read by the routine that takes this address, with addresses"
+03015A,03016E,p 2w p 4w,,C,"longs read by the routine that takes this address, with addresses"
+030176,03018A,p 2w p 4w,,C,"longs read by the routine that takes this address, with addresses"
+0302B4,0302C2,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+0302C2,0302DC,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+0302DC,0302F6,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+030594,0305A2,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+0305A2,0305B2,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+0305B2,0305C0,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+0305C0,0305D6,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+0305D6,0305FE,p 4w p 4w p 6w,,I,"longs read by the routine that takes this address, with addresses"
+030830,0308D8,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+0308D8,0308FE,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+0308FE,03091C,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+03091C,030926,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+030926,030936,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+030C7A,030CAC,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+030CAC,030CE2,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+030CE2,030CF0,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+030CF0,030D1A,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+030D1A,030D26,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+030F2C,030F3A,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+030F3A,030F46,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+030F46,030F50,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+030F50,030F5A,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+031102,03110E,p,,C,"words read by the routine that takes this address, with addresses"
+03110E,031124,8w p,,C,"words read by the routine that takes this address, with addresses"
+031124,03113A,8w p,,C,"words read by the routine that takes this address, with addresses"
+03113A,031148,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+031148,031156,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+031156,031166,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+031166,031182,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+031182,031186,p,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF, with addresses"
+031186,031196,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+03140A,03143A,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+03143A,03144E,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+03144E,0314A8,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+031518,031538,p,,C,"longs read by the routine that takes this address, with addresses"
+031538,03153C,4l,,I,longs read by the routine that takes this address
+03153C,031540,4l,,I,longs read by the routine that takes this address
+031540,031544,4l,,I,longs read by the routine that takes this address
+031544,031548,8w,,C,words read by the routine that takes this address
+031548,03154C,8w,,I,words read by the routine that takes this address
+03154C,031550,8w,,I,words read by the routine that takes this address
+031550,031554,8w,,I,words read by the routine that takes this address
+031554,031558,8w,,I,words read by the routine that takes this address
+0318D8,0318EC,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+0318EC,031916,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+031916,031928,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+031928,031954,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+031954,031984,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+031A5A,031A6A,8w,,C,words read by the routine that takes this address
+031C14,031C2A,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+031CC0,031D40,p,,I,"longs read by the routine that takes this address, with addresses"
+031D40,031D56,w p 7w,,I,"words read by the routine that takes this address, with addresses"
+031D56,031D6C,8w,,I,words read by the routine that takes this address
+031D6C,031D82,8w,,I,words read by the routine that takes this address
+031D82,031D98,8w,,I,words read by the routine that takes this address
+031D98,031DAE,8w,,I,words read by the routine that takes this address
+031DAE,031DC4,8w,,I,words read by the routine that takes this address
+031DC4,031DDA,8w,,I,words read by the routine that takes this address
+031DDA,031DF0,8w,,I,words read by the routine that takes this address
+031DF0,031E06,8w,,I,words read by the routine that takes this address
+031E06,031E1C,8w,,I,words read by the routine that takes this address
+031E1C,031E32,8w,,I,words read by the routine that takes this address
+031E32,031E48,8w,,I,words read by the routine that takes this address
+031E48,031E5E,8w,,I,words read by the routine that takes this address
+031E5E,031E74,8w,,I,words read by the routine that takes this address
+031E74,031E8A,8w,,I,words read by the routine that takes this address
+031E8A,031EA0,8w,,I,words read by the routine that takes this address
+031EA0,031EB6,8w,,I,words read by the routine that takes this address
+031EB6,031ECC,8w,,I,words read by the routine that takes this address
+031ECC,031EE2,8w,,I,words read by the routine that takes this address
+031EE2,031EF8,8w,,I,words read by the routine that takes this address
+031EF8,031F0E,8w,,I,words read by the routine that takes this address
+031F0E,031F24,8w,,I,words read by the routine that takes this address
+031F24,031F3A,8w,,I,words read by the routine that takes this address
+031F3A,031F50,8w,,I,words read by the routine that takes this address
+031F50,031F66,8w,,I,words read by the routine that takes this address
+031F66,031F7C,8w,,I,words read by the routine that takes this address
+031F7C,031F92,8w,,I,words read by the routine that takes this address
+031F92,031FA8,8w,,I,words read by the routine that takes this address
+031FA8,031FBE,8w,,I,words read by the routine that takes this address
+031FBE,031FD4,8w,,I,words read by the routine that takes this address
+031FD4,031FEA,8w,,I,words read by the routine that takes this address
+031FEA,032000,8w,,I,words read by the routine that takes this address
+032266,032274,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+032316,032336,p,,I,"longs read by the routine that takes this address, with addresses"
+032336,03233A,8w,,I,longs read by the routine that takes this address
+03233A,03233E,8w,,I,longs read by the routine that takes this address
+03233E,032342,8w,,I,longs read by the routine that takes this address
+032342,032346,8w,,I,longs read by the routine that takes this address
+032346,03234A,p,,I,"words read by the routine that takes this address, with addresses"
+03234A,03234E,8w,,I,words read by the routine that takes this address
+03234E,032352,8w,,I,words read by the routine that takes this address
+032352,032356,8w,,I,words read by the routine that takes this address
+032708,032726,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+032726,03274E,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+03274E,03275E,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+03275E,032770,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+032770,03277E,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+03288A,0328AA,p,,I,"longs read by the routine that takes this address, with addresses"
+0328AA,0328AE,8w,,I,longs read by the routine that takes this address
+0328AE,0328B2,8w,,I,longs read by the routine that takes this address
+0328B2,0328B6,8w,,I,longs read by the routine that takes this address
+0328B6,0328BA,8w,,I,longs read by the routine that takes this address
+0328BA,0328BE,p,,I,"words read by the routine that takes this address, with addresses"
+0328BE,0328C2,8w,,I,words read by the routine that takes this address
+0328C2,0328C6,8w,,I,words read by the routine that takes this address
+0328C6,0328CA,8w,,I,words read by the routine that takes this address
+032DF4,032E04,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+032E04,032E28,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+032E28,032E36,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+032E36,032E46,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+032E46,032E52,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+032E52,032E64,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+032E64,032E80,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+033322,03333E,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+03333E,033354,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+033354,033366,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+033366,03337C,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+03337C,033392,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+033432,033452,p,,I,"longs read by the routine that takes this address, with addresses"
+033452,033456,4l,,I,longs read by the routine that takes this address
+033456,03345A,4l,,I,longs read by the routine that takes this address
+03345A,03345E,4l,,I,longs read by the routine that takes this address
+03345E,033462,4l,,I,longs read by the routine that takes this address
+033462,033466,4l,,I,longs read by the routine that takes this address
+033466,03346A,4l,,I,longs read by the routine that takes this address
+03346A,03346E,4l,,I,longs read by the routine that takes this address
+03346E,033472,4l,,I,longs read by the routine that takes this address
+0336B4,0336C6,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+0336C6,0336DC,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+0336DC,0336E6,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+0336E6,0336F0,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+0336F0,033716,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+0337A0,0337C0,p,,I,"longs read by the routine that takes this address, with addresses"
+0337C0,0337C4,4l,,I,longs read by the routine that takes this address
+0337C4,0337C8,4l,,I,longs read by the routine that takes this address
+0337C8,0337CC,4l,,I,longs read by the routine that takes this address
+0337CC,0337D0,4l,,I,longs read by the routine that takes this address
+0337D0,0337D4,4l,,I,longs read by the routine that takes this address
+0337D4,0337D8,4l,,I,longs read by the routine that takes this address
+0337D8,0337DC,4l,,I,longs read by the routine that takes this address
+0337DC,0337E0,4l,,I,longs read by the routine that takes this address
+033AA2,033AAA,8w,,I,words read by the routine that takes this address
+033AAA,033AB4,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+033AB4,033AC6,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+033AC6,033AD6,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+033AD6,033AFE,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+033AFE,033B0A,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+033B0A,033B16,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+033B16,033B2C,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+0340E4,034102,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+034102,034116,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+034116,03413E,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+034482,03448C,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+03458C,0345A2,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+0345FE,034616,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+034616,034644,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+034644,034662,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+034662,0346A2,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+034C9C,034CBA,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+034CBA,034CD8,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+0355A8,0355B6,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+0355B6,0355C4,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+0362B0,0362F0,8w,,C,words read by the routine that takes this address
+0362F0,036330,8w,,I,words read by the routine that takes this address
+036330,036370,8w,,I,words read by the routine that takes this address
+036370,036380,8w,,C,words read by the routine that takes this address
+036380,036390,8w,,C,words read by the routine that takes this address
+036390,0363A0,4l,,I,longs read by the routine that takes this address
+0363A0,0363B8,p,,I,"longs read by the routine that takes this address, with addresses"
+0363B8,0363C8,16b,,I,bytes read by the routine that takes this address
+0363C8,0363CE,8w,,I,words read by the routine that takes this address
+0363CE,0363EE,4l,,I,longs read by the routine that takes this address
+0363EE,036456,8w,,I,words read by the routine that takes this address
+036456,036526,p,,I,"longs read by the routine that takes this address, with addresses"
+036526,0365F6,p,,I,"longs read by the routine that takes this address, with addresses"
+0365F6,0365FE,8w,,I,longs read by the routine that takes this address
+0365FE,036606,8w,,I,longs read by the routine that takes this address
+036606,03660E,8w,,I,longs read by the routine that takes this address
+03660E,036616,8w,,I,longs read by the routine that takes this address
+036616,03661E,8w,,I,longs read by the routine that takes this address
+03661E,036626,8w,,I,longs read by the routine that takes this address
+036626,03662D,3w b,,I,longs read by the routine that takes this address
+03662D,036634,b 3w,,I,longs read by the routine that takes this address
+036634,03663B,3w b,,I,longs read by the routine that takes this address
+03663B,036642,b 3w,,I,longs read by the routine that takes this address
+036642,036649,3w b,,I,longs read by the routine that takes this address
+036649,036650,b 3w,,I,longs read by the routine that takes this address
+036650,036656,8w,,I,longs read by the routine that takes this address
+036656,03665C,8w,,I,longs read by the routine that takes this address
+03665C,036662,8w,,I,longs read by the routine that takes this address
+036662,036668,8w,,I,longs read by the routine that takes this address
+036668,03666D,2w b,,I,longs read by the routine that takes this address
+03666D,036672,b 2w,,I,longs read by the routine that takes this address
+036672,036677,2w b,,I,longs read by the routine that takes this address
+036677,03667C,b 2w,,I,longs read by the routine that takes this address
+03667C,036681,2w b,,I,longs read by the routine that takes this address
+036681,036686,b 2w,,I,longs read by the routine that takes this address
+036686,03668B,2w b,,I,longs read by the routine that takes this address
+03668B,036690,b 2w,,I,longs read by the routine that takes this address
+036690,036695,2w b,,I,longs read by the routine that takes this address
+036695,03669A,b 2w,,I,longs read by the routine that takes this address
+03669A,03669F,2w b,,I,longs read by the routine that takes this address
+03669F,0366A4,b 2w,,I,longs read by the routine that takes this address
+0366A4,0366A9,2w b,,I,longs read by the routine that takes this address
+0366A9,0366AE,b 2w,,I,longs read by the routine that takes this address
+0366AE,0366B3,2w b,,I,longs read by the routine that takes this address
+0366B3,0366B8,b 2w,,I,longs read by the routine that takes this address
+0366B8,0366BD,2w b,,I,longs read by the routine that takes this address
+0366BD,0366C2,b 2w,,I,longs read by the routine that takes this address
+0366C2,0366C7,2w b,,I,longs read by the routine that takes this address
+0366C7,0366CC,b 2w,,I,longs read by the routine that takes this address
+0366CC,0366D1,2w b,,I,longs read by the routine that takes this address
+0366D1,0366D6,b 2w,,I,longs read by the routine that takes this address
+0366D6,0366DB,2w b,,I,longs read by the routine that takes this address
+0366DB,0366E0,b 2w,,I,longs read by the routine that takes this address
+0366E0,0366E5,2w b,,I,longs read by the routine that takes this address
+0366E5,0366EA,b 2w,,I,longs read by the routine that takes this address
+0366EA,0366EF,2w b,,I,longs read by the routine that takes this address
+0366EF,0366F4,b 2w,,I,longs read by the routine that takes this address
+0366F4,0366F9,2w b,,I,longs read by the routine that takes this address
+0366F9,0366FE,b 2w,,I,longs read by the routine that takes this address
+0366FE,036707,4w b,,I,longs read by the routine that takes this address
+036707,036728,b 16w,,I,longs read by the routine that takes this address
+0367B0,0367BE,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+0367BE,0367CC,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+0367F8,036806,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+036806,036814,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+036952,036966,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+036966,03697A,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+036B78,036B86,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+036B86,036B94,8w,,I,"animation: first picture, frames for each step (bit 15: turned by the steps), steps, $8000 + step to go back to or $FFFF"
+036BD0,036BD8,4l,,I,longs read by the routine that takes this address
+036BF4,036C0A,5p w,,I,"map: four tables of words (columns of blocks), table of blocks, colour bank"
+036C0A,036C2A,8w,,I,map: blocks by column
+036C2A,036C4A,8w,,I,map: blocks by column
+036C4A,036C6A,8w,,I,map: blocks by column
+036C6A,036C8A,8w,,I,map: blocks by column
+036C8A,036C8C,w,,I,end of the table
+036C8C,036CC8,p,1@0,C,object routine by number (the numbers of the stage lists)
+036CC8,036CCC,q,,I,object routine with a tag in the top byte
+036CCC,03700C,p,1@10,C,object routine by number (the numbers of the stage lists)
+03700C,037010,q,,I,object routine with a tag in the top byte
+037010,0370C4,p,1@E1,C,object routine by number (the numbers of the stage lists)
+0370C4,0370C8,q,,I,object routine with a tag in the top byte
+0370C8,0370CC,q,,I,object routine with a tag in the top byte
+0370CC,0370D8,p,1@110,C,object routine by number (the numbers of the stage lists)
+0370D8,0370DC,q,,I,object routine with a tag in the top byte
+0370DC,03714C,p,1@114,C,object routine by number (the numbers of the stage lists)
+03714C,037150,q,,I,object routine with a tag in the top byte
+037150,037154,q,,I,object routine with a tag in the top byte
+037154,037158,q,,I,object routine with a tag in the top byte
+037158,03715C,q,,I,object routine with a tag in the top byte
+03715C,03718C,p,1@134,C,object routine by number (the numbers of the stage lists)
+03718C,037190,q,,I,object routine with a tag in the top byte
+037190,037194,q,,I,object routine with a tag in the top byte
+037194,037198,q,,I,object routine with a tag in the top byte
+037198,03719C,q,,I,object routine with a tag in the top byte
+03719C,03748C,p,1@144,C,object routine by number (the numbers of the stage lists)
+0374A8,0375A8,4p,1,C,"stage: number of objects by section, lists by section, scroll routines, object table"
+0375A8,0375BA,18t,,C,label left by the developers
+0375BA,0375FE,pointers,,C,"groups of animations by object kind, or 0"
+0375FE,03F5FE,p,1,C,"object picture by number (field $08): columns, rows, then the tiles"
+03F5FE,0475FE,p,1,C,collision boxes by picture number (field $08)
+048000,0494C6,16b,,C,"player animations: steps of a few bytes (time, picture, sound or shot codes), $FF end"
+0494C6,049AC6,3w,1,?,"by object kind: strength, zero, a small number not explained"
+049AC6,049B0E,16b,,C,stage 1: number of objects of each section
+049B0E,049C2E,p,1,C,stage 1: object list of each section
+049C2E,049D0A,8w,,C,"stage 1: objects to place: $8000 + object number, then its places (height and distance, one byte each)"
+049D0A,049D8A,16b,,C,stage 2: number of objects of each section
+049D8A,049F8A,p,1,C,stage 2: object list of each section
+049F8A,04A156,8w,,C,"stage 2: objects to place: $8000 + object number, then its places (height and distance, one byte each)"
+04A156,04A186,16b,,C,stage 3: number of objects of each section
+04A186,04A242,p,1,C,stage 3: object list of each section
+04A242,04A3D4,8w,,C,"stage 3: objects to place: $8000 + object number, then its places (height and distance, one byte each)"
+04A3D4,04A444,16b,,C,stage 4: number of objects of each section
+04A444,04A600,p,1,C,stage 4: object list of each section
+04A600,04A9E0,8w,,C,"stage 4: objects to place: $8000 + object number, then its places (height and distance, one byte each)"
+04A9E0,04AA38,16b,,C,stage 5: number of objects of each section
+04AA38,04AB98,p,1,C,stage 5: object list of each section
+04AB98,04AEE6,8w,,C,"stage 5: objects to place: $8000 + object number, then its places (height and distance, one byte each)"
+04AEE6,04AF36,16b,,C,stage 6: number of objects of each section
+04AF36,04B072,p,1,C,stage 6: object list of each section
+04B072,04B26A,8w,,C,"stage 6: objects to place: $8000 + object number, then its places (height and distance, one byte each)"
+04B26A,04B2B2,16b,,C,stage 7: number of objects of each section
+04B2B2,04B3D2,p,1,C,stage 7: object list of each section
+04B3D2,04B5FE,8w,,C,"stage 7: objects to place: $8000 + object number, then its places (height and distance, one byte each)"
+04B5FE,04B60E,16b,,C,stage 8: number of objects of each section
+04B60E,04B64E,p,1,C,stage 8: object list of each section
+04B64E,04B66E,8w,,C,"stage 8: objects to place: $8000 + object number, then its places (height and distance, one byte each)"
+04B66E,04B67E,16b,,C,stage 9: number of objects of each section
+04B67E,04B6BE,p,1,C,stage 9: object list of each section
+04B6BE,04B6D2,8w,,C,"stage 9: objects to place: $8000 + object number, then its places (height and distance, one byte each)"
+04B6D2,04B6E2,16b,,C,stage 10: number of objects of each section
+04B6E2,04B722,p,1,C,stage 10: object list of each section
+04B722,04B726,8w,,C,"stage 10: objects to place: $8000 + object number, then its places (height and distance, one byte each)"
+04B726,04B736,16b,,C,stage 11: number of objects of each section
+04B736,04B776,p,1,C,stage 11: object list of each section
+04B776,04B77A,8w,,C,"stage 11: objects to place: $8000 + object number, then its places (height and distance, one byte each)"
+04B77A,04B78A,16b,,C,stage 12: number of objects of each section
+04B78A,04B7CA,p,1,C,stage 12: object list of each section
+04B7CA,04B7CE,8w,,C,"stage 12: objects to place: $8000 + object number, then its places (height and distance, one byte each)"
+04B7CE,04B7DE,16b,,C,stage 13: number of objects of each section
+04B7DE,04B81E,p,1,C,stage 13: object list of each section
+04B81E,04B82E,8w,,C,"stage 13: objects to place: $8000 + object number, then its places (height and distance, one byte each)"
+04B82E,04B83E,16b,,C,stage 14: number of objects of each section
+04B83E,04B87E,p,1,C,stage 14: object list of each section
+04B87E,04B882,8w,,C,"stage 14: objects to place: $8000 + object number, then its places (height and distance, one byte each)"
+04B882,04B892,16b,,C,stage 15: number of objects of each section
+04B892,04B8D2,p,1,C,stage 15: object list of each section
+04B8D2,04B8D6,8w,,C,"stage 15: objects to place: $8000 + object number, then its places (height and distance, one byte each)"
+04B8D6,04B8E6,16b,,C,stage 16: number of objects of each section
+04B8E6,04B926,p,1,C,stage 16: object list of each section
+04B926,04B92A,8w,,C,"stage 16: objects to place: $8000 + object number, then its places (height and distance, one byte each)"
+04B92A,04B93C,17t b,,C,label left by the developers
+04B93C,04B944,w q 2b,1,C,"animation of an object: first picture, turning mode in the top byte of the address of its steps, frames for each step, last step"
+04B944,04B94A,16b,,C,"animation of an object: pictures to add, step by step"
+04B94A,04B96A,w q 2b,1,C,"animation of an object: first picture, turning mode in the top byte of the address of its steps, frames for each step, last step"
+04B96A,04B978,16b,,C,"animation of an object: pictures to add, step by step"
+04B978,04B980,w q 2b,1,C,"animation of an object: first picture, turning mode in the top byte of the address of its steps, frames for each step, last step"
+04B980,04B990,16b,,C,"animation of an object: pictures to add, step by step"
+04B990,04B9A0,w q 2b,1,C,"animation of an object: first picture, turning mode in the top byte of the address of its steps, frames for each step, last step"
+04B9A0,04B9B0,16b,,C,"animation of an object: pictures to add, step by step"
+04B9B0,04B9B8,w q 2b,1,C,"animation of an object: first picture, turning mode in the top byte of the address of its steps, frames for each step, last step"
+04B9B8,04B9C8,16b,,C,"animation of an object: pictures to add, step by step"
+04B9C8,04BA08,w q 2b,1,C,"animation of an object: first picture, turning mode in the top byte of the address of its steps, frames for each step, last step"
+04BA08,04BA18,16b,,C,"animation of an object: pictures to add, step by step"
+04BA18,04BA28,w q 2b,1,C,"animation of an object: first picture, turning mode in the top byte of the address of its steps, frames for each step, last step"
+04BA28,04BA2C,16b,,C,"animation of an object: pictures to add, step by step"
+04BA2C,04BA4C,w q 2b,1,C,"animation of an object: first picture, turning mode in the top byte of the address of its steps, frames for each step, last step"
+04BA4C,04BA6C,16b,,C,"animation of an object: pictures to add, step by step"
+04BA6C,04BA8C,w q 2b,1,C,"animation of an object: first picture, turning mode in the top byte of the address of its steps, frames for each step, last step"
+04BA8C,04BAA0,16b,,C,"animation of an object: pictures to add, step by step"
+04BAA0,04BAA8,w q 2b,1,C,"animation of an object: first picture, turning mode in the top byte of the address of its steps, frames for each step, last step"
+04BAA8,04BAAE,16b,,C,"animation of an object: pictures to add, step by step"
+04BAAE,04BACE,w q 2b,1,C,"animation of an object: first picture, turning mode in the top byte of the address of its steps, frames for each step, last step"
+04BACE,04BAE2,16b,,C,"animation of an object: pictures to add, step by step"
+04BAE2,0553CA,16b,,C,"object pictures: columns, rows, then one entry per tile"
+0553CA,056AEC,4w,,I,"collision box: distances above, height, left, width; then further boxes or push values"
+057000,05C060,p,,C,map block: address of its tiles
+05C060,07F6A2,16b,,C,"map blocks: how the 4 x 4 tiles are packed, then tile numbers and palettes"
+07F6A2,07F6C2,p,,C,map block: address of its tiles
+07F6C2,07FE42,16b,,C,"map blocks: how the tiles are packed, then tile numbers and palettes"

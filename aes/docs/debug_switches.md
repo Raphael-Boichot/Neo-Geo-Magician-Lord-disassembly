@@ -15,6 +15,8 @@ the other rows are read in the code, which is identical to that of the MVS progr
 | Debug menu, its table | `$012FE6`, `$0131E4` | `$012CAE`, `$012EAC` |
 | Start code of the development board | `$0073A2`, `$00AC88` | same |
 | Routines that turn debug flags on and off | `$0132BC` | `$012F84` |
+| Monitor of the development board, memory test | `$000480`, `$000200` | same |
+| Faded palettes; pictures of text tiles | `$01693C`; `$016B26`, `$0276A4` | `$016604`; `$0167EE`, `$0274D6` |
 | Object moved with the pad of player 2 | `$02AFEC` | `$02AE1C` |
 
 ## Objects that no stage uses

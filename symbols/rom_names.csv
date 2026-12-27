@@ -13,7 +13,7 @@ addr,name,tag,note
 00744A,Timer_Handler,W,level 2 interrupt: timer
 007454,Spurious_Handler,I,level 3 interrupt: acknowledges it
 00745E,Palette_Load,I,"copies d2 palettes, from number d0 of the ROM table to palette d1, after a vertical blank"
-0074A0,Pad1_Read,I,"reads pad 1 (d0 held, d1 pressed, d2 repeat) or plays or records a demo, see Demo_PadMode"
+0074A0,Pad1_Read,I,"reads pad 1 (d0 held, d1 pressed, d2 repeat) or plays or records a demo, see bDemoPadMode"
 007536,Pad2_Read,I,"pad 2, as Pad1_Read"
 0075E2,Pad_Edges,I,works out pressed and repeat from the held buttons
 00761C,Demo_StartPads,I,puts both demo pads at their start
@@ -22,27 +22,27 @@ addr,name,tag,note
 0076A6,Vram_Fill,I,writes d1 to d0 + 1 words of video RAM from address a0
 00773E,Palette_FadeOut,?,"fade of all the palettes, jumps to $0148F4"
 007744,Text_ByteToHex,I,"byte d0 to two hexadecimal digits, in d1 and d0"
-00776E,Fix_Clear,I,fills the visible fix layer with blank tile $520
-007796,Fix_PrintInline,I,"prints the text that follows the call: position, characters, $FF ends, $FC position and $FE palette codes"
-00780A,Fix_PrintDown,I,"prints d2 + 1 characters of a0 downwards, at d0, with palette and bank d1"
-00780E,Fix_PrintRight,I,"prints d2 + 1 characters of a0 to the right, at d0, with palette and bank d1"
-00782C,Objects_DrawList2,I,draws the objects of the second list as sprites
-007832,Objects_Draw,I,draws the objects of the first list as sprites
+00776E,Text_Clear,I,fills the visible fix layer with blank tile $520
+007796,Text_PrintInline,I,"prints the text that follows the call: position, characters, $FF ends, $FC position and $FE palette codes"
+00780A,Text_PrintDown,I,"prints d2 + 1 characters of a0 downwards, at d0, with palette and bank d1"
+00780E,Text_PrintRight,I,"prints d2 + 1 characters of a0 to the right, at d0, with palette and bank d1"
+00782C,Obj_DrawList2,I,draws the objects of the second list as sprites
+007832,Obj_DrawAll,I,draws the objects of the first list as sprites
 007990,Sprite_FlipX,I,"horizontal edges of an object, by the flip bits of its byte $21"
 0079EE,Sprite_FlipY,I,"vertical edges of an object, by the flip bits of its byte $21"
 0084D0,Sprite_FillTiles,I,writes the tiles of a scaled strip in the video RAM
-009294,Objects_SortList2,I,sorts the second list by priority
-00929A,Objects_Sort,I,sorts the first list by priority
-009318,Objects_RunList2,I,calls the routine of each object of the second list
-00931E,Objects_Run,I,"calls the routine of each active object of the first list, a5 = object"
-009350,Objects_FreeList2,I,frees every object of the second list
-009356,Objects_Free,I,frees every object of the first list and hides its sprites
-009376,Object_CreateInline,I,"finds a free object in the range that follows the call and fills it from the data there; a1 = object, not zero if none"
-0093DA,Sprites_Hide,I,height 0 for sprites d0 to d1
-009400,Objects_SetList2,I,sets the range of objects and sprites of the second list
-009406,Objects_SetList,I,sets the range of objects and sprites of the first list
-00943A,Object_Move,I,"adds the speeds to the position, then the accelerations to the speeds"
-00948A,Object_FindHit,I,"looks for an object of the list a0, d0 + 1 entries, that touches the object a5"
+009294,Obj_SortList2,I,sorts the second list by priority
+00929A,Obj_SortAll,I,sorts the first list by priority
+009318,Obj_RunList2,I,calls the routine of each object of the second list
+00931E,Obj_RunAll,I,"calls the routine of each active object of the first list, a5 = object"
+009350,Obj_FreeList2,I,frees every object of the second list
+009356,Obj_FreeAll,I,frees every object of the first list and hides its sprites
+009376,Obj_CreateInline,I,"finds a free object in the range that follows the call and fills it from the data there; a1 = object, not zero if none"
+0093DA,Sprite_HideRange,I,height 0 for sprites d0 to d1
+009400,Obj_SetList2,I,sets the range of objects and sprites of the second list
+009406,Obj_SetList,I,sets the range of objects and sprites of the first list
+00943A,Obj_Move,I,"adds the speeds to the position, then the accelerations to the speeds"
+00948A,Obj_FindHit,I,"looks for an object of the list a0, d0 + 1 entries, that touches the object a5"
 0099A6,Sound_Queue,I,"puts code d0 in the sound queue, once in a frame"
 0099E2,Sound_SendNext,I,sends the next code of the queue to the Z80
 009A9A,Plane2_Hide,I,hides the sprites of plane 2
@@ -63,14 +63,14 @@ addr,name,tag,note
 00AC88,Dev_HardCheck,I,"HARD CHECK of the development board: PROG, WORK, VRAM, PALETTE, pads, DIP switches, sound codes"
 00B116,VBlank_Wait,I,"waits for one vertical blank, calls SYSTEM_IO and sends the next sound code"
 00B118,VBlank_WaitFrames,I,"waits d0 + 1 vertical blanks, as VBlank_Wait"
-00B1D0,MemCard_AskSave,I,asks if the game is to be kept on the memory card
-00B22E,MemCard_AskLoad,I,looks for a saved game on the memory card and offers the stage
+00B1D0,Card_AskSave,I,asks if the game is to be kept on the memory card
+00B22E,Card_AskLoad,I,looks for a saved game on the memory card and offers the stage
 00BA04,Flag_Set,I,sets bit d0 of the flags at $100F00
 00BA1C,Flag_Test,I,tests bit d0 of the flags at $100F00
 00BA34,Flag_Clear,I,clears bit d0 of the flags at $100F00
-00BA64,Object_Create,I,"finds a free object from $104A00, 40 places; a1 = object, not zero if none"
-00BA90,Object_CreateFront,I,"same from $105E00, 21 places"
-00BAEC,Object_Free,I,"frees the object a5, first routine of every new object"
+00BA64,Obj_Create,I,"finds a free object from $104A00, 40 places; a1 = object, not zero if none"
+00BA90,Obj_CreateFront,I,"same from $105E00, 21 places"
+00BAEC,Obj_Free,I,"frees the object a5, first routine of every new object"
 00BAF2,Request_Init,I,"USER request 0: clears the RAM, reads the calendar"
 00BB22,Request_Demo,I,"USER request 2: eyecatcher screens, demo play and ranking in a loop of the system ROM"
 00BB4E,Request_Title,I,USER request 3: title screen until a player starts
@@ -81,36 +81,36 @@ addr,name,tag,note
 00BE1A,Demo_Title,I,title screen of the demo
 00BE30,Demo_Ranking,I,ranking screen of the demo
 00BE52,Game_Play,I,"a game from its start to its end, then back to the system ROM"
-00BE9A,Game_RunStates,I,main loop: calls the routine of Game_State until the state is 8
-00BF06,State_Quit,I,state 6: goes to state 8
+00BE9A,Game_RunStates,I,main loop: calls the routine of bGameState until the state is 8
+00BF06,Game_StateQuit,I,state 6: goes to state 8
 00BF0E,Bios_SetPlayerMod,I,writes d0 in BIOS_PLAYER_MOD of the current player
-00BF3A,State_FormChoice,I,"state 11, before the last battle: the player chooses a form"
-00BF52,State_Continue,I,"state 4: a player has no life left, continue or game over"
-00BFDA,State_GameOver,I,"state 5: memory card question, then as state 10"
-00BFE0,State_NameEntry,I,"state 10: name entry, then the other player or the end"
-00C03E,State_Ending,I,state 7: ending
-00C054,State_HowToPlay,I,"state 9: stage choice and HOW TO PLAY, once for each player"
+00BF3A,Game_StateFormChoice,I,"state 11, before the last battle: the player chooses a form"
+00BF52,Game_StateContinue,I,"state 4: a player has no life left, continue or game over"
+00BFDA,Game_StateGameOver,I,"state 5: memory card question, then as state 10"
+00BFE0,Game_StateNameEntry,I,"state 10: name entry, then the other player or the end"
+00C03E,Game_StateEnding,I,state 7: ending
+00C054,Game_StateHowToPlay,I,"state 9: stage choice and HOW TO PLAY, once for each player"
 00C0DA,HowToPlay_Play,I,"HOW TO PLAY demonstration, a button skips it"
-00C25E,Players_Reset,I,new game for both players
+00C25E,Player_ResetAll,I,new game for both players
 00C288,Player1_Reset,I,new game for player 1
 00C2B8,Player2_Reset,I,new game for player 2
-00C2E8,State_NewGame,I,state 3: clears both players
-00C2FA,State_StartSection,I,state 0: prepares the stage and the player
-00C51C,State_StageClear,I,state 2: STAGE CLEAR! and next stage
+00C2E8,Game_StateNewGame,I,state 3: clears both players
+00C2FA,Game_StateStartSection,I,state 0: prepares the stage and the player
+00C51C,Game_StateStageClear,I,state 2: STAGE CLEAR! and next stage
 00C5DE,Game_Frame,I,"one frame: vertical blank, planes, sprites, pads, objects"
-00C690,Pads_Read,I,reads both pads and counts the frames button B is held
-00C702,State_Play,I,"state 1: one frame of play, then pause and death tests"
+00C690,Pad_ReadAll,I,reads both pads and counts the frames button B is held
+00C702,Game_StatePlay,I,"state 1: one frame of play, then pause and death tests"
 00C7F8,Player_GetState,I,a4 = saved state of the current player ($101300 or $101380)
 00C80A,Player_Swap,I,gives the game to the other player
-00C820,Stage_SetTimer,I,starts Stage_Timer for the stage
+00C820,Stage_SetTimer,I,starts lStageTimer for the stage
 00C886,Game_PauseOn,C,"stops the picture and the sound, prints PAUSE"
 00C8BC,Game_PauseOff,C,ends the pause
 00C900,Game_InitRAM,I,"clears the RAM but keeps the ranking, then copies the soft DIPs"
 00C9C0,RAM_Clear,I,clears the work RAM and starts the variables
-00CA54,Section_SaveObjects,I,keeps the objects of the section for the current player
-00CAD2,Section_RestoreObjects,I,puts the kept objects back
-00CB4A,Section_ClearObjects,I,empties the object lists of the section
-00CB66,Section_ClearSaved,I,empties the kept objects of the current player
+00CA54,Stage_SaveObjects,I,keeps the objects of the section for the current player
+00CAD2,Stage_RestoreObjects,I,puts the kept objects back
+00CB4A,Stage_ClearObjects,I,empties the object lists of the section
+00CB66,Stage_ClearSaved,I,empties the kept objects of the current player
 00CC36,Debug_LoadMeter,C,debug byte $DB only: draws tile d0 at the left side during the frame; probably a processor load meter (forced)
 00CC66,Stage_PrintIntro,I,prints the player's number and the name of the stage
 00D100,Stage_SetAnimSpeed,I,writes the automatic animation speed of the stage
@@ -133,15 +133,15 @@ addr,name,tag,note
 00E1B4,Player_DeathEffect,I,sound and pieces when the player dies
 00E34C,Player_FillHealth,I,"health of the normal form, by the difficulty"
 012FE6,Debug_Menu,C,opened with P1 C when the debug byte is $DB (forced); its items work only with STATPRINT on
-0132BC,Debug_Flag391C_On,I,item of an earlier debug menu; nothing calls it
-0132C4,Debug_Flag391C_Off,I,item of an earlier debug menu; nothing calls it
-0132CA,Debug_TestChar_On,I,item of an earlier debug menu; nothing calls it
-0132D2,Debug_TestChar_Off,I,item of an earlier debug menu; nothing calls it
-0132D8,Debug_Flag391D_On,I,item of an earlier debug menu; nothing calls it
-0132E0,Debug_Flag391D_Off,I,item of an earlier debug menu; nothing calls it
-0132EE,Debug_Flag391E_On,I,item of an earlier debug menu; nothing calls it
-0132F6,Debug_Flag391E_Off,I,item of an earlier debug menu; nothing calls it
-013304,Debug_UnderCheck_Toggle,I,item of an earlier debug menu; nothing calls it
+0132BC,Debug_Flag391COn,I,item of an earlier debug menu; nothing calls it
+0132C4,Debug_Flag391COff,I,item of an earlier debug menu; nothing calls it
+0132CA,Debug_TestCharOn,I,item of an earlier debug menu; nothing calls it
+0132D2,Debug_TestCharOff,I,item of an earlier debug menu; nothing calls it
+0132D8,Debug_Flag391DOn,I,item of an earlier debug menu; nothing calls it
+0132E0,Debug_Flag391DOff,I,item of an earlier debug menu; nothing calls it
+0132EE,Debug_Flag391EOn,I,item of an earlier debug menu; nothing calls it
+0132F6,Debug_Flag391EOff,I,item of an earlier debug menu; nothing calls it
+013304,Debug_UnderCheckToggle,I,item of an earlier debug menu; nothing calls it
 013314,Debug_Muteki,C,MUTEKI: keeps the invincibility timer of the player at $FF (forced)
 01413A,Player_TakeItem,I,"effect of the item touched, by byte $34 of the item: 0 to 2 orbs, 3 power orb, 4 one life, more treasure"
 01421E,Player_TakeOrb,I,"pushes the orb in byte 5 of the player, changes the form by the table $014B6A and fills the health"
@@ -152,14 +152,14 @@ addr,name,tag,note
 01435C,Item_PowerOrb,C,seen in MAME (forced)
 0143AE,Item_ExtraLife,C,1UP; only a chest that is placed in no stage holds it (forced)
 01442C,Player_Transform,I,effect of the change of form
-015B2C,Fix_PrintHex,I,prints d2 + 1 bytes of a0 in hexadecimal
+015B2C,Text_PrintHex,I,prints d2 + 1 bytes of a0 in hexadecimal
 015B78,Debug_OldMenu,I,earlier debug menu whose items are routines; nothing calls it
 016C7E,Player_DrawHealth,I,health gauge
 01AF7A,Stage_LoadPalettes,I,palettes of the stage
 01B098,Stage_SetObjectLists,I,object lists of the stage
 01B0BC,Stage_DrawPlanes,I,maps and first picture of the planes of the stage
 01B438,Boss_End,I,end of a boss: makes the player invincible and creates the object that carries on
-01B8E8,Boss_Update,I,"routine shared by the parts of the bosses: negative when Stage_Timer is over, else counts the hits and takes damage"
+01B8E8,Boss_Update,I,"routine shared by the parts of the bosses: negative when lStageTimer is over, else counts the hits and takes damage"
 01B97E,Boss_Face,C,boss of stage 1 (forced)
 01C4C6,Boss_GiantEye,C,boss of stage 2 (forced)
 01CAAC,Boss_AlienDragon,C,boss of stage 3 (forced)
@@ -168,26 +168,26 @@ addr,name,tag,note
 01E650,Boss_HellSpawn,C,boss of stage 6 (forced)
 01EDC4,Boss_DemonGiant,C,boss of stage 7 (forced)
 01F33C,Boss_AzAtorse,I,last boss
-02022A,Story_Play,C,"whole opening story (book, seal, Gal Agiese, old man); nothing calls it in the MVS program, AES calls its copy after HOW TO PLAY (forced on MVS)"
+02022A,Intro_Play,C,"whole opening story (book, seal, Gal Agiese, old man); nothing calls it in the MVS program, AES calls its copy after HOW TO PLAY (forced on MVS)"
 02261E,Pad_APressed,I,"d0 = 1 when the current player presses A, read from the pad bytes of the system ROM"
 02265E,Screen_Step,I,blanks a menu screen and runs one frame of its objects
-0226B0,Object_CreateMenu,I,creates an object for the menus and clears its variables
-0226F6,Object_Free2,I,frees the object a5
+0226B0,Obj_CreateMenu,I,creates an object for the menus and clears its variables
+0226F6,Obj_Free2,I,frees the object a5
 0270D4,Title_DemoScreen,I,title screen shown by the demo
 0271B6,Title_Screen,I,title screen while a credit waits
 0276EC,Continue_Screen,I,"CONTINUE screen, INSERT COIN or PUSH START"
 028C10,NameEntry_Screen,I,name entry and ranking
 029720,Ranking_Screen,I,ranking
-02AAC4,Coord_SignExtend,I,"d0, d1 positions to signed long words"
-02AC5C,Object_Die,I,"end of an object, by the kind of hit it took"
-02AF28,Scenery_TypeAt,I,"d0 = type of the scenery at the point d0, d1, $FF outside the screen"
+02AAC4,Math_SignExtend,I,"d0, d1 positions to signed long words"
+02AC5C,Obj_Die,I,"end of an object, by the kind of hit it took"
+02AF28,Stage_GetTypeAt,I,"d0 = type of the scenery at the point d0, d1, $FF outside the screen"
 02AFEC,Debug_MoveObjectPad2,I,moves the object with pad 2; nothing calls it
-02B29C,Object_FacePlayer,I,turns the object to the player
+02B29C,Obj_FacePlayer,I,turns the object to the player
 02B2C0,Guardian_End,I,"a guardian is beaten: sound, then the object of routine $031D48"
 02B2F2,Stage_PlayMusic,I,"music of the stage, or the one kept for the section"
-02B370,Fix_PrintLarge,I,"prints one large character, 2 by 2 tiles"
+02B370,Text_PrintLarge,I,"prints one large character, 2 by 2 tiles"
 02B788,Table_ByDifficulty,I,a0 = entry of the table a0 for the difficulty
-02B79A,Stage_AddTimer,I,adds to Stage_Timer the value of soft DIP $10FD90
+02B79A,Stage_AddTimer,I,adds to lStageTimer the value of soft DIP $10FD90
 02B7F6,Enemy_MosquitoPair,I,creates mosquitoes from the sides
 02B822,Enemy_Mosquito,C,flying insect (forced)
 02BA16,Unused_Beast,C,"dark beast with a white back that walks; entry 8 of the object table, placed in no stage (forced)"
@@ -208,24 +208,24 @@ addr,name,tag,note
 02E354,Enemy_LeapDemon2,C,"as Enemy_LeapDemon, other place (forced)"
 02E5CC,Enemy_Skull,C,"comes from the background, shoots and flies away (forced)"
 02E5E4,Enemy_Skull2,C,"as Enemy_Skull, from the other side (forced)"
-02E84A,Object_GetParent,I,a0 = object whose number is in byte $48
-02E860,Object_GetChild,I,a0 = object whose number is in byte $49
-02E876,Object_Link,I,"links the object a1 to its creator a5, bytes $48 and $49"
-02E8E0,Object_OffScreen,I,tells if the object is outside the screen and its margin
-02E90A,Object_TakeDamage,I,takes the damage of the hit in byte $31 from the object
-02E97C,Score_Add,I,"adds d0 to the score, one life more at some scores"
+02E84A,Obj_GetParent,I,a0 = object whose number is in byte $48
+02E860,Obj_GetChild,I,a0 = object whose number is in byte $49
+02E876,Obj_Link,I,"links the object a1 to its creator a5, bytes $48 and $49"
+02E8E0,Obj_OffScreen,I,tells if the object is outside the screen and its margin
+02E90A,Obj_TakeDamage,I,takes the damage of the hit in byte $31 from the object
+02E97C,Player_AddScore,I,"adds d0 to the score, one life more at some scores"
 02EA6C,Player_AddLife,I,"one life more, 9 at most"
-02EA98,Object_AnimateByType,I,"animation step, table found by bytes $30 and $37 of the object"
-02EB32,Object_Animate,I,animation step from the table a0
-02F0CC,Random_Next,I,"next random number, d0"
-02F0EA,Object_ToPlayer,I,"d0, d1 = distance from the object to the player"
-02F4EE,Object_CreateChild,I,"creates an object with routine a0 at the place of a5, same speeds"
+02EA98,Obj_AnimateByType,I,"animation step, table found by bytes $30 and $37 of the object"
+02EB32,Obj_Animate,I,animation step from the table a0
+02F0CC,Math_Random,I,"next random number, d0"
+02F0EA,Obj_ToPlayer,I,"d0, d1 = distance from the object to the player"
+02F4EE,Obj_CreateChild,I,"creates an object with routine a0 at the place of a5, same speeds"
 02F7CA,Enemy_GargoyleKnight,C,"small boss, the scroll stops for it (forced)"
 02FB70,Enemy_Skeleton,C,appears on the ground and runs (forced)
 02FB96,Enemy_Skeleton2,C,"as Enemy_Skeleton, other way of appearing (forced)"
 02FDF2,Enemy_FrogGrowing,C,frog that grows into a frogman (forced)
 02FE00,Enemy_Frog,C,harmless frog (forced)
-030150,Timer_SpawnDeathBringer,I,"creates the Death Bringer when Stage_Timer is over, once"
+030150,Timer_SpawnDeathBringer,I,"creates the Death Bringer when lStageTimer is over, once"
 0303B6,Enemy_DeathBringer,I,the monster that comes when the time is over: body and two parts
 030530,Enemy_AlienSpider,C,the scroll stops for it (forced)
 0307FE,Enemy_ArmorDog,C,seen in MAME (forced)
@@ -254,7 +254,7 @@ addr,name,tag,note
 0348E0,Rematch_SwordKnight,I,stage 8: seventh guardian again
 034976,Final_Start,I,stage 8: starts the last boss
 034A6C,Unused_WheelPath,C,"the same wheel on a path; entries 366 and 367, placed in no stage (forced)"
-034DD0,Object_Elevator,C,elevator of stage 2 (forced)
+034DD0,Obj_Elevator,C,elevator of stage 2 (forced)
 035124,Hazard_CeilingSpike,I,falls when the player is under it
 035240,Hazard_WallSpear2,I,"same, to the other side"
 03524E,Hazard_WallSpear,I,spear on the side of a ladder
@@ -270,4 +270,4 @@ addr,name,tag,note
 036698,Hazard_FirePit2,C,seen in MAME (forced)
 03676A,Unused_Wheel,C,"large wheel that rolls through the screen; entry 282, placed in no stage (forced)"
 0367DA,Unused_Wheel2,C,"the same wheel, other movement; entry 316, placed in no stage (forced)"
-0369FE,Object_BreakableBlock,C,block in the floor of stage 6 (forced)
+0369FE,Obj_BreakableBlock,C,block in the floor of stage 6 (forced)

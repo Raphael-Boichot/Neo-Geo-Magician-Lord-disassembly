@@ -255,7 +255,7 @@ ALL_NAMES = set(ALL_NAMES) | {r['name'] for r in table('m1/names.csv')}     # ro
 TOOL_WORDS = set()
 for t in [p for kind in ('lua', 'sh', 'py') for p in glob.glob(f'{HERE}/*.{kind}')] + [os.path.join(config.REPO, 'Makefile')]:
     TOOL_WORDS |= set(re.findall(r'[A-Za-z][A-Za-z0-9_]+', open(t, encoding='utf-8', errors='replace').read()))
-NOT_SYMBOLS = {'Object_MoveLeft'}      # example of SKILL.md
+NOT_SYMBOLS = {'Object_MoveLeft', 'Subject_WhatItDoes', 'Player_Jump', 'Boss3_Setup', 'Stage_LoadPalette', 'Maxima_Punch'}      # examples of SKILL.md
 cand = re.compile(r'`([A-Z][A-Za-z0-9]*_[A-Za-z0-9_]+)`')
 missing = {}
 for doc in DOCS:

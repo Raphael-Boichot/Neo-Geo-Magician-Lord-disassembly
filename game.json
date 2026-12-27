@@ -50,6 +50,21 @@
   ]
  ],
  "ngh": "0005",
+ "immediates": "fields",
+ "pointer_fields": [
+  "$4",
+  "$28",
+  "$4a",
+  "$68",
+  "$6c",
+  "$70",
+  "$78"
+ ],
+ "speeds": [
+  "2D00",
+  "1680",
+  "3C0"
+ ],
  "state_field": "\\$(4|68)\\(a[0-5]\\)",
  "cover_runs": {
   "forced_stage1": {

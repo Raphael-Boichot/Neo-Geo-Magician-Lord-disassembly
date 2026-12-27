@@ -11,7 +11,7 @@ A name was given to a routine by putting its object number in the first stage in
 
 ## Forms and orbs
 
-Two boxes hold the last two orbs. `Player1_Orbs` holds them (1 red, 2 blue, 3 green) and the table at `$014B6A` gives the form.
+Two boxes hold the last two orbs. `bPlayer1Orbs` holds them (1 red, 2 blue, 3 green) and the table at `$014B6A` gives the form.
 
 | Form | Number | Orbs | ROM (HOW TO PLAY) |
 |---|---|---|---|

@@ -102,3 +102,138 @@ entry 27396 ; nothing calls it: draws two columns in the text layer
 entry 2AE90 ; nothing calls it: prints one character
 entry 2FEEC ; nothing calls it: row of 15 objects
 entry 345A2 ; nothing calls it: tests the ground below an object
+entry 2EC ; nothing calls it: read as code after the end of a routine or of a table
+entry 59A ; nothing calls it: read as code after the end of a routine or of a table
+entry 5E6 ; nothing calls it: read as code after the end of a routine or of a table
+entry 7792 ; nothing calls it: read as code after the end of a routine or of a table
+entry 9ACC ; nothing calls it: read as code after the end of a routine or of a table
+entry A3E0 ; nothing calls it: read as code after the end of a routine or of a table
+entry A48C ; nothing calls it: read as code after the end of a routine or of a table
+entry A4EC ; nothing calls it: read as code after the end of a routine or of a table
+entry AC84 ; nothing calls it: read as code after the end of a routine or of a table
+entry B58C ; nothing calls it: read as code after the end of a routine or of a table
+entry B594 ; nothing calls it: read as code after the end of a routine or of a table
+entry B61C ; nothing calls it: read as code after the end of a routine or of a table
+entry B660 ; nothing calls it: read as code after the end of a routine or of a table
+entry D7C4 ; nothing calls it: read as code after the end of a routine or of a table
+entry D7F4 ; nothing calls it: read as code after the end of a routine or of a table
+entry DA12 ; nothing calls it: read as code after the end of a routine or of a table
+entry DAD6 ; nothing calls it: read as code after the end of a routine or of a table
+entry DE20 ; nothing calls it: read as code after the end of a routine or of a table
+entry DE38 ; nothing calls it: read as code after the end of a routine or of a table
+entry DE64 ; nothing calls it: read as code after the end of a routine or of a table
+entry DE74 ; nothing calls it: read as code after the end of a routine or of a table
+entry EBC4 ; nothing calls it: read as code after the end of a routine or of a table
+entry FA90 ; nothing calls it: read as code after the end of a routine or of a table
+entry FACE ; nothing calls it: read as code after the end of a routine or of a table
+entry 106A0 ; nothing calls it: read as code after the end of a routine or of a table
+entry 10730 ; nothing calls it: read as code after the end of a routine or of a table
+entry 11344 ; nothing calls it: read as code after the end of a routine or of a table
+entry 114BA ; nothing calls it: read as code after the end of a routine or of a table
+entry 11650 ; nothing calls it: read as code after the end of a routine or of a table
+entry 12760 ; nothing calls it: read as code after the end of a routine or of a table
+entry 12CF2 ; nothing calls it: read as code after the end of a routine or of a table
+entry 12FF0 ; nothing calls it: read as code after the end of a routine or of a table
+entry 13286 ; nothing calls it: read as code after the end of a routine or of a table
+entry 142DE ; nothing calls it: read as code after the end of a routine or of a table
+entry 145B0 ; nothing calls it: read as code after the end of a routine or of a table
+entry 1572A ; nothing calls it: read as code after the end of a routine or of a table
+entry 16DD0 ; nothing calls it: read as code after the end of a routine or of a table
+entry 1B73A ; nothing calls it: read as code after the end of a routine or of a table
+entry 1B74C ; nothing calls it: read as code after the end of a routine or of a table
+entry 1B758 ; nothing calls it: read as code after the end of a routine or of a table
+entry 1C26C ; nothing calls it: read as code after the end of a routine or of a table
+entry 1C28A ; nothing calls it: read as code after the end of a routine or of a table
+entry 1C868 ; nothing calls it: read as code after the end of a routine or of a table
+entry 1C886 ; nothing calls it: read as code after the end of a routine or of a table
+entry 1D480 ; nothing calls it: read as code after the end of a routine or of a table
+entry 1D540 ; nothing calls it: read as code after the end of a routine or of a table
+entry 1D54C ; nothing calls it: read as code after the end of a routine or of a table
+entry 1D55E ; nothing calls it: read as code after the end of a routine or of a table
+entry 1D6AE ; nothing calls it: read as code after the end of a routine or of a table
+entry 1DA1C ; nothing calls it: read as code after the end of a routine or of a table
+entry 1DA2E ; nothing calls it: read as code after the end of a routine or of a table
+entry 1DA3A ; nothing calls it: read as code after the end of a routine or of a table
+entry 1E41E ; nothing calls it: read as code after the end of a routine or of a table
+entry 1E430 ; nothing calls it: read as code after the end of a routine or of a table
+entry 1E43C ; nothing calls it: read as code after the end of a routine or of a table
+entry 1EB92 ; nothing calls it: read as code after the end of a routine or of a table
+entry 1EBB0 ; nothing calls it: read as code after the end of a routine or of a table
+entry 1F10A ; nothing calls it: read as code after the end of a routine or of a table
+entry 1F128 ; nothing calls it: read as code after the end of a routine or of a table
+entry 20056 ; nothing calls it: read as code after the end of a routine or of a table
+entry 26F00 ; nothing calls it: read as code after the end of a routine or of a table
+entry 26F02 ; nothing calls it: read as code after the end of a routine or of a table
+entry 26F04 ; nothing calls it: read as code after the end of a routine or of a table
+entry 27694 ; nothing calls it: read as code after the end of a routine or of a table
+entry 2A7BC ; nothing calls it: read as code after the end of a routine or of a table
+entry 2AC92 ; nothing calls it: read as code after the end of a routine or of a table
+entry 2B61E ; nothing calls it: read as code after the end of a routine or of a table
+entry 2BEDE ; nothing calls it: read as code after the end of a routine or of a table
+entry 2D1DC ; nothing calls it: read as code after the end of a routine or of a table
+entry 2DAF2 ; nothing calls it: read as code after the end of a routine or of a table
+entry 2E2AA ; nothing calls it: read as code after the end of a routine or of a table
+entry 2E606 ; nothing calls it: read as code after the end of a routine or of a table
+entry 2E618 ; nothing calls it: read as code after the end of a routine or of a table
+entry 2E62A ; nothing calls it: read as code after the end of a routine or of a table
+entry 2E680 ; nothing calls it: read as code after the end of a routine or of a table
+entry 2EFBA ; nothing calls it: read as code after the end of a routine or of a table
+entry 2FCB6 ; nothing calls it: read as code after the end of a routine or of a table
+entry 302F6 ; nothing calls it: read as code after the end of a routine or of a table
+entry 30F5A ; nothing calls it: read as code after the end of a routine or of a table
+entry 314A8 ; nothing calls it: read as code after the end of a routine or of a table
+entry 32274 ; nothing calls it: read as code after the end of a routine or of a table
+entry 322A8 ; nothing calls it: read as code after the end of a routine or of a table
+entry 322AA ; nothing calls it: read as code after the end of a routine or of a table
+entry 33716 ; nothing calls it: read as code after the end of a routine or of a table
+entry 33D0C ; nothing calls it: read as code after the end of a routine or of a table
+entry 346A2 ; nothing calls it: read as code after the end of a routine or of a table
+entry 34B4E ; nothing calls it: read as code after the end of a routine or of a table
+entry 34B5E ; nothing calls it: read as code after the end of a routine or of a table
+entry 9AD2 ; nothing calls it: read as code after the end of a routine or of a table
+entry A3E6 ; nothing calls it: read as code after the end of a routine or of a table
+entry A492 ; nothing calls it: read as code after the end of a routine or of a table
+entry B178 ; nothing calls it: read as code after the end of a routine or of a table
+entry B666 ; nothing calls it: read as code after the end of a routine or of a table
+entry DE68 ; nothing calls it: read as code after the end of a routine or of a table
+entry 1B740 ; nothing calls it: read as code after the end of a routine or of a table
+entry 1B752 ; nothing calls it: read as code after the end of a routine or of a table
+entry 1C272 ; nothing calls it: read as code after the end of a routine or of a table
+entry 1C86E ; nothing calls it: read as code after the end of a routine or of a table
+entry 1D552 ; nothing calls it: read as code after the end of a routine or of a table
+entry 1DA22 ; nothing calls it: read as code after the end of a routine or of a table
+entry 1DA34 ; nothing calls it: read as code after the end of a routine or of a table
+entry 1E424 ; nothing calls it: read as code after the end of a routine or of a table
+entry 1E436 ; nothing calls it: read as code after the end of a routine or of a table
+entry 1EB98 ; nothing calls it: read as code after the end of a routine or of a table
+entry 1F110 ; nothing calls it: read as code after the end of a routine or of a table
+entry 2FCBE ; nothing calls it: read as code after the end of a routine or of a table
+entry 34B66 ; nothing calls it: read as code after the end of a routine or of a table
+entry DE6C ; nothing calls it: read as code after the end of a routine or of a table
+entry 1C278 ; nothing calls it: read as code after the end of a routine or of a table
+entry 1C874 ; nothing calls it: read as code after the end of a routine or of a table
+entry 1D558 ; nothing calls it: read as code after the end of a routine or of a table
+entry 1EB9E ; nothing calls it: read as code after the end of a routine or of a table
+entry 1F116 ; nothing calls it: read as code after the end of a routine or of a table
+entry 1C27E ; nothing calls it: read as code after the end of a routine or of a table
+entry 1C87A ; nothing calls it: read as code after the end of a routine or of a table
+entry 1EBA4 ; nothing calls it: read as code after the end of a routine or of a table
+entry 1F11C ; nothing calls it: read as code after the end of a routine or of a table
+entry 1C284 ; nothing calls it: read as code after the end of a routine or of a table
+entry 1C880 ; nothing calls it: read as code after the end of a routine or of a table
+entry 1EBAA ; nothing calls it: read as code after the end of a routine or of a table
+entry 1F122 ; nothing calls it: read as code after the end of a routine or of a table
+entry 16604 ; nothing calls it: loads faded palettes from the table at $1000 (reads the pair of addresses at $016670)
+entry 273CA ; nothing calls it: prints a text picture
+data 100 102 ; the mark NEO-GEO of the header: a jump of the developers goes there
+entry 1463E ; nothing calls it: second start of the routine that follows
+entry 167EE ; nothing calls it: prints a text picture, two entries
+entry 1680A ; nothing calls it: second entry of the one before
+entry 274D6 ; nothing calls it: prints a text picture
+number C8F8 ; the size of the work RAM, not a place in the program
+entry 47A ; exception monitor of the developers: end of a message, nothing calls it
+entry 480 ; exception monitor of the developers: start, nothing calls it
+entry 5C4 ; exception monitor of the developers: command by number in the table at $66A
+entry 200 ; exception monitor of the developers: test of a memory block, answers OK, then stops on a division by zero; nothing calls it
+entry E7DE ; nothing calls it: read as code after a table of the player
+entry E7EE ; nothing calls it: a lone rts

@@ -1,1 +1,28 @@
 start,file,description
+000000,header.s,"vectors, cartridge header, exception monitor of the developers"
+000B00,demo_palettes.s,"recorded pads of the demonstration, palettes"
+007000,system.s,"entries called by the system ROM, interrupts, pads, sprites, objects, sound queue"
+009A9A,planes.s,three scrolling planes made of sprites
+00A4EE,debug_colours.s,"colour table and tile editor, hardware check (development tools)"
+00B116,system2.s,"waits, memory card questions, stage lists, flags, object slots"
+00BB02,game.s,"requests of the system ROM, states of the game, pause"
+00CF74,player.s,"player: movement, forms, hits"
+01098A,shots.s,shots of each form
+012CAE,debug_menu.s,debug menu and its items
+013E02,items.s,"orbs, power, extra life, player tables"
+01562E,screen_effects.s,"text effects, gauges, fades"
+0176A8,maps.s,maps of the stages
+01AF24,stage_setup.s,object lists and planes of a stage
+01B21C,bosses.s,bosses of the eight stages
+02005C,story.s,opening story
+026F06,screens.s,"title, continue, name entry, ranking, ending"
+02A7F0,objects.s,common routines of the objects
+02B61E,enemies.s,"enemies of the stages, doors"
+02E63A,objects2.s,"common routines of the objects: parents, damage, score, animation, random numbers"
+02F5AC,enemies2.s,enemies of the later stages
+0314DC,guardians.s,guardians and their second fights
+034A5E,hazards.s,"last fight, elevators, traps, chests, falling items"
+036C8C,stage_lists.s,"object routines by number, stage records"
+0375FE,object_tables.s,picture and collision box of each object number
+048000,object_data.s,"player animations, objects placed in the stages, pictures and boxes"
+056FF0,map_blocks.s,blocks of the maps
