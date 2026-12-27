@@ -3,10 +3,11 @@
 
   mame.py cover [SECONDS]    coverage by breakpoints: the attract mode and bots with several seeds, one and two players, in parallel.
                              Writes coverage/<run>.txt and prints the count. SECONDS of game time per run (default 300).
-  mame.py probe ADDR [FRAME] [run]
-                             hidden switches: sets each bit of the byte ADDR (hex) in its own run from FRAME on (default 2600: the RAM test of the
+  mame.py probe ADDR[=V,V...] [FRAME] [run]
+                             hidden switches: sets each bit of the byte ADDR (hex) in its own run, the other bits kept, from FRAME on (default 2600: the RAM test of the
                              system ROM must be over), takes the same pictures as a run without it, and writes build/probe/<ADDR>.png
                              (one row per bit) with the share of changed pixels. `run`: attract or play (default both).
+                             ADDR=FF,01 tries these whole values (hex) instead of the bits, for a program that compares the byte.
 
 Needs MAME (variable MAME) and MAME_ROMS (default mame/roms) with neogeo.zip and the game set. JOBS: runs at a time (default: CPU cores).
 A picture that changes is a lead, not a proof: a bot run can diverge by timing alone. The row "again" is a second run without any bit:
@@ -70,7 +71,8 @@ def cover(seconds):
     open('build/covlist.txt', 'w').write('\n'.join(f'{a:X}' for a in sorted(starts | more)))
     base = {'COVLIST': os.path.abspath('build/covlist.txt'), 'BASE': os.path.join(HERE, 'mame_run.lua'), 'LAST': str(seconds * 60), 'STEP': '100000000'}
     runs = {'attract': {}, **{f'bot{s}': {'BOT': '1', 'SEED': str(s)} for s in (1, 2, 3)},
-            **{f'bot{s}_2p': {'BOT': '1', 'SEED': str(s), 'P2': '1'} for s in (4, 5)}}
+            **{f'bot{s}_2p': {'BOT': '1', 'SEED': str(s), 'P2': '1'} for s in (4, 5)},
+            **config.C['cover_runs']}
 
     def one(name):
         out = os.path.abspath(f'build/cov_{name}.txt')
@@ -90,20 +92,20 @@ def cover(seconds):
     print(f'{len(ran & starts)} of {len(starts)} traced instructions ran; {len(ran - starts)} outside the trace (make missed)')
 
 
-def probe(addr, frame, modes):
+def probe(addr, frame, modes, values=()):
     from PIL import Image, ImageChops, ImageDraw
     shots = [frame + n for n in (60, 300, 900, 1800)]
     out = f'build/probe/{addr:06X}'
     shutil.rmtree(out, ignore_errors=True)
-    jobs = {(m, b): None for m in modes for b in ['none', 'again'] + list(range(8))}
+    jobs = {(m, b): None for m in modes for b in ['none', 'again'] + (list(range(8)) if not values else [f'={v:02X}' for v in values])}
 
     def one(job):
         mode, bit = job
         env = {'SHOTS': ','.join(map(str, shots)), 'LAST': str(shots[-1] + 5)}
         if mode == 'play':
             env['BOT'] = '1'
-        if isinstance(bit, int):
-            env.update(POKES=f'{addr:X}={1 << bit:X}', POKES_AT=str(frame))
+        if bit not in ('none', 'again'):
+            env.update(POKES=f'{addr:X}|{1 << bit:X}' if isinstance(bit, int) else f'{addr:X}{bit}', POKES_AT=str(frame))
         return run('mame_run.lua', env, os.path.abspath(f'{out}/{mode}_{bit}'))
     with cf.ThreadPoolExecutor(JOBS) as ex:
         errors = dict(zip(jobs, ex.map(one, jobs)))
@@ -140,7 +142,8 @@ def main():
     elif a[:1] == ['probe'] and len(a) > 1:
         modes = [m for m in a[2:] if m in ('attract', 'play')] or ['attract', 'play']
         frame = next((int(x) for x in a[2:] if x.isdigit()), 2600)
-        probe(int(a[1], 16), frame, modes)
+        where, _, values = a[1].partition('=')
+        probe(int(where, 16), frame, modes, [int(v, 16) for v in values.split(',') if v])
     else:
         sys.exit(__doc__)
 

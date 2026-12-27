@@ -117,6 +117,7 @@
 	.equ	ram_100BA6,0x100BA6
 	.equ	ram_100BA8,0x100BA8
 	.equ	ram_100BA9,0x100BA9
+	.equ	ram_100BAA,0x100BAA
 	.equ	ram_100BAE,0x100BAE
 	.equ	ram_100BAF,0x100BAF
 	.equ	ram_100BB0,0x100BB0
@@ -225,7 +226,11 @@
 	.equ	ram_102000,0x102000
 	.equ	ram_103000,0x103000
 	.equ	ram_103100,0x103100
+	.equ	ram_103200,0x103200
+	.equ	ram_103201,0x103201
+	.equ	ram_103204,0x103204
 	.equ	ram_103228,0x103228
+	.equ	ram_103229,0x103229
 	.equ	ram_10322A,0x10322A
 	.equ	ram_10322E,0x10322E
 	.equ	ram_103800,0x103800
@@ -313,6 +318,7 @@
 	.equ	ram_1039A0,0x1039A0
 	.equ	ram_1039A1,0x1039A1
 	.equ	ram_1039A4,0x1039A4
+	.equ	ram_1039A7,0x1039A7
 	.equ	ram_1039FC,0x1039FC
 	.equ	ram_103B00,0x103B00
 	.equ	ram_103B0A,0x103B0A
@@ -322,8 +328,12 @@
 	.equ	ram_104002,0x104002
 	.equ	ram_104004,0x104004
 	.equ	ram_104008,0x104008
+	.equ	ram_10400C,0x10400C
 	.equ	ram_104021,0x104021
 	.equ	ram_104028,0x104028
+	.equ	ram_104070,0x104070
+	.equ	ram_104074,0x104074
+	.equ	ram_104076,0x104076
 	.equ	ram_104080,0x104080
 	.equ	ram_104100,0x104100
 	.equ	ram_104102,0x104102

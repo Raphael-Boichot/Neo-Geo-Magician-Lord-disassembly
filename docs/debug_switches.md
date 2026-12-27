@@ -43,3 +43,6 @@ The Japanese names are in half-width kana.
 
 - `$0073A2` and `$00AC88`: start code of the development board with a hardware test (PROG, WORK, VRAM, PALETTE, pads, DIP switches, sound codes:
   HARD CHECK). Read in the code (I). Forced once from inside the game, it gave garbage and a watchdog reset, so the screen was not seen.
+- `$0132BC` to `$013304`: small routines that turn debug flags on and off (`$10391C` to `$10391F`, `$103930`), left from an earlier menu whose items
+  were routines (`$015B78`). Read in the code (I).
+- `$02AFEC`: moves an object with the pad of player 2. Nothing calls it (I).

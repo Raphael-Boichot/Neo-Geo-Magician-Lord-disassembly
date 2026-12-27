@@ -1,10 +1,94 @@
 ; tracer hints, one per line: KIND ADDR ; reason
-; entry, data (never code), number / address (what an immediate is), longtable ADDR [count], longtable2, longtable24, resolved, spawner, noreturn, a4
-; inline ADDR BYTES [OFFSET ...]: routine that reads BYTES bytes behind its call; at each OFFSET (decimal) is the address of a routine
-; inlinetext ADDR SKIP END [CODE=EXTRA ...]: SKIP bytes, then a text closed by the byte END, behind the call; a CODE byte takes EXTRA more bytes
+; entry, data (never code), number / address (what an immediate is), longtable ADDR [count], longtable2, longtable24, records ADDR COUNT STEP (a routine address at the start of each record), resolved, spawner [REGISTER], noreturn, a4
+; inline ADDR BYTES [OFFSET ...] and inlinetext ADDR SKIP END [CODE=EXTRA ...]: routines that read their arguments behind the call (tools/trace.py, load_hints)
 inline 9376 30 8 ; object creator: slot, count, the first 20 bytes of the object (routine at +4), field $20, field $26
 inline 93B2 16 ; object setter: offset, five words, one long
 inlinetext 7792 2 FF FB=1 FC=1 FD=2 FE=2 ; text writers: VRAM offset, then characters; FB literal, FC palette, FD and FE new address
 inlinetext 7796 2 FF FB=1 FC=1 FD=2 FE=2
 inlinetext 779A 2 FF FB=1 FC=1 FD=2 FE=2
 inlinetext 779E 2 FF FB=1 FC=1 FD=2 FE=2
+resolved 50E ; security code of the cartridge: address read from its own list
+resolved 524 ; security code: return to the address kept in a6
+resolved 7808 ; text writers: return behind the text (inlinetext)
+resolved 938C ; object creator, no free slot: return behind the 30 bytes (inline)
+resolved 93B0 ; object creator: return behind the 30 bytes (inline)
+resolved 93D8 ; object setter: return behind the 16 bytes (inline)
+resolved B80E ; routine of the stage record, $100DEC = $BA54 in every record of $37392
+resolved B8F2 ; same
+resolved 2F5CC ; second routine of the object, field $70 (state_field)
+longtable BA54 4 ; the four routines behind $100DEC, index bits 1 and 2 of the scroll position
+longtable CCC0 8 ; stage names, Japan
+longtable CCE0 8 ; stage names, other countries
+resolved CCBE ; the two tables above
+longtable24 36B8A ; enemy routines by number: the fourth long of every stage record at $373AC, read through $100DE8; the top byte is a tag
+resolved EE2C ; player tables below
+resolved FCDE ; player tables below
+resolved 10AA2 ; player tables below
+longtable E50C 33 ; player: 11 directions by nothing, button A or button B
+longtable E590 33 ; player: 11 directions by nothing, button A or button B
+longtable E838 33 ; player: 11 directions by nothing, button A or button B
+longtable E8E0 33 ; player: 11 directions by nothing, button A or button B
+longtable EA88 33 ; player: 11 directions by nothing, button A or button B
+longtable EB96 33 ; player: 11 directions by nothing, button A or button B
+longtable EC2C 33 ; player: 11 directions by nothing, button A or button B
+longtable ECE2 33 ; player: 11 directions by nothing, button A or button B
+longtable F0F6 33 ; player: 11 directions by nothing, button A or button B
+longtable F1D8 33 ; player: 11 directions by nothing, button A or button B
+longtable F464 33 ; player: 11 directions by nothing, button A or button B
+longtable F516 33 ; player: 11 directions by nothing, button A or button B
+longtable F77C 33 ; player: 11 directions by nothing, button A or button B
+longtable FAE2 33 ; player: 11 directions by nothing, button A or button B
+longtable FB9E 33 ; player: 11 directions by nothing, button A or button B
+longtable FF38 33 ; player: 11 directions by nothing, button A or button B
+longtable 1001A 33 ; player: 11 directions by nothing, button A or button B
+longtable 102D0 33 ; player: 11 directions by nothing, button A or button B
+longtable 10382 33 ; player: 11 directions by nothing, button A or button B
+longtable 10518 33 ; player: 11 directions by nothing, button A or button B
+longtable 105A6 33 ; player: 11 directions by nothing, button A or button B
+longtable 10678 33 ; player: 11 directions by nothing, button A or button B
+longtable 10730 33 ; player: 11 directions by nothing, button A or button B
+longtable 10822 33 ; player: 11 directions by nothing, button A or button B
+longtable24 36BCA ; same table, after an entry that is no address
+longtable 36424 48 ; enemy routines, loaded at $0358F2
+resolved 15C2A ; menu whose items are routines, variant of the debug menu that nothing calls
+spawner 2F4EE ; object creator: routine in a0
+spawner 1233E a3 ; object creator of the player's shots: routine in a3
+spawner 2A9EA a2 ; gives the parts of a large enemy their next routine, in a2
+entry 2E4C0 ; field $70 of an object, by lea and move.l a0
+entry 30496 ; field $4 of two objects, by lea and move.l a0
+entry 2022A ; opening story, nothing calls it in the MVS program (the AES program calls its copy at $00C0B0)
+entry 132BC ; nothing calls it: read as code after the end of a routine
+entry 132C4 ; nothing calls it: read as code after the end of a routine
+entry 132CA ; nothing calls it: read as code after the end of a routine
+entry 132D2 ; nothing calls it: read as code after the end of a routine
+entry 132D8 ; nothing calls it: read as code after the end of a routine
+entry 132E0 ; nothing calls it: read as code after the end of a routine
+entry 132EE ; nothing calls it: read as code after the end of a routine
+entry 132F6 ; nothing calls it: read as code after the end of a routine
+entry 13304 ; nothing calls it: read as code after the end of a routine
+entry 1330C ; nothing calls it: read as code after the end of a routine
+entry 1332A ; nothing calls it: read as code after the end of a routine
+entry 135C0 ; nothing calls it: read as code after the end of a routine
+entry 135E0 ; nothing calls it: read as code after the end of a routine
+entry 1463A ; nothing calls it: read as code after the end of a routine
+entry 1467E ; nothing calls it: read as code after the end of a routine
+entry 15A64 ; nothing calls it: read as code after the end of a routine
+entry 15A92 ; nothing calls it: read as code after the end of a routine
+entry 15FEE ; nothing calls it: read as code after the end of a routine
+entry 16040 ; nothing calls it: read as code after the end of a routine
+entry 160AA ; nothing calls it: read as code after the end of a routine
+entry 16112 ; nothing calls it: read as code after the end of a routine
+entry 16136 ; nothing calls it: read as code after the end of a routine
+entry 16220 ; nothing calls it: read as code after the end of a routine
+entry 1623E ; nothing calls it: read as code after the end of a routine
+entry 2B07C ; nothing calls it: read as code after the end of a routine
+entry 321C2 ; nothing calls it: read as code after the end of a routine
+entry 321D4 ; nothing calls it: read as code after the end of a routine
+entry 36626 ; nothing calls it: read as code after the end of a routine
+entry 3011C ; nothing calls it: read as code after the end of a routine
+entry 344D2 ; nothing calls it: read as code after the end of a routine
+entry DAD6 ; nothing calls it: read as code after the end of a routine
+entry DAEA ; nothing calls it: read as code after the end of a routine
+entry DAFA ; nothing calls it: read as code after the end of a routine
+entry 9B52 ; nothing calls it: read as code after the end of a routine
+entry FA20 ; nothing calls it: read as code after a table of the player
