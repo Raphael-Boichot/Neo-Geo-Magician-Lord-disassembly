@@ -6,15 +6,16 @@ Levels: see [SKILL.md](SKILL.md). `done` only when the test holds in full.
 |---|---|---|---|---|---|---|---|
 | P (68000), MVS `005-pg1.p1` | done | done | partial: 32,724 instructions, no computed jump unresolved, nothing executed outside the trace; 15,155 (46 %) seen running in MAME | partial: 272 routines named (hidden features, main loop, most called, enemies, bosses, items) | partial: 74 RAM addresses named | | |
 | P (68000), AES `005-p1.p1` | done | done | partial: instructions traced: 32,457, no computed jump unresolved, nothing executed outside the trace; 14,434 (44 %) seen running in MAME | partial: 267 routines named, carried from MVS | partial: 73 RAM addresses named | | |
-| M1 (Z80) | not started | | | | | | |
-| S1, C (graphics) | not started | | | | | | |
-| V (samples) | not started | | | | | | |
+| M1 (Z80) | done | done, by `make m1-source m1-check` | partial: 3,746 instructions | partial: 152 names | partial | partial: 18 tunes and every code asked for ([docs/sound.md](docs/sound.md)) | |
+| S1, C (graphics) | done, by `make gfx-source gfx-check` | | | | | partial: unused tiles ([docs/unused_data.md](docs/unused_data.md)) | |
+| V (samples) | done, cut into 147 samples, by `make samples-table samples-source samples-check` | | | | | done: who plays each one (`m1/samples.csv`) | |
 | Neo Geo CD | waits for the owner's go | | | | | | |
 
 ## Sound driver
 
-Alpha Denshi, "Operation System Program for Music & Effective Sound Ver. 1.2", 18 February 1990, by M. Chiba. Not the MAKOTO driver:
-`gen_m1.py` and `music.py` do not read it.
+Alpha Denshi, "Operation System Program for Music & Effective Sound Ver. 1.2", 18 February 1990, by M. Chiba. Not the MAKOTO driver.
+The kit reads it since version 8 (`tools/music_text.py`, block `sound` of `game.json`). The sound, graphics and sample ROMs are the same in both versions: they are
+rebuilt once, at the root.
 
 ## Left on purpose
 
@@ -36,3 +37,5 @@ Closed subjects and what remains in each, one line each (stop rule of SKILL.md).
 - `make relocate` (every module after the header moved, 26 modules): both moved programs give the same pictures as the originals in MAME, compared every
   300 frames for two minutes: demo, two bots from the first stage, 14 forced stages, debug switch, and on AES the opening story. Not compared: two players,
   the ending, code that these runs never reach. An address left as a number there would not show.
+- Sound, graphics and samples (step 9): the 11 ROMs rebuild identically. Left: small labels of the sound program, the meaning of each letter of the music text,
+  the use of each text tile of S1, the palettes of the unused pictures.

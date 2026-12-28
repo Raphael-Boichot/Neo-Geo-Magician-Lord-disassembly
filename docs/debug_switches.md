@@ -1,7 +1,8 @@
 # Hidden features: debug switches, an unused scene and unused objects
 
 What the MVS program holds and nobody can reach, in home or arcade mode. The game has two program ROMs, so each one is judged on its own
-(owner's rule). Menus are in [menus.md](menus.md), button codes in [codes.md](codes.md).
+(owner's rule). Sounds, pictures and maps that nothing uses are in [sound.md](sound.md)
+and [unused_data.md](unused_data.md). Menus are in [menus.md](menus.md), button codes in [codes.md](codes.md).
 
 ## Master switch: byte `$0000FF` = `$DB`
 
@@ -46,7 +47,7 @@ The Japanese names are in half-width kana.
 with Elta. It has a Japanese and an English version, chosen by the country code. **Nothing calls it in the MVS program.** The AES program calls its own
 copy (`$02005C`) at `$00C0AE`, right after HOW TO PLAY; the MVS code has the same instructions around, without this call. Seen in MAME (C, forced on MVS):
 with the call put back in place of HOW TO PLAY (`PATCH=C0AC=4EB90002022A`), the MVS cartridge plays the scene to its end and goes on to the first stage.
-It is not a debug tool. No player can reach it with this program, so it is hidden here; in the AES program it is a genuine scene.
+Its three tunes, `$13`, `$18` and `$1A`, are played nowhere else, so the MVS program never plays them. It is not a debug tool. No player can reach it with this program, so it is hidden here; in the AES program it is a genuine scene.
 
 ## Development code that nothing calls
 

@@ -23,3 +23,6 @@ the other rows are read in the code, which is identical to that of the MVS progr
 
 The same as in the [MVS program](../../docs/debug_switches.md): the 1UP item, a dark beast, a large wheel and a round pedestal are in the object table and in no list of
 a stage. Read in the data of this program (I), seen in MAME on the MVS program only.
+
+Unused sounds, pictures and maps are the same as in the MVS version, at the same addresses: [sound.md](../../docs/sound.md) and
+[unused_data.md](../../docs/unused_data.md). The three tunes of the opening story are played normally by this program.

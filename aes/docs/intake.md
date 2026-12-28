@@ -26,4 +26,4 @@ Written by `tools/intake.py`. SHA-1 of every input: `roms.sha1` (`make roms-chec
 
 ## To check
 
-- the sound driver is not "Ver 3.0 by MAKOTO": gen_m1.py and music.py do not read it
+- the sound driver is not "Ver 3.0 by MAKOTO": since kit version 8 the tools read it, from the root folder (same ROM in both versions)
