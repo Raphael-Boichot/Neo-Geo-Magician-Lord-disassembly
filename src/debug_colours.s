@@ -881,7 +881,7 @@ dat_00B01A:
 	.ascii	"&PROG4" ; dc.b	0x00
 | row [I]: characters read by the routine that takes this address
 dat_00B02A:
-	.ascii	"p" ; dc.b	0x23 ; .ascii	"PROG1" ; dc.b	0x00 ; .ascii	"p$PROG2" ; dc.b	0x00 ; .ascii	"p(WORK1" ; dc.b	0x00 ; .ascii	"p)WORK2" ; dc.b	0x00 ; .ascii	"p+VRAM1" ; dc.b	0x00 ; .ascii	"p,VRAM2" ; dc.b	0x00 ; .ascii	"p-VRAM3" ; dc.b	0x00 ; .ascii	"p.VRAM4" ; dc.b	0x00 ; .ascii	"p1PALETTE1" ; dc.b	0x00 ; .ascii	"p2PALETTE2" ; dc.b	0x00 ; .ascii	"p7PLAYER1" ; dc.b	0x00 ; .ascii	"p8PLAYER2" ; dc.b	0x00 ; .ascii	"p:DIP SW1" ; dc.b	0x00 ; .ascii	"p" ; dc.b	0x3B ; .ascii	"DIP SW2" ; dc.b	0x00,0x72,0x03 ; .ascii	"HARD CHECK" ; dc.b	0x00 ; .ascii	"r*SOUND" ; dc.b	0x00,0xFF
+	.ascii	"p#PROG1" ; dc.b	0x00 ; .ascii	"p$PROG2" ; dc.b	0x00 ; .ascii	"p(WORK1" ; dc.b	0x00 ; .ascii	"p)WORK2" ; dc.b	0x00 ; .ascii	"p+VRAM1" ; dc.b	0x00 ; .ascii	"p,VRAM2" ; dc.b	0x00 ; .ascii	"p-VRAM3" ; dc.b	0x00 ; .ascii	"p.VRAM4" ; dc.b	0x00 ; .ascii	"p1PALETTE1" ; dc.b	0x00 ; .ascii	"p2PALETTE2" ; dc.b	0x00 ; .ascii	"p7PLAYER1" ; dc.b	0x00 ; .ascii	"p8PLAYER2" ; dc.b	0x00 ; .ascii	"p:DIP SW1" ; dc.b	0x00 ; .ascii	"p;DIP SW2" ; dc.b	0x00,0x72,0x03 ; .ascii	"HARD CHECK" ; dc.b	0x00 ; .ascii	"r*SOUND" ; dc.b	0x00,0xFF
 | row [I]: longs read by the routine that takes this address
 dat_00B0BE:
 	dc.w	0x0000,0xFFFF,0xFFFF,0xFFFF,0xFFFF,0xFFFF,0xFFFF,0xFFFF

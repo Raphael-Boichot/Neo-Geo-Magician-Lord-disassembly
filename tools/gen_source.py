@@ -382,7 +382,7 @@ class Gen:
             if a >= addr and a == at and at + size <= end and not (at - BASE) in self.ptr_longs:
                 v = int.from_bytes(self.rom[at - BASE:at - BASE + size], 'big', signed=c.isupper())
                 text = chr(v) if c == 't' else str(v) if c.isupper() else f'0x{v:0{2 * size}X}'
-                if c == 't' and not (0x20 <= v < 0x7F and text not in '"\\;|#'):
+                if c == 't' and not (0x20 <= v < 0x7F and text not in '"\\'):
                     c, text = 'b', f'0x{v:02X}'      # the assembler does not take this character in a string
                 if parts and parts[-1][0] == c.lower():
                     parts[-1][1].append(text)
