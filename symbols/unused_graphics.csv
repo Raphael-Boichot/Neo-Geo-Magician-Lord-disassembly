@@ -1,0 +1,23 @@
+name,tag,tiles,width,height,frames,order,map,map_format,palette,palette_tag,note
+"Object 8, dark beast",C,3010-3012 3018-301A 3020-3022 3028-302A 3013-3015 301B-301D 3023-3025 302B-302D 3016-3017 3030 301E-301F 3038 3026-3027 3040 302E-302F 3048 3031-3033 3039-303B 3041-3043 3049-304B 3034-3036 303C-303E 3044-3046 304C-304E 3037 3050-3051 303F 3058-3059 3047 3060-3061 304F 3068-3069 3052-3054 305A-305C 3062-3064 306A-306C 3055-3057 305D-305F 3065-3067 306D-3072 3078-307A 3080-3082 3088-308A,3,4,9,rows,,,0028C0,I,palette of the picture gives slot C6; colours of stage 1; the object works and no stage holds it
+"Object 390, 1UP coin",C,434C-434F,1,1,4,rows,,,001CE0,C,palette of the picture gives it; the object works and no stage holds it
+"Object 112, pedestal",C,0040-0043 0048-004B 0050-0053 0058-005B 0044-0047 004C-004F 0054-0057 005C-0063 0068-006B 0070-0073 0078-007B 0064-0067 006C-006F 0074-0077 007C-007F,4,4,4,rows,,,001D80,C,palette of the picture gives it; the object works and no stage holds it
+"Object 282, rolling wheel",C,3E00-3E03 3E08-3E0B 3E10-3E13 3E18-3E1B 3E04-3E07 3E0C-3E0F 3E14-3E17 3E1C-3E23 3E28-3E2B 3E30-3E33 3E38-3E3B 3E24-3E27 3E2C-3E2F 3E34-3E37 3E3C-3E3F,4,4,4,rows,,,0014E0,C,palette of the picture gives it; the object works and no stage holds it
+Horned beast,I,- - - 59E3-59FE - - 5A01-5A06 - - - - 5A0B-5A0E -,8,6,1,rows,,,006BA0,I,"palette of the used tile 5A10, next to it"
+Winged demon,I,5DC0-5DC3 - - 5DC6-5DC7 5DE0-5DE6 - 5DC8-5DCC - 5DCE-5DCF 5DE8-5DEE - 5DD0-5DD7 5DF0-5DF6 - 5DD8-5DDF 5DF8-5DFE -,16,4,1,rows,,,003A00,I,"palette of the Gargoyle of stage 4, the same demon in other tiles (3B20 to 3B91)"
+Eagle-headed man,I,3610-3617 3630-3637 3618-361F 3638-363F 3620-3627 3640-3647 3628-362F 3648-364A - 364C-364D - 364F,16,4,1,rows,,,006E40,?,chosen by eye
+"Face of Gal Agiese, from the side",I,49F0-4A27,8,7,1,rows,,,001B40,I,"palette of the used tile 4A28, next to it (the cape of Gal Agiese); some tiles at the edge are used"
+Figures 0 to 9,I,5BF8-5BF9 5C00-5C01 5C08-5C09 5C10-5C11 5BFA-5BFB 5C02-5C03 5C0A-5C0B 5C12-5C13 5BFC-5BFD 5C04-5C05 5C0C-5C0D 5C14-5C15 5BFE-5BFF 5C06-5C07 5C0E-5C0F 5C16-5C19 5C20-5C21 5C28-5C29 5C30-5C31 5C1A-5C1B 5C22-5C23 5C2A-5C2B 5C32-5C33 5C1C-5C1D 5C24-5C25 5C2C-5C2D 5C34-5C35 5C1E-5C1F 5C26-5C27 5C2E-5C2F 5C36-5C37 5C40-5C41 5C48-5C49 5C50-5C51 5C58-5C59 5C42-5C43 5C4A-5C4B 5C52-5C53 5C5A-5C5B,2,4,10,rows,,,001CA0,I,"palette of the used tile 5BF7, next to it"
+Skeleton out of a mound,I,- - - - - - - - 3AC8-3ACF - - 3AD2-3B1F,8,6,2,rows,,,003A00,I,"palette of the used tile 3B20, next to it"
+"Turning ball, large",I,5180-5183 5188-518B 5190-5193 5198-519B 5184-5187 518C-518F 5194-5197 519C-51A3 51A8-51AB 51B0-51B3 51B8-51BB 51A4-51A7 51AC-51AF 51B4-51B7 51BC-51BF,4,4,4,rows,,,0019A0,?,chosen by eye
+Turning sword,I,39D0 - 39D2 - 39D4 - 39D6 - 39D8-39E6 - 39E8-39E9 - 39EB-39F1 - 39F3-39FE - 3A00-3A02 - 3A04-3A0D - 3A0F-3A15 - 3A17-3A1A - 3A1C-3A1F - - - - - - - - - - - - - - - -,8,4,3,rows,,,001E20,I,"palette of the used tile 3A20, next to it"
+Cracking ball,I,3CC0-3CC1 3CC8-3CC9 3CC2-3CC3 3CCA-3CCB 3CC4-3CC5 3CCC-3CCD 3CC6-3CC7 3CCE-3CD1 3CD8-3CD9 3CD2-3CD3 3CDA-3CDB 3CD4-3CD5 3CDC-3CDD 3CD6-3CD7 3CDE-3CDF,2,2,8,rows,,,001CA0,I,"palette of the used tile 3CAF, next to it"
+Spiked ball,I,3FE0-3FE3 3FE8-3FEB 3FF0-3FF3 3FF8-3FFB,4,4,1,rows,,,001C80,I,"palette of the used tile 3FFC, next to it"
+"Coins E, T, 1000, 100",I,4344-434B 4350-4357,1,1,16,rows,,,002BC0,I,palette of the used coins next to them
+Leaves,I,3CB0-3CB9,1,1,10,rows,,,001CC0,?,chosen by eye
+Wall plates,I,48C0-48C1 48C8-48C9 48D0-48D1 48D8-48D9 48C2-48C3 48CA-48CB 48D2-48D3 48DA-48DB 48C4-48C5 48CC-48CD 48D4-48D5 48DC-48DD 48C6-48C7 48CE-48CF 48D6-48D7 48DE-48DF,2,4,4,rows,,,001940,I,"palette of the used tile 48E0, next to it; the first plate is used"
+Clouds,I,5CE0-5CE7 5CF8-5CFB 5CE8-5CEF 5D00-5D03 5CF0-5CF7 5D08-5D0B,12,3,1,rows,,,0019A0,I,"palette of the used tile 5CDF, next to it"
+Larva,?,32B0-32BD - - - - 32C2-32C7 32D0-32D7,8,2,2,rows,,,005900,I,"palette of the used tile 32F8, next to it"
+Small objects,I,28F4 28FC 28F5 28FD 28F6 28FE 28F7 28FF,1,2,4,rows,,,006440,I,"palette of the used tile 2920, near it"
+"Moon or claw, four frames",?,5BB0-5BB1 5BB8-5BB9 5BB2-5BB3 - 5BBB 5BB4-5BB5 5BBC-5BBD 5BB6-5BB7 5BBE -,2,2,4,rows,,,0065E0,I,"palette of the used tile 5B9B, near it"
+Discs,?,3A38-3A4F,8,3,1,rows,,,001E40,I,"palette of the used tile 3A37, next to it"

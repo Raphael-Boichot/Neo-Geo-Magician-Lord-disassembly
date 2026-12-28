@@ -13,5 +13,35 @@ This is part of a disassembly series of games I've been grinding for years on AE
 That's it. As you can see, most are early releases prior to the VS fighting mania and some have not aged very well from a 2026 gameplay point of view. But I still consider these games as very representative of the golden era of video games / 2D pixel art.
 
 ## Concerning Magician Lord specifically
-This was my first Neo Geo game bundled with my beloved AES (sold since...). I have a love-hate relationship with this game. It's beautiful, it has an interesting gameplay (for an arcade game I mean) but god this is a tough game! I had the infamous set 1 which is considered as the real deal compared to the set 2. I think I remind seing the last level but not the game ending. My conclusion that still stand today: game not dapated to an arcade stick at all. I have more pleasure now playing on MVS with a [SNES adapter featuring autofire](https://github.com/Raphael-Boichot/SNES-to-Neo-Geo-MVS-controller-adapter). But this game is still tough and I'm not done one-crediting it. Fun fact, this is the only Neo Geo game to have AES (set 1) and MVS (set 2) versions not merged into one single rom. The disassembly so have an extra AES folder.
+This was my first Neo Geo game bundled with my beloved AES (sold since...).
 
+## What is in this repository
+The source of the two programs of the game, which can be assembled again into the original ROMs, byte for byte. The names, the tables and the pages explain what the code does. The ROMs themselves belong to SNK and are not here: you need your own dumps.
+
+- **MVS program** (MAME set `maglord`): the root of the repository, source in [src/](src).
+- **AES program** (MAME set `maglordh`): the extra folder [aes/](aes). The [differences](docs/aes_mvs_differences.md) have their own page.
+- Sound, graphics and samples are the same in both versions and are done once, at the root.
+
+## How to rebuild
+Install the tools listed in [HOW_TO_DISASSEMBLE.md](HOW_TO_DISASSEMBLE.md), then put the ROMs of `maglord` in `roms/mvs/` and those of `maglordh` in `aes/roms/mvs/`, with the names given in [docs/intake.md](docs/intake.md) and [aes/docs/intake.md](aes/docs/intake.md).
+
+```
+make roms-check source check                      # MVS program
+make -C aes roms-check source check               # AES program
+make m1-source m1-check                           # sound program
+make gfx-source gfx-check                         # graphics
+make samples-source samples-check                 # samples
+```
+
+Each check says `OK` when the ROM is identical to yours.
+
+## What to read
+- What a player can reach: [menus](docs/menus.md), [codes](docs/codes.md) (none found).
+- **What is hidden**: [undocumented](docs/undocumented.md) is the way in. A debug menu, objects placed in no stage, sounds and pictures that nothing uses and, in the MVS program only, the whole opening story. For the AES program, see [its own page](aes/docs/undocumented.md).
+- How it works: [sound](docs/sound.md), [music table](docs/music_table.md), [graphics](docs/graphics.md), [names of the game](docs/game_terms.md).
+- [Elements of gameplay and trivia](docs/gameplay_and_trivia.md).
+
+## What is not done
+Every instruction found is traced and the program rebuilds, but only the main routines have a name, and about half of the code has not been seen running. The Neo Geo CD version is not started. [ROADMAP.md](ROADMAP.md) has the details, with the evidence.
+
+In the pages, each fact has a tag: C is checked, W comes from an outside source, I is deduced, ? is a guess.

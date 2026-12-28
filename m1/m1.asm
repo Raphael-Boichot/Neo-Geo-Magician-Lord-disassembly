@@ -345,7 +345,7 @@ loc_D24F:
 	cp 001h	; D24F
 	jr z,loc_D25C	; D251
 	cp 002h	; D253
-	jr z,loc_D277	; D255
+	jr z,Cmd02_LogoTune	; D255
 	cp 003h	; D257
 	jr z,loc_D27A	; D259
 	ret	; D25B
@@ -363,7 +363,8 @@ loc_D25C:
 	ld a,001h	; D270
 	out (00ch),a	; D272
 	jp 0fffdh	; D274
-loc_D277:
+; Cmd02_LogoTune [C] command $02, sent by the system ROM for its logo: plays tune $02, the NEO-GEO jingle
+Cmd02_LogoTune:
 	jp Command_Tune	; D277
 loc_D27A:
 	xor a	; D27A

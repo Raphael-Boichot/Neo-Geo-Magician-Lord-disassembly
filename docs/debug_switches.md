@@ -2,7 +2,7 @@
 
 What the MVS program holds and nobody can reach, in home or arcade mode. The game has two program ROMs, so each one is judged on its own
 (owner's rule). Sounds, pictures and maps that nothing uses are in [sound.md](sound.md)
-and [unused_data.md](unused_data.md). Menus are in [menus.md](menus.md), button codes in [codes.md](codes.md).
+and [graphics.md](graphics.md). Menus are in [menus.md](menus.md), button codes in [codes.md](codes.md).
 
 ## Master switch: byte `$0000FF` = `$DB`
 
@@ -72,7 +72,7 @@ Each was put in the first stage of the MVS program in MAME by changing one numbe
 
 | Object | Entry | Routine | What it does |
 |---|---|---|---|
-| 1UP item | 390 | `$0143AE` | gives one life: 2 lives became 3. A chest, entry 432, is made to hold it and is not placed either |
+| 1UP item | 390 | `$0143AE` | gives one life: 2 lives became 3. The AES manual shows it among the items, but no stage holds it. A chest, entry 432, is made to hold it and is not placed either |
 | Dark beast with a white back | 8 | `$02BA16` | walks across the ground; neither guide of [game_terms.md](game_terms.md) lists it |
 | Large wheel | 282, 316, 366, 367 | `$03676A`, `$0367DA`, `$034A6C` | rolls through the screen |
 | Round pedestal | 112 | `$032084` | stands on the ground. It reads the debug byte `$DB` at `$0320B2`; without it, it needs bit 7 of byte 8 of the player |

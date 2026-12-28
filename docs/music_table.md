@@ -1,10 +1,11 @@
 # Tunes of the sound ROM
 
 Written by `tools/music_text.py` (`make music`) from the M1 ROM. The driver keeps its music as text, one string of letters per channel;
-no note is copied here. The sizes are in bytes.
+no note is copied here. The sizes are in bytes. `$02` is the jingle of the NEO-GEO logo, asked for by the system ROM.
 
 | Code | Address | Channels used | FM | ADPCM-A | ADPCM-B |
 |---|---|---|---:|---:|---:|
+| `$02` | `$0524` | FM 4 | 318 | 0 | 0 |
 | `$04` | `$0678` | FM 4, A 3, B | 130 | 82 | 29 |
 | `$05` | `$0774` | FM 4, A 4, B | 1654 | 552 | 208 |
 | `$06` | `$10ED` | FM 4, A 1 | 111 | 10 | 0 |

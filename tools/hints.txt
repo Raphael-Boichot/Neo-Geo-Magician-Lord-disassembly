@@ -238,3 +238,6 @@ entry 5C4 ; exception monitor of the developers: command by number in the table 
 entry 200 ; exception monitor of the developers: test of a memory block, answers OK, then stops on a division by zero; nothing calls it
 entry EB0C ; nothing calls it: read as code after a table of the player
 entry EB1C ; nothing calls it: a lone rts
+address 334CC ; the table of the animation at $033600: make doubtful, read in the code
+address 3351E ; the table of the animation at $033600: make doubtful, read in the code
+address 344F6 ; the next routine of the object, at $034500: make doubtful, read in the code

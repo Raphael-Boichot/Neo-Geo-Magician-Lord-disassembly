@@ -6,8 +6,8 @@ Levels: see [SKILL.md](SKILL.md). `done` only when the test holds in full.
 |---|---|---|---|---|---|---|---|
 | P (68000), MVS `005-pg1.p1` | done | done | partial: 32,724 instructions, no computed jump unresolved, nothing executed outside the trace; 15,155 (46 %) seen running in MAME | partial: 272 routines named (hidden features, main loop, most called, enemies, bosses, items) | partial: 74 RAM addresses named | | |
 | P (68000), AES `005-p1.p1` | done | done | partial: instructions traced: 32,457, no computed jump unresolved, nothing executed outside the trace; 14,434 (44 %) seen running in MAME | partial: 267 routines named, carried from MVS | partial: 73 RAM addresses named | | |
-| M1 (Z80) | done | done, by `make m1-source m1-check` | partial: 3,746 instructions | partial: 152 names | partial | partial: 18 tunes and every code asked for ([docs/sound.md](docs/sound.md)) | |
-| S1, C (graphics) | done, by `make gfx-source gfx-check` | | | | | partial: unused tiles ([docs/unused_data.md](docs/unused_data.md)) | |
+| M1 (Z80) | done | done, by `make m1-source m1-check` | partial: 3,746 instructions | partial: 153 names | partial | partial: 18 tunes and every code asked for ([docs/sound.md](docs/sound.md)) | |
+| S1, C (graphics) | done, by `make gfx-source gfx-check` | | | | | partial: unused tiles ([docs/graphics.md](docs/graphics.md)) | |
 | V (samples) | done, cut into 147 samples, by `make samples-table samples-source samples-check` | | | | | done: who plays each one (`m1/samples.csv`) | |
 | Neo Geo CD | waits for the owner's go | | | | | | |
 

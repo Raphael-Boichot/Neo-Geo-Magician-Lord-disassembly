@@ -18,7 +18,8 @@ send any code: it is not counted.
 | Codes | Meaning |
 |---|---|
 | `$01`, `$03` | codes of the system ROM: silence, start again |
-| `$04` to `$1F` | tunes; 18 hold music, the other ten are empty |
+| `$02` | code of the system ROM: tune `$02`, the jingle of the NEO-GEO logo |
+| `$04` to `$1F` | tunes of the game; 18 hold music, the other ten are empty |
 | `$20` to `$2F` | effects on the FM channels; only `$20`, `$26`, `$2D`, `$2E` and `$2F` hold something |
 | `$30` to `$7F` | long samples (ADPCM-B): record number = code - `$30` |
 | `$80` to `$E7` | short samples (ADPCM-A): record number = code - `$80` |
@@ -26,6 +27,9 @@ send any code: it is not counted.
 | `$F0` to `$F4`, `$FF` | commands: fades, pause, stop |
 
 ## Tunes
+
+The system ROM asks for one more tune, `$02`: the jingle of the NEO-GEO logo, four FM channels (C). It plays while the logo is on the screen, because byte `$114` of
+the header is 0 in both programs. It is genuine. In the other games of the series this jingle has the number `$5F`; here `$5F` is an empty sample code.
 
 | Code | For | Asked by, MVS | AES |
 |---|---|---|---|

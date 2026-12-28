@@ -11,6 +11,7 @@ settings of game.json is the size of the ADPCM-A ROMs in front of them.
 Column played_by: the records that hold the sample (A12 = ADPCM-A record 12; "part" = the piece it repeats by itself).
 A table of the MAKOTO and Mr.Pac drivers is read up to its first impossible record: what follows it is other data. Records that cut the ROM in equal blocks of 128 KB
 are the developers' test of the whole ROM: they are listed by the tool and kept out of the cut.
+A codec set by hand in a row without record is kept when the table is written again.
 What no record holds becomes a row without codec: listen to these, a sample nobody plays is an undocumented find.
 """
 import csv
@@ -110,6 +111,12 @@ def main(m1, rom_dir, names_csv, out):
             empty = len(set(piece)) < 3
             r[5] = 'empty' if empty else 'no record' if len(piece) > 256 else 'one block between two samples'
             unused += 0 if empty else len(piece)
+    if os.path.exists(out):
+        with open(out, newline='', encoding='utf-8') as f:
+            hand = {(r['start'], r['end']): r for r in csv.DictReader(f) if r['codec']}
+        for r in rows:
+            if not r[2] and (r[0], r[1]) in hand:
+                r[2:] = [hand[r[0], r[1]][k] for k in ('codec', 'rate', 'inside', 'played_by')]
     with open(out, 'w', newline='', encoding='utf-8') as f:
         w = csv.writer(f, lineterminator='\n')
         w.writerow(['start', 'end', 'codec', 'rate', 'inside', 'played_by'])

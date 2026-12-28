@@ -2,10 +2,10 @@
 """Tunes of the Alpha Denshi sound driver "Ver. 1.2" (Magician Lord): the music is text, one line of letters per channel.
 
 Usage: music_text.py <M1 ROM> docs/music_table.md     (make music)
-       music_text.py <M1 ROM> --dump CODE             prints the text of one tune (hexadecimal code, 04 to 1F); not for the repository
+       music_text.py <M1 ROM> --dump CODE             prints the text of one tune (hexadecimal code, 02 or 04 to 1F); not for the repository
 
 The words at $0200 point to the tune table, the FM instruments, the ADPCM-A samples and, at $020C, the effects. A tune is 11 addresses: FM 1 to 4,
-ADPCM-A 1 to 6, ADPCM-B. Each channel is read until $FF. Letters read in the code: C D E F G A B notes (# sharp), R rest, < and > change of octave,
+ADPCM-A 1 to 6, ADPCM-B. Code $02, which the system ROM sends for its NEO-GEO logo, plays tune $02 of the same table. Each channel is read until $FF. Letters read in the code: C D E F G A B notes (# sharp), R rest, < and > change of octave,
 [ ] { } ( ) repeats, V volume, l / s / r left, both, right. The other letters are named in m1/names.csv.
 """
 import os
@@ -31,10 +31,10 @@ def tune(rom, code):
 def page(rom):
     out = ['# Tunes of the sound ROM', '',
            'Written by `tools/music_text.py` (`make music`) from the M1 ROM. The driver keeps its music as text, one string of letters per channel;',
-           'no note is copied here. The sizes are in bytes.', '',
+           'no note is copied here. The sizes are in bytes. `$02` is the jingle of the NEO-GEO logo, asked for by the system ROM.', '',
            '| Code | Address | Channels used | FM | ADPCM-A | ADPCM-B |', '|---|---|---|---:|---:|---:|']
     empty = []
-    for code in range(4, 0x20):
+    for code in (2, *range(4, 0x20)):      # $01 and $03 are commands
         parts = tune(rom, code)
         used = [k for k, (_, b) in enumerate(parts) if b]
         if not used:

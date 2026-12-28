@@ -11,6 +11,7 @@ D023,Main_Loop,C,"command, SSG effects, music, end of samples"
 D034,Driver_InitChip,I,calls the start values of each part
 D04D,Ram_Clear,C,$F800 to $FFFB
 D228,Command_Read,C,takes the byte left by the 68000 at $F800
+D277,Cmd02_LogoTune,C,"command $02, sent by the system ROM for its logo: plays tune $02, the NEO-GEO jingle"
 D282,Command_Effect,C,codes $20 to $EF: record of 3 bytes in the effect table ($020C)
 D2A4,Command_Tune,C,codes $04 to $1F: 11 addresses in the tune table ($0200)
 D2D8,Tune_SetChannels,C,copies the 11 addresses to the channels

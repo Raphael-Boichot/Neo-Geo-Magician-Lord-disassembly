@@ -4,6 +4,7 @@ Names used in the symbol tables for the forms, items, enemies, bosses and stages
 
 - Guide A: Vc Viper, "Magician Lord" walkthrough, version 1.0, GameFAQs: <https://gamefaqs.gamespot.com/neo/563373-magician-lord/faqs/64363>.
 - Guide B: THe MeSSiaH oF DaRKNeSS, "The Unofficial FAQ for Magician Lord", 18 January 1999, GameFAQs.
+- Manual: "Magician Lord" user's manual, English, AES (NGH-005), SNK, 1990. Names only; its text and pictures are not in this repository.
 - ROM: text of the program itself. Where the ROM has a name, it wins.
 
 Where the guides differ, the name of guide A is used, except "Skeleton" (guide A writes "Skelton") and "Death Bringer" (guide A has no name).
@@ -38,6 +39,23 @@ The boss rooms are the stage numbers 8 to 15.
 | 7 | Gal Agiese. | Sword Knight (Grand Knight) | Demon Giant (Incarnation of Az Atorse) |
 | 8 | God of destruction reincarnates. | the seven again | Az Atorse (Spirit of Az Atorse) |
 
+The manual names the stages in another way: 1 Heresy Valley, 2 Evil Mine, 3 Road to Strange Place, 4 Devil's Castle, 5 Frightful Underpass, 6 Hell Corridor, 7 Gul Agieze.
+It announces "7 stages plus alpha stage": the last one is stage 8 here.
+
+| In the ROM or here | In the manual |
+|---|---|
+| Gal Agiese, Az Atorse | Gul-Agieze, Az-Atous |
+| orbs red, blue, green | elements fire, water, wind |
+| power orb | P, "power up" (three levels) |
+| 1UP | 1UP: in the manual, in no stage of the game |
+| Raijin | Raizin |
+| Face, boss of stage 1 | Cyclopean Firebreather |
+| Alien Dragon, boss of stage 3 | Leviathan |
+| Hell Spawn, boss of stage 6 | Diablo |
+
+The manual also draws six enemies: Reptiliman, The Emulator, Annihilator, Amphibatron, Living Ghoul and She-Devil. By their pictures, Amphibatron is the frogman, Annihilator the skull and She-Devil the
+cat girl or the hell mistress (I); the others were not matched. Its bonus items are the gold coin, gold goblet, talisman, gold cross, rod, emerald, sword and green crystal.
+
 ## Enemies
 
 The number is the one of the object table at `$036B8A`, used by the lists of the stages.
@@ -53,7 +71,7 @@ The number is the one of the object table at `$036B8A`, used by the lists of the
 | Fish | same | 19 |
 | Sword Master | same | 30, 31 |
 | Wandering Skeleton | Skeleton | 32 |
-| Gargoyle | same | 33 |
+| Gargoyle, stage 4 only | same | 33 |
 | Leap Demon | | 35, 36 |
 | Face Shooter | Bug | 37 |
 | Trilobite | same | 38, 39 |
