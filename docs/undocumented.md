@@ -9,7 +9,7 @@ A feature that a player or an operator can reach is genuine and is in [menus.md]
 | Development code | monitor of the development board, hardware test, pad recorder | [debug_switches.md](debug_switches.md) |
 | Four objects in no stage | dark beast, rolling wheel, 1UP coin, pedestal | [debug_switches.md](debug_switches.md) |
 | Unused sounds | 3 SSG effects, 11 short samples and 4 long ones | [sound.md](sound.md) |
-| Unused pictures | 2,729 sprite tiles: horned beast, eagle-headed man, large figures 0 to 9, a second drawing of the Gargoyle | [graphics.md](graphics.md), [sheet in colour](pictures/unused_colour.png) |
+| Unused pictures | 2,728 sprite tiles: horned beast, eagle-headed man, large figures 0 to 9, a second drawing of the Gargoyle | [graphics.md](graphics.md), [sheet in colour](pictures/unused_colour.png) |
 | Unused maps | 120 pieces, among them a castle wall and a mountain | [graphics.md](graphics.md) |
 
 Codes entered with the buttons: none found, see [codes.md](codes.md) for where we looked.

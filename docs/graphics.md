@@ -19,8 +19,8 @@ Two sheets show them out of the game, so that nothing hides them: [raw tiles in 
 it, "guessed" means chosen by eye.
 
 How they were found: every picture of the table was drawn by running the drawing routine of the game, and every map piece was unpacked. No other code writes sprite tiles. Together they use
-21,001 of the 22,866 tiles that are not blank, the same ones in both programs. 2,786 tiles, a few of them blank, are in neither. 57 of these (`$4F00` to `$4F39`) are the NEO GEO logo that the system
-ROM draws. **The other 2,729 are used by nothing** (C), and none was seen in 44 recorded runs, nor in a forced run of the ending.
+21,001 of the 22,866 tiles that are not blank, the same ones in both programs. 2,786 tiles, a few of them blank, are in neither. 58 of these (`$4F00` to `$4F39` and `$4FFE`) belong to the NEO GEO logo that the system
+ROM draws. **The other 2,728 are used by nothing** (C), and none was seen in 44 recorded runs, nor in a forced run of the ending.
 A picture that is in the table and that no code asks for is not in this count: that was not looked for, except for the four objects below.
 
 What a picture shows is a reading of the picture alone (I).
